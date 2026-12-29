@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>소리 시험</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:480px;padding:20px;font:18px/1.5 sans-serif;color:#17251f;background:#f7f9f7;word-break:keep-all}h1{font-size:26px;margin:0}
+button{display:block;width:100%;min-height:64px;margin:14px 0;padding:10px 18px;border:0;border-radius:14px;background:#0c5a45;color:#fff;font:700 19px sans-serif;text-align:left}button:active{background:#063526}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#fff;border:1px solid #d3ddd7;border-radius:12px;padding:12px}</style>
+<h1>소리 시험</h1><p>1번부터 차례로 눌러 보고, 소리가 난 번호를 알려 주세요.</p>
+<button id="b1">1. 지금 앱 소리</button><button id="b2">2. 조금 긴 소리</button><button id="b3">3. 소리 파일</button><button id="b4">4. 1초 "삐"</button><button id="b5">5. 진동</button>
+<p>다 누르신 뒤 이 화면을 캡처해 주세요.</p><pre id="log"></pre><script>
+const click=x=>{const n=x.currentTime+.02, out=x.createDynamicsCompressor(); out.connect(x.destination);
+ for(const [at,from,to,len,v] of [[0,1500,700,.045,.9],[.085,2600,1700,.03,.55]]){const o=x.createOscillator(), g=x.createGain(); o.type="triangle";
+  o.frequency.setValueAtTime(from,n+at); o.frequency.exponentialRampToValueAtTime(to,n+at+len);
+  g.gain.setValueAtTime(.0001,n+at); g.gain.exponentialRampToValueAtTime(v,n+at+.002); g.gain.exponentialRampToValueAtTime(.0001,n+at+len);
+  o.connect(g).connect(out); o.start(n+at); o.stop(n+at+len+.01)}};
+let audio;
+const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
+ return audio.state==="running"?Promise.resolve():audio.resume()}catch{return Promise.reject()}};
+
+const L=document.getElementById("log"), out=[], show=()=>L.textContent=out.join("\n"), say=x=>{out.push(x);show()};
+const wav=(sec,f)=>{const r=44100,n=Math.round(r*sec),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,f(i/r)))*32000,true); return URL.createObjectURL(new Blob([v],{type:"audio/wav"}))};
+const tone=(t,at,hz,len)=>t<at||t>at+len?0:Math.sin(6.2832*hz*(t-at))*Math.min(1,(t-at)/.002)*Math.exp(-5*(t-at)/len);
+const A=new Audio(wav(.4,t=>.8*tone(t,.12,1100,.08)+.6*tone(t,.22,2100,.06))), B=new Audio(wav(1,t=>.6*Math.sin(6.2832*1000*t)));
+const on=(id,f)=>document.getElementById(id).onclick=async()=>{const n=id[1];try{say(n+"번: "+await f())}catch(e){say(n+"번 오류: "+(e&&e.name)+" "+(e&&e.message||""))}};
+const st=()=>audio?audio.state+" / "+audio.sampleRate:"없음", lim=p=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(Error("2초 동안 응답 없음 "+st())),2000))]);
+on("b1",async()=>{await lim(wake());click(audio);return "보냄 "+st()});
+on("b2",async()=>{await lim(wake());const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime+.05;o.frequency.value=1200;g.gain.setValueAtTime(.8,n);g.gain.exponentialRampToValueAtTime(.001,n+.5);o.connect(g).connect(audio.destination);o.start(n);o.stop(n+.5);return "보냄 "+st()});
+const file=a=>async()=>{a.currentTime=0;await lim(a.play());return "재생됨 음량 "+a.volume};
+on("b3",file(A));on("b4",file(B));
+on("b5",async()=>navigator.vibrate?"진동 "+(navigator.vibrate(40)?"보냄":"거절됨"):"지원 안 함");
+say(navigator.userAgent);
+fetch("index.html").then(r=>r.text()).then(t=>say("앱: "+(t.includes("const wake=")?"최신판":"예전 판이 남아 있음")),()=>say("앱 확인 실패"));
+</script></html>
