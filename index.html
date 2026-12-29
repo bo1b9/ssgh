@@ -12,7 +12,8 @@ const 내용 = {
   병원이름: "신세계서울병원",
   전화번호: "1544-1180",
   변경안내: "내용은 변경될 수 있습니다.", // 모든 화면 맨 아래에 작게 나옵니다.
-  버튼소리: true, // 누를 때 나는 "톡" 소리. 끄려면 false
+  골절입원전화: "010-8561-1185", // 야간·휴일 골절 입원(24시간)
+  버튼반응: "sound", // 처음 상태: sound 소리, buzz 진동, both 둘 다, none 없음 (환자가 설정에서 바꿀 수 있음)
   방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
   홈페이지: "https://ssghospital.com/",
   네이버예약: "https://map.naver.com/p/entry/place/1426484121?placePath=/home", // 네이버 병원 페이지(예약 버튼 있음). 예약 전용 주소가 있으면 바꾸세요.
@@ -253,7 +254,7 @@ const 내용 = {
   // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
   자주묻는질문: [
     { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
-    { 이름: "입원·면회", 질문: [["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
+    { 이름: "입원·면회", 질문: [["밤이나 휴일에도 골절로 입원할 수 있나요?", "네, 365일 24시간 입원할 수 있습니다. 010-8561-1185로 전화해 주세요."], ["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
     { 이름: "퇴원 후", 질문: [["수술 후 샤워는 언제 할 수 있나요?", "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다."]] },
     { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요."]] }
   ]
@@ -427,6 +428,8 @@ const 영어 = {
   "퇴원 후": "After discharge",
   "수술 후 샤워는 언제 할 수 있나요?": "When can I shower after surgery?",
   "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다.": "From 1–2 days after your stitches or external pins are removed. It may be later depending on your condition.",
+  "밤이나 휴일에도 골절로 입원할 수 있나요?": "Can I be admitted with a fracture at night or on a holiday?",
+  "네, 365일 24시간 입원할 수 있습니다. 010-8561-1185로 전화해 주세요.": "Yes, 24 hours a day, 365 days a year. Please call 010-8561-1185.",
   "퇴원은 어떻게 하나요?": "How does discharge work?",
   "면회는 언제 할 수 있나요?": "When are visiting hours?",
   "보호자가 함께 있을 수 있나요?": "Can a family member or caregiver stay with me?",
@@ -451,11 +454,11 @@ button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button{border:0;background:none;text-align:left}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{padding:16px 0}
-.top{display:flex;justify-content:space-between}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 6px}a.lang{display:flex;align-items:center}
 .big #app{zoom:1.2}
 .check{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
 .check input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--green)}
-.check input:checked+span{color:var(--sub);text-decoration:line-through}
+.check input[type=checkbox]:checked+span{color:var(--sub);text-decoration:line-through}
 h3{font-size:18px;margin:20px 0 4px}.need{margin:0;padding:0 0 0 22px}.need li{padding:5px 0}
 .doc{padding:16px 0;border-bottom:1px solid var(--line)}.doc h2{margin:0 0 4px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
@@ -492,6 +495,7 @@ details{border-bottom:1px solid var(--line)}details p{margin:0 0 20px;white-spac
 .main,.solid{--edge:#063526;background:linear-gradient(#13765b,#0c5a45);box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 var(--edge),0 10px 16px #17251f38}
 .main{--edge:#063526;padding-right:56px}.main::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:40px;line-height:1}
 .alert{display:block;margin-top:22px;padding:16px 56px 16px 20px;border-radius:16px;--edge:#d9a79d;background:#fdeae6;color:#6e1c0e}.alert b{display:block;font-size:20px;color:#a3220c}.alert::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:36px;line-height:1;color:#a3220c}
+.night{margin-top:26px;padding:18px 18px 23px;border-radius:18px;background:#10264f;color:#fff}.night h2{margin:0;font-size:22px}.night p{color:#d5e0f5;margin:4px 0 14px}.night .btn{--edge:#a87608;background:linear-gradient(#ffd566,#f2b63d);color:#2b1d00}.night b{white-space:nowrap}
 .red{--edge:#6d1405;background:#b32a12;color:#fff}
 .pair{gap:14px;margin-top:18px}
 .press{border:0;display:grid;gap:13px;padding-bottom:5px}
@@ -501,7 +505,7 @@ a.row[data-empty],.tile.soon{background:none;border:1px dashed #a9b9b1;box-shado
 summary{border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fff,#f3f7f5);padding:10px 16px}
 details{border:0}details p{margin:14px 4px 8px;padding:0 12px}
 details[open] summary{transform:translateY(3px);box-shadow:inset 0 2px 4px #17251f1f,0 2px 0 var(--edge);background:var(--tint)}
-.lang{min-height:44px;padding:0 14px;border-radius:22px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:16px;box-shadow:0 3px 0 var(--edge)}
+.lang{min-height:44px;padding:0 13px;border-radius:22px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:16px;box-shadow:0 3px 0 var(--edge)}
 /* ===== 메뉴 묶음 ===== */
 .panel{margin:28px -8px 0;padding:18px 16px 18px;border-radius:20px;background:#e6efea}.panel h2{margin:0 0 12px}
 .panel.warm{background:#f6ecd6}.panel.warm a.row{--edge:#d6c5a0}
@@ -540,7 +544,7 @@ const UI={
  
  "층별 안내":"Floor guide",
  "재활 운동 동영상":"Rehab exercise videos","운동과 질환 설명 영상을 부위별로 안내합니다":"Exercise and health videos by body part","부위를 골라주세요.":"Choose a body part.",
- "전화하기":"Call us","119 전화하기":"Call 119","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
+ "전화하기":"Call us","설정":"Settings","버튼을 누를 때":"When you press a button","소리":"Sound","짧은 진동":"Short vibration","소리와 진동 둘 다":"Sound and vibration","둘 다 끄기":"Neither","누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"Changes apply at once and are remembered.","이 휴대폰에서는 진동이 되지 않습니다.":"This phone does not support vibration.","야간·휴일 골절 입원":"Fracture admission, nights and holidays","365일 24시간 입원할 수 있습니다.":"You can be admitted 24 hours a day, 365 days a year.","24시간 전화":"24-hour line","119 전화하기":"Call 119","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
  "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
  "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "자주 묻는 질문":"Frequently asked questions","질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
@@ -549,8 +553,9 @@ const UI={
 };
 const has=(o,k)=>Object.hasOwn(o,k)&&o[k];
 const t=k=>lang==="en"?has(영어,k)||has(UI,k)||k:k;
+let feel=c.버튼반응; try{const v=localStorage.getItem("feel");if(["sound","buzz","both","none"].includes(v))feel=v}catch{}
 let big; try{big=localStorage.getItem("big")==="1"}catch{}
-const langBtn=()=>`<div class="top"><button type="button" class="lang" data-big>${t(big?"글자 보통으로":"글자 크게")}</button><button type="button" class="lang" data-lang lang="${lang==="ko"?"en":"ko"}">${lang==="ko"?"English":"한국어"}</button></div>`;
+const langBtn=()=>`<div class="top"><button type="button" class="lang" data-big>${t(big?"글자 보통으로":"글자 크게")}</button><a class="lang" href="#settings">${t("설정")}</a><button type="button" class="lang" data-lang lang="${lang==="ko"?"en":"ko"}">${lang==="ko"?"English":"한국어"}</button></div>`;
 // 방문 수와 머문 시간: 방문 1번, 그리고 10초·1분·3분·5분·10분을 넘길 때마다 1번씩만 셉니다.
 // 쿠키를 쓰지 않고, 누구인지·어떤 화면을 보았는지는 보내지 않습니다. 앱이 화면에 보이는 동안만 시간을 잽니다.
 if(/^[a-z0-9-]+$/.test(c.방문집계)&&location.protocol==="https:"){
@@ -584,6 +589,7 @@ const pages={
  home:()=>head(c.병원이름)+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동과 질환 설명 영상을 부위별로 안내합니다")}</a>
   <div class="pair">${btn(tel(),"전화하기")}<a class="btn" href="#visit">${t("오시는 길")}</a></div>
   <div class="pair">${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}${btn(c.카카오채널,"카카오톡 채널")}</div>
+  ${c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:""}
   <a class="alert" href="#guide/warn"><b>${t("이럴 땐 바로 전화하세요")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
   <section class="panel"><h2>${t("병원 이용 안내")}</h2><div class="list press">${[["doctor","의료진 소개"],["check","입원·퇴원 준비물"],["paper","서류 발급 안내"],["floor","층별 안내"]].map(([h,l])=>`<a class="row" href="#${h}"><span>${t(l)}</span><span aria-hidden="true">›</span></a>`).join("")}</div></section>
   <section class="panel warm"><h2>${t("입원하시나요?")}</h2>${files(c.안내문[0])}</section><section class="panel flat">${hours()}</section>
@@ -602,6 +608,7 @@ const pages={
   <h2>${t("병원에서 받는 순서")}</h2>${ul(c.서류발급순서,"ol")}
   <h2>${t("진료기록 사본에 필요한 서류")}</h2><p>${t("나이가 따로 없으면 만 17세 이상 환자 기준입니다.")}</p>${c.서류발급.map(g=>`<h3>${esc(t(g.이름))}</h3>${ul(g.목록)}`).join("")}
   <h2>${t("서식 내려받기")}</h2><p style="margin-bottom:12px">${t("환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.")}</p><div class="list press">${c.서류서식.map(f=>item(f,"열기")).join("")}</div><div style="margin-top:24px">${btn(tel(),"전화하기")}</div>`},
+ settings:()=>head("설정")+`<h2>${t("버튼을 누를 때")}</h2><div class="list">${[["sound","소리"],["buzz","짧은 진동"],["both","소리와 진동 둘 다"],["none","둘 다 끄기"]].map(([k,l])=>`<label class="check"><input type="radio" name="feel" data-feel="${k}" ${feel===k?"checked":""}><span>${t(l)}</span></label>`).join("")}</div><p style="margin-top:14px">${t(navigator.vibrate?"누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"이 휴대폰에서는 진동이 되지 않습니다.")}</p>`,
  floor:()=>head("층별 안내")+`<div class="list">${c.층별안내.map(x=>block(...x)).join("")}</div>`,
  visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="list" style="margin-bottom:20px">${c.상세주소.map(x=>block(...x)).join("")}</div><div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
   <h2>${t("대중교통")}</h2><div class="list">${[...c.지하철,...c.버스].map(x=>block(...x)).join("")}</div><h2>${t("주차")}</h2><div class="list">${c.주차.map(x=>row(...x)).join("")}</div>${hours()}`
@@ -624,7 +631,7 @@ function show(){
  if(at.depth){const d=document.createElement("div"); d.className="sheet"; d.append(...[...app.childNodes].slice(1)); app.append(d)}
  if(moved&&at.depth!==last.depth)[...app.children].forEach(e=>e.classList.add(back?"bwd":"fwd"));
  last={key,depth:at.depth}; y=back&&seen[key]||0; scrollTo(0,y);
- document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+(["doctor","check","paper","floor"].includes(page)?"home":page==="guide"?"doc":page)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+(["doctor","check","paper","floor","settings"].includes(page)?"home":page==="guide"?"doc":page)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(!first)$("h1").focus({preventScroll:true}); first=false;
 }
 let timer;
@@ -634,17 +641,22 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-lang],[dat
 app.onclick=e=>{const a=e.target.closest("[data-empty]");
  if(a){e.preventDefault();$("#toast").textContent=t("아직 준비 중입니다");$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
-// 버튼 소리: 눌리는 "톡"과 올라오는 "딸깍". 휴대폰 스피커는 낮은 음을 못 내므로 700Hz 이상으로 만듭니다.
-const click=x=>{const n=x.currentTime+.02, out=x.createDynamicsCompressor(); out.connect(x.destination);
- for(const [at,from,to,len,v] of [[0,1500,700,.045,.9],[.085,2600,1700,.03,.55]]){const o=x.createOscillator(), g=x.createGain(); o.type="triangle";
-  o.frequency.setValueAtTime(from,n+at); o.frequency.exponentialRampToValueAtTime(to,n+at+len);
-  g.gain.setValueAtTime(.0001,n+at); g.gain.exponentialRampToValueAtTime(v,n+at+.002); g.gain.exponentialRampToValueAtTime(.0001,n+at+len);
-  o.connect(g).connect(out); o.start(n+at); o.stop(n+at+len+.01)}};
+// 버튼 소리: 부드러운 나무 건반 같은 "톡". 휴대폰 스피커는 낮은 음을 못 내므로 800Hz 이상으로 만듭니다.
+// 소리 크기는 .13 숫자로 조절합니다.
+const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.13; out.connect(x.destination);
+ for(const [hz,len,v] of [[880,.11,1],[2650,.035,.3],[5300,.012,.1]]){const o=x.createOscillator(), g=x.createGain();
+  o.frequency.setValueAtTime(hz*1.06,n); o.frequency.exponentialRampToValueAtTime(hz,n+.012);
+  g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(v,n+.002); g.gain.exponentialRampToValueAtTime(.0005,n+len); g.gain.linearRampToValueAtTime(0,n+len+.005);
+  o.connect(g).connect(out); o.start(n); o.stop(n+len+.01)}};
 let audio;
 const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
  return audio.state==="running"?Promise.resolve():audio.resume()}catch{return Promise.reject()}};
-if(c.버튼소리){document.addEventListener("touchend",()=>{wake().catch(()=>{})},{passive:true}); // 첫 소리가 늦지 않게 미리 깨웁니다.
- document.addEventListener("click",e=>{if(e.target.closest(".btn,.main,.alert,.tile,a.row,summary,.lang,.back,nav a,[data-check]"))wake().then(()=>click(audio)).catch(()=>{})},true)}
+const feels=k=>feel===k||feel==="both";
+document.addEventListener("touchend",()=>{if(feels("sound"))wake().catch(()=>{})},{passive:true}); // 첫 소리가 늦지 않게 미리 깨웁니다.
+document.addEventListener("click",e=>{const el=e.target.closest(".btn,.main,.alert,.tile,a.row,summary,.lang,.back,nav a,[data-check],[data-feel]"); if(!el)return;
+ if(el.dataset.feel){feel=el.dataset.feel;try{localStorage.setItem("feel",feel)}catch{}}
+ if(feels("sound"))wake().then(()=>click(audio)).catch(()=>{});
+ if(feels("buzz"))try{navigator.vibrate&&navigator.vibrate(40)}catch{}},true);
 // 버튼이 눌리는 모습이 보이도록 아주 잠깐(0.12초) 뒤에 화면을 넘깁니다.
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-empty])'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
  e.preventDefault(); if(!a.closest("nav"))a.classList.add("down"); setTimeout(()=>{if(location.hash===a.hash)show();else location.hash=a.hash},120)});
