@@ -11,7 +11,7 @@
 const 내용 = {
   병원이름: "신세계서울병원",
   전화번호: "1544-1180",
-  방문집계: "", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
+  방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
   홈페이지: "https://ssghospital.com/",
   네이버예약: "https://map.naver.com/p/entry/place/1426484121?placePath=/home", // 네이버 병원 페이지(예약 버튼 있음). 예약 전용 주소가 있으면 바꾸세요.
   // 영어 화면에서 쓰는 전화·홈페이지·예약 (영문 홈페이지 ssgseoulhospital.com 기준)
@@ -427,7 +427,7 @@ const UI={
  "재활 운동 동영상":"Rehab exercise videos","운동과 질환 설명 영상을 부위별로 안내합니다":"Exercise and health videos by body part","부위를 골라주세요.":"Choose a body part.",
  "전화하기":"Call us","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
  "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
- "다른 부위 보기":"Other body parts","다른 안내문 보기":"Other guides","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","최신 진료시간표 보기":"See the latest schedule","인터넷으로 증명서 발급":"Get certificates online","자세한 발급 안내 보기":"See full requirements","질환별 질문 보기 (홈페이지)":"Medical questions on our website (Korean)","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
+ "다른 부위 보기":"Other body parts","쿠키 없이 방문 수, 머문 시간, 접속 국가와 기기 종류를 합계로만 집계합니다. 누구인지는 알 수 없습니다.":"We count visits, time spent, country and device type as totals only, without cookies. We cannot tell who you are.","다른 안내문 보기":"Other guides","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","최신 진료시간표 보기":"See the latest schedule","인터넷으로 증명서 발급":"Get certificates online","자세한 발급 안내 보기":"See full requirements","질환별 질문 보기 (홈페이지)":"Medical questions on our website (Korean)","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "자주 묻는 질문":"Frequently asked questions","질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
  "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
  "메뉴":"Menu","홈":"Home","재활영상":"Videos","질문":"FAQ","오시는 길 메뉴":"Visit",
@@ -470,7 +470,7 @@ const pages={
   <div class="pair">${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}${btn(c.카카오채널,"카카오톡 채널")}</div>
   <h2>${t("병원 이용 안내")}</h2><div class="list">${[["doctor","의료진 소개"],["check","입원·퇴원 준비물"],["paper","서류 발급 안내"],["floor","층별 안내"]].map(([h,l])=>`<a class="row" href="#${h}"><span>${t(l)}</span><span aria-hidden="true">›</span></a>`).join("")}</div>
   ${hours()}<h2>${t("입원하시나요?")}</h2>${files(c.안내문[0])}
-  <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>`,
+  <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>${c.방문집계?`<p style="margin-top:24px;font-size:15px;color:var(--sub)">${t("쿠키 없이 방문 수, 머문 시간, 접속 국가와 기기 종류를 합계로만 집계합니다. 누구인지는 알 수 없습니다.")}</p>`:""}`,
  video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
   return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+`<div class="list">${s.영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn" style="margin-top:24px" href="#video">${t("다른 부위 보기")}</a>`
   :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div>`},
