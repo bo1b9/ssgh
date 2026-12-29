@@ -503,10 +503,10 @@ summary{border:1px solid var(--line);border-radius:14px;background:linear-gradie
 details{border:0}details p{margin:14px 4px 8px;padding:0 12px}
 details[open] summary{transform:translateY(3px);box-shadow:inset 0 2px 4px #17251f1f,0 2px 0 var(--edge);background:var(--tint)}
 .lang{min-height:44px;padding:0 12px;border-radius:22px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:16px;box-shadow:0 3px 0 var(--edge)}
-@media(max-width:350px){.top .lang{padding:0 8px;font-size:15px}.top .find{padding:0 9px}}
+@media(max-width:350px){.top .lang{padding:0 8px;font-size:15px}.top .find{padding:0 9px}.top .find svg{width:30px;height:30px}}
 /* ===== 검색 ===== */
 .bar{display:flex;align-items:center;gap:10px;min-height:56px;margin:14px 0 16px;padding:0 16px;border:2px solid var(--green);border-radius:16px;background:#fff;color:var(--sub);box-shadow:inset 0 2px 4px #17251f1a}
-form.bar{margin:22px 0 0}.bar svg,.find svg{width:24px;height:24px;flex:none;color:var(--green);stroke-width:2.5}.top .find{padding:0 10px}.d1 .find svg,.d2 .find svg{color:#fff}
+form.bar{margin:22px 0 0}.bar svg,.find svg{width:24px;height:24px;flex:none;color:var(--green);stroke-width:2.5}.top{align-items:center}.top .find{padding:0 13px;min-height:52px;border-radius:26px}.top .find svg{width:32px;height:32px}.d1 .find svg,.d2 .find svg{color:#fff}
 #q{flex:1;min-width:0;height:52px;border:0;outline:0;background:none;font:inherit;color:var(--ink)}form.bar:focus-within{outline:3px solid var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:14px 10px}.chips .btn{width:auto;min-height:48px;padding:6px 18px;border-radius:24px}
 .res small{display:block;font-weight:400;font-size:15px;color:var(--sub)}.res span:first-child{min-width:0;overflow-wrap:anywhere}mark{background:#ffe08a;color:inherit;border-radius:4px;padding:0 1px}
@@ -575,7 +575,7 @@ const t=k=>lang==="en"?has(영어,k)||has(UI,k)||k:k;
 let feel=c.버튼반응; try{const v=localStorage.getItem("feel");if(["sound","buzz","both","none"].includes(v))feel=v}catch{}
 let big; try{big=localStorage.getItem("big")==="1"}catch{}
 const lens='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>';
-const langBtn=()=>`<div class="top"><button type="button" class="lang" data-big>${t(big?"글자 작게":"글자 크게")}</button><a class="lang" href="#settings">${t("설정")}</a><a class="lang find" href="#search" aria-label="${t("검색")}">${lens}</a><button type="button" class="lang" data-lang lang="${lang==="ko"?"en":"ko"}">${lang==="ko"?"English":"한국어"}</button></div>`;
+const langBtn=()=>`<div class="top"><a class="lang find" href="#search" aria-label="${t("검색")}">${lens}</a><button type="button" class="lang" data-big>${t(big?"글자 작게":"글자 크게")}</button><a class="lang" href="#settings">${t("설정")}</a><button type="button" class="lang" data-lang lang="${lang==="ko"?"en":"ko"}">${lang==="ko"?"English":"한국어"}</button></div>`;
 // 방문 수와 머문 시간: 방문 1번, 그리고 10초·1분·3분·5분·10분을 넘길 때마다 1번씩만 셉니다.
 // 쿠키를 쓰지 않고, 누구인지·어떤 화면을 보았는지는 보내지 않습니다. 앱이 화면에 보이는 동안만 시간을 잽니다.
 if(/^[a-z0-9-]+$/.test(c.방문집계)&&location.protocol==="https:"){
