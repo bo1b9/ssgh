@@ -205,7 +205,7 @@ const 내용 = {
   ],
   // [안내문 제목, 파일 주소, 영어 파일 주소(있을 때만)]  앱 안의 안내글은 "#guide/id"로 연결합니다.
   안내문: [
-    { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "#guide/steps", "#guide/steps"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
+    { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "#guide/steps", "#guide/steps"], ["입원·퇴원 준비물", "#check", "#check"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
     { 이름: "수술 후", 파일: [["빨리 오셔야 할 때", "#guide/warn", "#guide/warn"]] },
     { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
     { 이름: "재활", 파일: [["재활 안내문", ""]] }
@@ -251,7 +251,7 @@ const 내용 = {
     { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
     { 이름: "입원·면회", 질문: [["밤이나 휴일에도 골절로 입원할 수 있나요?", "네, 365일 24시간 입원할 수 있습니다. 010-8561-1185로 전화해 주세요."], ["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
     { 이름: "퇴원 후", 질문: [["수술 후 샤워는 언제 할 수 있나요?", "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다."]] },
-    { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요."]] }
+    { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. '서류 발급' 메뉴를 확인해 주세요."]] }
   ]
 };
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
@@ -435,7 +435,7 @@ const 영어 = {
   "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.": "Yes, every weekend: Saturday 09:00–13:00 and 17:00–21:00, and Sunday 14:00–19:00. To see a specific doctor, please call before you come.",
   "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다.": "We call your room when the bill is ready. Pay at the admission & discharge desk, then give the discharge slip to the nurses’ station. They will give you your medicines and next appointment date.",
   "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다.": "You can request receipts, itemized bills, visit and admission confirmations, and reissued certificates online. You need a mobile phone registered in your own name. First-time medical certificates are issued by the department that treated you.",
-  "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요.": "Yes. They need a consent form signed by you, proof of relationship and other documents. See ‘Medical records & documents’ on the home screen."
+  "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. '서류 발급' 메뉴를 확인해 주세요.": "Yes. They need a consent form signed by you, proof of relationship and other documents. See ‘Documents’ in the menu."
 };
 /* ===== 여기까지 ===== */
 </script>
@@ -484,8 +484,8 @@ summary::after{content:"+";font-size:26px;color:var(--green)}
 details[open] summary::after{content:"−"}
 details{border-bottom:1px solid var(--line)}details p{margin:0 0 20px;white-space:pre-line}
 /* ===== 튀어나온 버튼: 누르면 들어갑니다 ===== */
-.btn,.main,.alert,.tile,a.row,summary,.lang,.back{--edge:#b9cbc2;position:relative;box-shadow:inset 0 1px 0 #fff9,0 5px 0 var(--edge),0 9px 14px #17251f24;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.btn:active,.main:active,.alert:active,.tile:active,a.row:active,summary:active,.lang:active,.back:active,.down{transform:translateY(5px)!important;box-shadow:inset 0 2px 5px #17251f33,0 0 0 var(--edge)!important}
+.btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back{--edge:#b9cbc2;position:relative;box-shadow:inset 0 1px 0 #fff9,0 5px 0 var(--edge),0 9px 14px #17251f24;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn:active,.main:active,.alert:active,.tile:active,.copy:active,a.row:active,summary:active,.lang:active,.back:active,.down{transform:translateY(5px)!important;box-shadow:inset 0 2px 5px #17251f33,0 0 0 var(--edge)!important}
 .btn{background:linear-gradient(#f1f8f4,#d5e7dd);--edge:#9dbbad}
 .main,.solid{--edge:#063526;background:linear-gradient(#13765b,#0c5a45);box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 var(--edge),0 10px 16px #17251f38}
 .main{--edge:#063526;padding-right:56px}.main::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:40px;line-height:1}
@@ -516,9 +516,16 @@ details[open] summary{transform:translateY(3px);box-shadow:inset 0 2px 4px #1725
 .sheet>.press:first-child,.sheet>.tiles:first-child,.sheet>.list:first-child{margin-top:22px}.sheet>.list:not(.press):first-child{border-top:0;margin-top:8px}
 @keyframes in{from{transform:translateX(70px);opacity:0}}@keyframes out{from{transform:translateX(-70px);opacity:0}}
 .fwd{animation:in .28s cubic-bezier(.2,.8,.3,1)}.bwd{animation:out .28s cubic-bezier(.2,.8,.3,1)}
+.copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:72px;padding:10px 12px 10px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fff,#f3f7f5);font-weight:600}
+.copy small{display:block;font-size:15px;font-weight:400;color:var(--sub)}.copy b{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:var(--tint);color:var(--green);font-size:16px;white-space:nowrap}
+.copy i{font-style:normal}.copy svg{width:20px;height:20px;stroke-width:2}.copy.done b{background:var(--green);color:#fff}
+nav{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:1 0 auto;padding:0 13px;white-space:nowrap}
+nav::before,nav::after{position:sticky;z-index:1;flex:none;width:36px;display:grid;align-items:center;font-size:26px;line-height:1;color:var(--green);pointer-events:none;visibility:hidden}
+nav::before{content:"‹";left:-4px;margin-right:-40px;background:linear-gradient(270deg,#fff0,#fff 55%)}nav::after{content:"›";right:-4px;margin-left:-40px;justify-items:end;background:linear-gradient(90deg,#fff0,#fff 55%)}
+nav.l::before,nav.r::after{visibility:visible}
 nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:4px}nav a{min-height:54px;border-radius:12px}
 nav a[aria-current]{background:var(--tint);box-shadow:inset 0 3px 6px #17251f30}
-@media(prefers-reduced-motion:reduce){.fwd,.bwd{animation:none}.btn,.main,.alert,.tile,a.row,summary,.lang,.back{transition:none}}
+@media(prefers-reduced-motion:reduce){.fwd,.bwd{animation:none}.btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back{transition:none}}
 </style>
 </head>
 <body>
@@ -531,19 +538,19 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
- "글자 크게":"Larger text","글자 보통으로":"Normal text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel","병원 이용 안내":"Using the hospital",
+ "글자 크게":"Larger text","글자 보통으로":"Normal text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
  "의료진 소개":"Our doctors","진료과":"Department","전문분야":"Specialty",
  "입원·퇴원 준비물":"Admission & discharge checklist","체크한 내용은 이 휴대폰에만 저장됩니다.":"Your ticks are saved only on this phone.","모두 지우기":"Clear all",
- "서류 발급 안내":"Medical records & documents","서식 내려받기":"Forms",
+ "서식 내려받기":"Forms",
  
  "층별 안내":"Floor guide",
  "재활 운동 동영상":"Rehab exercise videos","운동과 질환 설명 영상을 부위별로 안내합니다":"Exercise and health videos by body part","부위를 골라주세요.":"Choose a body part.",
- "전화하기":"Call us","오시는 길·진료시간":"Directions and opening hours","설정":"Settings","버튼을 누를 때":"When you press a button","소리":"Sound","짧은 진동":"Short vibration","소리와 진동 둘 다":"Sound and vibration","둘 다 끄기":"Neither","누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"Changes apply at once and are remembered.","이 휴대폰에서는 진동이 되지 않습니다.":"This phone does not support vibration.","야간·휴일 골절 입원":"Fracture admission, nights and holidays","365일 24시간 입원할 수 있습니다.":"You can be admitted 24 hours a day, 365 days a year.","24시간 전화":"24-hour line","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
+ "전화하기":"Call us","무엇을 찾으세요?":"What are you looking for?","진료시간·의료진":"Hours and doctors","입원·수술":"Your stay","서류 발급":"Documents","복사":"Copy","복사됨":"Copied","주소를 복사했습니다":"Address copied","복사하지 못했습니다":"Could not copy","오시는 길·진료시간":"Directions and opening hours","설정":"Settings","버튼을 누를 때":"When you press a button","소리":"Sound","짧은 진동":"Short vibration","소리와 진동 둘 다":"Sound and vibration","둘 다 끄기":"Neither","누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"Changes apply at once and are remembered.","이 휴대폰에서는 진동이 되지 않습니다.":"This phone does not support vibration.","야간·휴일 골절 입원":"Fracture admission, nights and holidays","365일 24시간 입원할 수 있습니다.":"You can be admitted 24 hours a day, 365 days a year.","24시간 전화":"24-hour line","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","병원 홈페이지":"Hospital website",
  "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
- "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
- "자주 묻는 질문":"Frequently asked questions","질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
+ "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
+ "질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
  "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
- "메뉴":"Menu","홈":"Home","재활영상":"Videos","질문":"FAQ","오시는 길 메뉴":"Visit",
+ "메뉴":"Menu","홈":"Home","재활영상":"Videos",
 };
 const has=(o,k)=>Object.hasOwn(o,k)&&o[k];
 const t=k=>lang==="en"?has(영어,k)||has(UI,k)||k:k;
@@ -573,6 +580,8 @@ let at={depth:0};
 const head=(h,p="")=>`<header>${langBtn()}${at.depth?`<a class="back" href="#${at.up}"><b aria-hidden="true">‹</b>${t(at.upName)}</a>`:""}<h1 tabindex="-1">${esc(t(h))}</h1>${p?`<p>${esc(t(p))}</p>`:""}</header>`;
 const q=encodeURIComponent(c.병원이름), tel=()=>{const n=lang==="en"&&c.영어전화번호||c.전화번호;return n&&"tel:"+n.replace(/[^0-9+]/g,"")};
 const hours=()=>`<h2>${t("진료시간")}</h2><div class="list">${c.진료시간.map(x=>row(...x)).join("")}</div>`;
+const pic=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${{time:'<circle cx="32" cy="32" r="24"/><path d="M32 17v15l10 7" stroke="#f2b63d" stroke-width="5"/>',bed:'<path d="M6 14v38M6 42h52v10M58 42V32a8 8 0 0 0-8-8H28v18"/><circle cx="17" cy="31" r="6" fill="#f2b63d" stroke="none"/>',paper:'<path d="M14 6h24l12 12v40H14zM38 6v12h12"/><path d="M22 30h20M22 39h20M22 48h12" stroke="#f2b63d" stroke-width="4"/>',ask:'<path d="M8 10h48v34H32L20 56V44H8z"/><path d="M26 22a6 6 0 1 1 8 6c-2 1-2 2-2 4M32 37.500v.5" stroke="#f2b63d" stroke-width="5"/>'}[id]}</svg>`;
+const copy=(a,b)=>{const v=t(b);return `<button type="button" class="copy" data-copy="${esc(v)}"><span><small>${esc(t(a))}</small>${esc(v)}</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.500"/><path d="M16 8V5.500A2.500 2.500 0 0 0 13.500 3h-8A2.500 2.500 0 0 0 3 5.500v8A2.500 2.500 0 0 0 5.500 16H8"/></svg><i>${t("복사")}</i></b></button>`};
 const btn=(url,label,cls="btn")=>link(url,t(label),cls);
 const files=g=>`<div class="list press">${g.파일.map(f=>item(f,"열기")).join("")}</div>`;
 
@@ -583,57 +592,67 @@ const pages={
  home:()=>head(c.병원이름)+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동과 질환 설명 영상을 부위별로 안내합니다")}</a>
   <div class="pair">${btn(tel(),"전화하기")}<a class="btn" href="#visit">${t("오시는 길")}</a></div>
   <div class="pair">${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}${btn(c.카카오채널,"카카오톡 채널")}</div>
-  ${c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:""}
+  <h2>${t("무엇을 찾으세요?")}</h2><div class="tiles">${[["doctor","진료시간·의료진","time"],["doc","입원·수술","bed"],["paper","서류 발급","paper"],["faq","FAQ","ask"]].map(([h,l,i])=>`<a class="tile" href="#${h}">${pic(i)}${t(l)}</a>`).join("")}</div>
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
-  <section class="panel"><h2>${t("병원 이용 안내")}</h2><div class="list press">${[["doctor","의료진 소개"],["check","입원·퇴원 준비물"],["paper","서류 발급 안내"],["floor","층별 안내"]].map(([h,l])=>`<a class="row" href="#${h}"><span>${t(l)}</span><span aria-hidden="true">›</span></a>`).join("")}</div></section>
-  <section class="panel warm"><h2>${t("입원하시나요?")}</h2>${files(c.안내문[0])}</section><section class="panel flat">${hours()}</section>
+  ${c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:""}
   <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
  video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
   return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+`<div class="list press">${s.영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn" style="margin-top:24px" href="#video">${t("다른 부위 보기")}</a>`
   :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div>`},
- doc:()=>head("안내문","누르면 안내가 열립니다.")+c.안내문.map((g,i)=>`<section class="panel${i?"":" warm"}"><h2>${esc(t(g.이름))}</h2>${files(g)}</section>`).join(""),
+ doc:()=>head("입원·수술","누르면 안내가 열립니다.")+c.안내문.map((g,i)=>`<section class="panel${i?"":" warm"}"><h2>${esc(t(g.이름))}</h2>${files(g)}</section>`).join(""),
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]);
   return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.내원?`<div style="margin-top:32px">${btn("#visit","오시는 길·진료시간","btn solid")}</div>`:"")+`<a class="btn" style="margin-top:32px" href="#doc">${t("다른 안내문 보기")}</a>`},
- faq:()=>head("자주 묻는 질문","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
- doctor:()=>head("의료진 소개",c.의료진휴진안내)+`<div class="list">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div>`,
+ faq:()=>head("FAQ","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
+ doctor:()=>head("진료시간·의료진")+hours()+`<h2>${t("의료진 소개")}</h2><p style="margin-bottom:12px">${esc(t(c.의료진휴진안내))}</p><div class="list">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div>`,
  check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
  paper:()=>{const ul=(l,tag="ul")=>`<${tag} class="need">${l.map(x=>`<li>${esc(t(x))}</li>`).join("")}</${tag}>`;
-  return head("서류 발급 안내")+`<h2>${t("인터넷으로 받기")}</h2><p>${t("진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.")}</p><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div>
+  return head("서류 발급")+`<h2>${t("인터넷으로 받기")}</h2><p>${t("진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.")}</p><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div>
   <h2>${t("병원에서 받는 순서")}</h2>${ul(c.서류발급순서,"ol")}
   <h2>${t("진료기록 사본에 필요한 서류")}</h2><p>${t("나이가 따로 없으면 만 17세 이상 환자 기준입니다.")}</p>${c.서류발급.map(g=>`<h3>${esc(t(g.이름))}</h3>${ul(g.목록)}`).join("")}
   <h2>${t("서식 내려받기")}</h2><p style="margin-bottom:12px">${t("환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.")}</p><div class="list press">${c.서류서식.map(f=>item(f,"열기")).join("")}</div><div style="margin-top:24px">${btn(tel(),"전화하기")}</div>`},
  settings:()=>head("설정")+`<h2>${t("버튼을 누를 때")}</h2><div class="list">${[["sound","소리"],["buzz","짧은 진동"],["both","소리와 진동 둘 다"],["none","둘 다 끄기"]].map(([k,l])=>`<label class="check"><input type="radio" name="feel" data-feel="${k}" ${feel===k?"checked":""}><span>${t(l)}</span></label>`).join("")}</div><p style="margin-top:14px">${t(navigator.vibrate?"누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"이 휴대폰에서는 진동이 되지 않습니다.")}</p>`,
  floor:()=>head("층별 안내")+`<div class="list">${c.층별안내.map(x=>block(...x)).join("")}</div>`,
- visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="list" style="margin-bottom:20px">${c.상세주소.map(x=>block(...x)).join("")}</div><div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
-  <h2>${t("대중교통")}</h2><div class="list">${[...c.지하철,...c.버스].map(x=>block(...x)).join("")}</div><h2>${t("주차")}</h2><div class="list">${c.주차.map(x=>row(...x)).join("")}</div>${hours()}`
+ visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="press" style="margin:22px 0 20px">${c.상세주소.map(x=>copy(...x)).join("")}</div><div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
+  <h2>${t("대중교통")}</h2><div class="list">${[...c.지하철,...c.버스].map(x=>block(...x)).join("")}</div><h2>${t("주차")}</h2><div class="list">${c.주차.map(x=>row(...x)).join("")}</div><div style="margin-top:24px"><a class="btn" href="#floor">${t("층별 안내")}</a></div>${hours()}`
 };
 let ticks=[]; try{ticks=JSON.parse(localStorage.getItem("ticks"))||[]}catch{}
 const saveTicks=()=>{try{localStorage.setItem("ticks",JSON.stringify(ticks))}catch{}};
 app.addEventListener("change",e=>{const k=e.target.dataset.check;if(!k)return;ticks=ticks.filter(x=>x!==k);if(e.target.checked)ticks.push(k);saveTicks()});
-let first=true, last=null; const seen={}; let y=0; addEventListener("scroll",()=>{y=scrollY},{passive:true});
+let first=true, last=null, origin=""; const seen={}; let y=0; addEventListener("scroll",()=>{y=scrollY},{passive:true});
 function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
- $("nav").innerHTML=[["home","홈"],["video","재활영상"],["doc","안내문"],["faq","질문"],["visit","오시는 길"]].map(([h,l])=>`<a href="#${h}">${t(h==="visit"&&lang==="en"?"오시는 길 메뉴":l)}</a>`).join("");
+ const nav=$("nav"), nx=nav.scrollLeft;
+ nav.innerHTML=[["home","홈"],["video","재활영상"],["doc","입원·수술"],["doctor","진료시간"],["paper","서류 발급"],["visit","오시는 길"],["faq","FAQ"]].map(([h,l])=>`<a href="#${h}">${t(l)}</a>`).join(""); nav.scrollLeft=nx;
  const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
  // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
  const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
- at=inner?{depth:2,up:page==="guide"?"doc":"video",upName:page==="guide"?"안내문":"재활영상"}:{depth:page==="home"?0:1,up:"home",upName:"홈"};
- const key=page+"/"+(inner?id:""), moved=last&&last.key!==key, back=moved&&at.depth<last.depth; if(moved)seen[last.key]=y;
+ const key=page+"/"+(inner?id:""), moved=last&&last.key!==key; if(moved)origin=last.depth?"":key;
+ const up={guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?["video","재활영상"]:0), par=up&&origin!==key&&!(page==="guide"&&!inner)?up:["home","홈"];
+ at={depth:page==="home"?0:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
+ const back=moved&&at.depth<last.depth; if(moved)seen[last.key]=y;
  app.innerHTML=pages[page](id)+(c.변경안내?`<p class="note">${esc(t(c.변경안내))}</p>`:"");
  app.className="d"+at.depth;
  if(at.depth){const d=document.createElement("div"); d.className="sheet"; d.append(...[...app.childNodes].slice(1)); app.append(d)}
  if(moved&&at.depth!==last.depth)[...app.children].forEach(e=>e.classList.add(back?"bwd":"fwd"));
  last={key,depth:at.depth}; y=back&&seen[key]||0; scrollTo(0,y);
- document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+(["doctor","check","paper","floor","settings"].includes(page)?"home":page==="guide"?"doc":page)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ const tab={settings:"home",guide:"doc",check:"doc",floor:"visit"}[page]||page;
+ nav.querySelectorAll("a").forEach(a=>{if(a.hash!=="#"+tab)return; a.setAttribute("aria-current","page"); nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:first?"auto":"smooth"})}); edge();
  if(!first)$("h1").focus({preventScroll:true}); first=false;
 }
-let timer;
+// 아래 탭은 좌우로 밀 수 있습니다. 더 있는 쪽 끝을 흐리게 보여줍니다.
+function edge(){const n=$("nav"); n.classList.toggle("l",n.scrollLeft>4); n.classList.toggle("r",n.scrollLeft+n.clientWidth<n.scrollWidth-4)}
+$("nav").addEventListener("scroll",edge,{passive:true}); addEventListener("resize",edge);
+let timer; const toast=m=>{$("#toast").textContent=m;$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)};
+const copyText=async v=>{try{await navigator.clipboard.writeText(v);return true}catch{} // 카카오톡 안에서처럼 막힌 곳은 아래 방법으로 복사합니다.
+ const x=document.createElement("textarea"); x.value=v; x.readOnly=true; x.style.cssText="position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(x); x.select(); x.setSelectionRange(0,v.length); let ok=false; try{ok=document.execCommand("copy")}catch{} x.remove(); return ok};
 document.addEventListener("click",e=>{const k=e.target.closest("[data-lang],[data-big]"); if(!k)return; const isBig="big" in k.dataset;
  if(isBig)big=!big;else lang=lang==="ko"?"en":"ko"; try{localStorage.setItem("lang",lang);localStorage.setItem("big",big?"1":"0")}catch{}
  show()});
 app.onclick=e=>{const a=e.target.closest("[data-empty]");
- if(a){e.preventDefault();$("#toast").textContent=t("아직 준비 중입니다");$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)}
+ if(a){e.preventDefault();toast(t("아직 준비 중입니다"))}
+ const k=e.target.closest("[data-copy]");
+ if(k)copyText(k.dataset.copy).then(ok=>{toast(t(ok?"주소를 복사했습니다":"복사하지 못했습니다")); if(ok){const i=k.querySelector("i"); k.classList.add("done"); i.textContent=t("복사됨"); setTimeout(()=>{k.classList.remove("done");i.textContent=t("복사")},2000)}})
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
 // 버튼 소리: 부드러운 나무 건반 같은 "톡". 휴대폰 스피커는 낮은 음을 못 내므로 800Hz 이상으로 만듭니다.
 // 소리 크기는 .13 숫자로 조절합니다.
@@ -647,7 +666,7 @@ const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.
  return audio.state==="running"?Promise.resolve():audio.resume()}catch{return Promise.reject()}};
 const feels=k=>feel===k||feel==="both";
 document.addEventListener("touchend",()=>{if(feels("sound"))wake().catch(()=>{})},{passive:true}); // 첫 소리가 늦지 않게 미리 깨웁니다.
-document.addEventListener("click",e=>{const el=e.target.closest(".btn,.main,.alert,.tile,a.row,summary,.lang,.back,nav a,[data-check],[data-feel]"); if(!el)return;
+document.addEventListener("click",e=>{const el=e.target.closest(".btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back,nav a,[data-check],[data-feel]"); if(!el)return;
  if(el.dataset.feel){feel=el.dataset.feel;try{localStorage.setItem("feel",feel)}catch{}}
  if(feels("sound"))wake().then(()=>click(audio)).catch(()=>{});
  if(feels("buzz"))try{navigator.vibrate&&navigator.vibrate(40)}catch{}},true);
