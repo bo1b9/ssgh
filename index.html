@@ -452,8 +452,8 @@ button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button{border:0;background:none;text-align:left}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{padding:16px 0}
-.top{display:flex;justify-content:space-between;gap:5px}.top .lang{flex:none;white-space:nowrap}.big .top{zoom:.8333}a.lang{display:flex;align-items:center}
-.big #app{zoom:1.2}
+.top{display:flex;justify-content:space-between;gap:5px}.top .lang{flex:none;white-space:nowrap}.big .top{zoom:.6667}a.lang{display:flex;align-items:center}
+.big #app{zoom:1.5}
 .check{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
 .check input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--green)}
 .check input[type=checkbox]:checked+span{color:var(--sub);text-decoration:line-through}
@@ -537,6 +537,13 @@ nav.l::before,nav.r::after{visibility:visible}
 nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:4px}nav a{min-height:54px;border-radius:12px}
 nav a[aria-current]{background:var(--tint);box-shadow:inset 0 3px 6px #17251f30}
 @media(prefers-reduced-motion:reduce){.fwd,.bwd{animation:none}.btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back{transition:none}}
+/* ===== 글자 크게 보기: 글자는 1.5배, 여백은 줄여서 자리를 만듭니다 ===== */
+.big nav a{font-size:21px}
+.big #app{padding:0 12px 90px}.big .d1>header,.big .d2>header{margin:0 -12px;padding:12px 12px 40px}
+.big .d1>.sheet,.big .d2>.sheet{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.big h1{font-size:25px}.big .bar{padding:0 12px;gap:8px}.big .bar span{font-size:16px;white-space:nowrap}
+.big .pair,.big .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.big .btn{padding-left:6px;padding-right:6px}.big .chips .btn{padding:4px 14px}
+.big .tile{padding:14px 4px}.big .main,.big .alert,.big .night{padding-left:16px;padding-right:16px}
+.big .copy{flex-wrap:wrap}.big .panel{padding-left:10px;padding-right:10px}.big .row{gap:8px}.big a.row{padding-left:12px;padding-right:12px}.big .row>*{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
