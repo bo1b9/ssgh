@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신세계서울병원</title>
+<script>
+/* 출처: 병원 홈페이지 ssghospital.com (2026년 12월 29일 확인) */
+/* ===== 내용 수정은 이 부분만 하면 됩니다. 따옴표 "" 안만 바꾸세요. =====
+   주소가 비어 있으면("") 화면에 "준비 중"으로 표시됩니다. */
+const 내용 = {
+  병원이름: "신세계서울병원",
+  전화번호: "1544-1180",
+  방문집계: "", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
+  홈페이지: "https://ssghospital.com/",
+  네이버예약: "https://map.naver.com/p/entry/place/1426484121?placePath=/home", // 네이버 병원 페이지(예약 버튼 있음). 예약 전용 주소가 있으면 바꾸세요.
+  // 영어 화면에서 쓰는 전화·홈페이지·예약 (영문 홈페이지 ssgseoulhospital.com 기준)
+  영어전화번호: "+82-10-5011-1185",
+  영어홈페이지: "https://ssgseoulhospital.com/",
+  영어예약: "https://ssgseoulhospital.com/appointment/",
+  카카오채널: "https://pf.kakao.com/_xkxmzvb",
+  네이버지도: "https://map.naver.com/p/entry/place/1426484121?placePath=/home",
+  주소: "서울 영등포구 경인로 841 (접수·수납 7층)",
+  진료시간: [["평일", "09:00–18:00"], ["점심시간", "13:00–14:00"], ["토요일", "09:00–13:00, 17:00–21:00"], ["일요일", "14:00–19:00"], ["공휴일", "14:00–19:00"], ["설·추석 연휴", "전화 문의"], ["내과·검진센터", "평일 08:30–17:30, 토요일 08:30–12:30"]],
+  의료진휴진안내: "의료진별로 휴가, 토요일 휴무, 설·추석 연휴에 휴진일 수 있습니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.",
+  진료시간표: "https://ssghospital.com/sub/s3/s1.php",
+  주차: [["이용 방법", "건물 주차장에 주차하세요."], ["외래 진료·퇴원 당일", "최대 4시간"], ["입원 당일", "당일 하루"], ["병문안·면회", "최대 1시간"]],
+  지하철: [["1호선 영등포역", "5번 출구 앞, 영등포동4가 우체국 건물 7층"]],
+  버스: [["경방타임스퀘어·신세계백화점역 정류장", "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, 영등포03, 영등포04, 영등포05"], ["영등포역 정류장", "10, 11-1, 11-2, 83, 88, 530, 160, 503, 600, 662, 5615, 5618, 6512, 6513, 6515, 301, 320"]],
+  // [영상 제목, 유튜브 주소, 영어 영상 주소(있을 때만)]
+  // 영상: [] 처럼 비어 있는 부위는 "준비 중"으로 표시됩니다.
+  재활영상: [
+    { id: "spine", 이름: "척추", 영상: [] },
+    { id: "shoulder", 이름: "어깨", 영상: [["어깨 스트레칭", "https://youtu.be/hlE-VLRUbJE"], ["어깨 오십견 운동", "https://youtu.be/1VroDlljHE8"], ["어깨 회전근개파열 설명", "https://youtu.be/KjkOsWF0OOE"]] },
+    { id: "elbow", 이름: "팔꿈치", 영상: [] },
+    { id: "wrist", 이름: "손목", 영상: [] },
+    { id: "finger", 이름: "손가락", 영상: [] },
+    { id: "knee", 이름: "무릎", 영상: [["앞 무릎 통증에 효과적인 운동", "https://youtu.be/EPkB7MTCAf8"], ["무릎 앞쪽 통증 운동", "https://youtu.be/RIpUARzy0gY"]] },
+    { id: "ankle", 이름: "발목", 영상: [["발목 불안정성 수술 후 운동", "https://youtu.be/TMpBTZzQFyw"], ["통풍과 예방법", "https://youtu.be/2SEPKni8Fr4"]] }
+  ],
+  // 앱 안에서 바로 읽는 안내문입니다. 모든 문장은 ["한국어", "영어"] 한 쌍입니다.
+  안내글: [
+    { id: "surgery", 제목: ["수술환자 입원 안내", "Surgical patient admission guide"], 묶음: [
+      { 제목: ["입원과 수술 시간", "Admission and surgery time"], 내용: [
+        ["입원하는 날 7층 원무과에서 입원 수속을 해 주세요.", "On your admission day, please check in at the administration department on the 7th floor."],
+        ["수술 시간은 수술 전 검사와 마취 평가에 따라 정해지며, 안전한 준비를 위해 바뀔 수 있습니다.", "Your surgery time depends on the preoperative tests and anesthesia evaluation, and may change so we can prepare safely."],
+        ["검사 결과에 따라 수술이 연기되거나 취소될 수 있고, 다른 병원 진료가 필요할 수 있습니다.", "Depending on your test results, surgery may be postponed or cancelled, or you may need care at another hospital."],
+        ["병실은 입원 당일 상황에 따라 배정되며, 미리 예약하기 어렵습니다.", "Rooms are assigned on the day of admission and are difficult to reserve in advance."]
+      ] },
+      { 제목: ["금식", "Fasting before surgery"], 내용: [
+        ["수술 전날 저녁 식사 후 밤 12시부터 금식입니다.", "Do not eat or drink from midnight the night before your surgery."],
+        ["수술 중 폐합병증을 막기 위해 물, 껌, 담배, 술도 모두 안 됩니다.", "To prevent lung complications during surgery, water, gum, cigarettes and alcohol are also not allowed."],
+        ["금식이 지켜지지 않으면 수술이 바뀌거나 연기될 수 있습니다.", "If you do not fast, your surgery may be changed or postponed."]
+      ] },
+      { 제목: ["입원 준비", "What to prepare"], 내용: [
+        ["세면도구, 물컵, 슬리퍼, 휴지, 개인 속옷, AUX 이어폰 등 개인용품을 준비해 주세요.", "Please bring personal items such as toiletries, a cup, slippers, tissues, underwear and AUX earphones."],
+        ["귀중품은 잃어버려도 병원에서 책임지지 않으니 가져오지 않는 것이 좋습니다.", "The hospital is not responsible for lost valuables, so it is better not to bring them."],
+        ["수술할 때는 화장을 하지 않습니다. 금속 액세서리와 매니큐어는 미리 꼭 제거해 주세요.", "Do not wear makeup for surgery. Remove metal accessories and nail polish beforehand."],
+        ["렌즈, 안경, 틀니, 보청기는 수술 당일에 착용하지 않습니다.", "Do not wear contact lenses, glasses, dentures or hearing aids on the day of surgery."]
+      ] },
+      { 제목: ["보호자와 공동간병실", "Caregivers and shared nursing room"], 내용: [
+        ["수술 후 환자의 안정을 위해 보호자가 함께 오셔야 합니다. 보호자 이불은 따로 준비해 주세요.", "A family member or caregiver must accompany you after surgery. Please bring a separate blanket for them."],
+        ["보호자가 함께하기 어려우면 공동간병실을 이용할 수 있습니다. 4인실 24시간 간병이며 하루 6만 원이 추가됩니다.", "If no one can stay with you, you can use the shared nursing room: a 4-person room with 24-hour caregiver service for an additional 60,000 won per day."]
+      ] },
+      { 제목: ["수술 전 약 복용", "Medicines before surgery"], 내용: [
+        ["약 처방전과 복용 중인 약을 충분히 준비해 오세요.", "Bring your prescriptions and enough of the medicines you are taking."],
+        ["고혈압약, 심장약: 수술 당일 아침에 일어나자마자 한 모금 정도의 적은 물과 함께 드세요.", "Blood pressure and heart medicines: take them as soon as you wake up on the morning of surgery, with only a small sip of water."],
+        ["당뇨약: 수술 당일 아침에는 드시지 마세요. 저혈당 위험이 있습니다.", "Diabetes medicines: do not take them on the morning of surgery because of the risk of low blood sugar."],
+        ["아스피린, 혈액순환제 등은 중단해야 합니다. 언제부터 끊을지는 병원에서 받은 안내문의 날짜를 따라 주세요.", "Aspirin, blood circulation medicines and some others must be stopped. Follow the stop date written on the guide the hospital gave you."],
+        ["약 복용은 수술 종류와 주치의 판단에 따라 달라질 수 있습니다. 주치의의 안내를 먼저 따라 주세요.", "Instructions may differ depending on your surgery and your doctor’s judgment. Always follow your doctor’s instructions first."]
+      ] },
+      { 제목: ["면회와 호흡기 증상", "Visiting and respiratory symptoms"], 내용: [
+        ["면회는 저녁 8시까지입니다.", "Visiting hours end at 8 p.m."],
+        ["호흡기 질환과 방역지침에 따라 마스크 착용을 권할 수 있습니다.", "You may be asked to wear a mask, depending on respiratory illness and national quarantine guidelines."],
+        ["입원 당일 환자나 보호자에게 호흡기 증상이 있으면 관련 검사를 권할 수 있습니다.", "If you or your caregiver has respiratory symptoms on admission day, a respiratory test may be recommended."]
+      ] },
+      { 제목: ["주차와 수술 예약 변경", "Parking and changing your surgery date"], 내용: [
+        ["입원 당일과 퇴원 당일에 주차할 수 있습니다.", "Parking is available on the days of admission and discharge."],
+        ["수술 예약, 취소, 변경은 수술 예정일 4~5일 전까지 전화(1544-1180)로 해 주세요.", "To book, cancel or change surgery, call 1544-1180 at least 4 to 5 days before the scheduled date."]
+      ] },
+      { 제목: ["척추 수술을 받으시는 분", "If you are having spine surgery"], 내용: [
+        ["약물, 주사, 물리치료 등 보존치료를 충분히 받았다는 기록이 꼭 필요합니다. 건강보험심사평가원 필수 서류입니다.", "If you are enrolled in Korea’s National Health Insurance, you must bring records showing you received conservative treatment such as medicine, injections or physical therapy."],
+        ["필요한 서류: 의사가 작성한 날짜별 외래·입원 진료기록지. 심사 중 부족하면 추가로 요청할 수 있습니다.", "Required: outpatient or inpatient medical records for each visit, written by a doctor. More documents may be requested during the review."],
+        ["필요한 기간: 내시경 수술은 최근 6주~3개월 이상, 유합술은 최근 3개월 이상.", "Period covered: at least the last 6 weeks to 3 months for endoscopic surgery, and at least the last 3 months for spinal fusion."],
+        ["제출 방법: 입원할 때 원무과에 내거나 팩스(02-2633-8870)로 보내 주세요.", "Submit them to the administration department when you are admitted, or by fax (02-2633-8870)."]
+      ] }
+    ] },
+    { id: "stay", 제목: ["입원생활 안내", "Inpatient guide"], 묶음: [
+      { 제목: ["면회시간", "Visiting hours"], 내용: [
+        ["환자의 안정을 위해 오후 8시 이후에는 면회를 제한합니다.", "For the comfort and rest of our patients, visiting is restricted after 8:00 p.m."]
+      ] },
+      { 제목: ["식사시간", "Meal times"], 내용: [
+        ["아침 07:30, 점심 12:30, 저녁 17:30", "Breakfast 07:30, lunch 12:30, dinner 17:30"],
+        ["식사 변경은 식사시간 1시간 30분 전까지 간호사에게 알려 주세요. 그 이후에는 바꿀 수 없습니다.", "To change your meal, tell the nursing staff at least 1 hour and 30 minutes before mealtime. Later requests cannot be accommodated."],
+        ["식중독 등을 막기 위해 배달음식을 포함한 외부 음식은 가져올 수 없습니다.", "To prevent foodborne illness, outside food, including delivery meals, is strictly prohibited."]
+      ] },
+      { 제목: ["간호사 호출", "Calling a nurse"], 내용: [
+        ["TV 화면과 연결된 리모컨의 ☎ 버튼을 누르세요.", "Press the ☎ button on the remote control connected to the screen."]
+      ] },
+      { 제목: ["넘어짐 주의", "Preventing falls"], 내용: [
+        ["침대에서 떨어질 수 있으니 침대 난간을 항상 올려 주세요.", "You could fall from the bed, so please keep the bed rails raised at all times."],
+        ["주무시기 전에 화장실에 다녀오세요.", "We recommend using the restroom before going to bed."]
+      ] },
+      { 제목: ["외출", "Leaving the hospital"], 내용: [
+        ["반드시 주치의의 허락을 받아야 합니다. 자리를 비울 때는 간호사실에 알리고 휴대폰을 꼭 가지고 가세요.", "You need your doctor’s approval to leave the hospital. Tell the nurses’ station if you will be away from your room, and carry your mobile phone."]
+      ] },
+      { 제목: ["병동 시설", "Ward facilities"], 내용: [
+        ["식수: 탕비실 정수기를 이용해 주세요.", "Drinking water: use the water dispenser in the pantry."],
+        ["사용한 린넨: 간호사실 앞 세탁물 버리는 곳에 넣어 주세요.", "Used linen: place it in the laundry collection area in front of the nurses’ station."],
+        ["냉장고: 침대마다 있습니다. 깨끗이 사용해 주세요.", "Refrigerator: there is one at each bedside. Please keep it clean."],
+        ["전자레인지: 환자식을 데울 때만 사용하고, 냄새가 강한 음식은 데우지 마세요.", "Microwave: only for reheating patient meals. Please do not heat foods with strong odors."],
+        ["샴푸실·샤워실: 오후 10시 이후에는 사용할 수 없습니다. 미끄러우니 조심하세요.", "Shampoo and shower rooms: do not use after 10 p.m. Floors may be slippery, so please be careful."]
+      ] },
+      { 제목: ["귀중품과 옷장", "Valuables and lockers"], 내용: [
+        ["귀중품은 직접 지니거나 옷장에 보관해 주세요. 관리 소홀로 잃어버린 물건은 병원에서 책임지지 않습니다.", "Keep valuables with you or in the locker. The hospital is not responsible for loss due to negligence."],
+        ["옷장은 비밀번호 4자리로 잠그고, 같은 번호로 엽니다.", "Lock the locker with a 4-digit code and use the same code to open it."]
+      ] },
+      { 제목: ["금연·금주", "No smoking or alcohol"], 내용: [
+        ["병원은 금연구역이며, 술도 마실 수 없습니다.", "Smoking and alcohol are not permitted anywhere in the hospital."]
+      ] },
+      { 제목: ["화재 예방", "Fire safety"], 내용: [
+        ["개인 전열 기구 사용과 취사는 할 수 없습니다.", "Personal electrical heating devices and cooking are prohibited."],
+        ["불이 나면 병원 직원의 안내를 따라 주세요.", "In case of fire, stay calm and follow the hospital staff’s guidance."]
+      ] },
+      { 제목: ["와이파이", "Wi-Fi"], 내용: [
+        ["입원 환자용 와이파이가 있습니다. 비밀번호는 병동 간호사실에 문의해 주세요.", "Wi-Fi is available for inpatients. Please ask the nurses’ station for the password."]
+      ] },
+      { 제목: ["서류 신청", "Medical certificates"], 내용: [
+        ["진단서, 입·퇴원확인서 등은 퇴원 2~3일 전에 원무과에 신청해 주세요.", "Request medical certificates, admission or discharge statements and other documents from the administration department 2–3 days before discharge."]
+      ] }
+    ] },
+    { id: "aftersurgery", 제목: ["무통주사와 수술 후 식사", "Pain pump and eating after surgery"], 묶음: [
+      { 제목: ["무통주사(자가통증조절장치)", "PCA (patient-controlled pain relief) device"], 내용: [
+        ["초록색 버튼을 꾹 누르면 적은 양의 약이 들어갑니다.", "Press and hold the green button to receive a small amount of medication."],
+        ["버튼을 눌러야만 약이 들어갑니다.", "The medication is delivered only when you press the button."],
+        ["10분마다 1번 들어갈 수 있습니다.", "It can be given once every 10 minutes."],
+        ["구역, 구토, 두통, 어지럼증 등 부작용이 생길 수 있습니다. 증상이 있으면 간호사에게 알려 주세요.", "You may have side effects such as nausea, vomiting, headache or dizziness. If you do, please tell a nurse."]
+      ] },
+      { 제목: ["수술 후 식사", "Eating after surgery"], 내용: [
+        ["간호사가 알려 드린 시간까지 금식하세요. 마취 방법에 따라 시간이 다릅니다.", "Do not eat or drink until the time your nurse gives you. The time depends on your type of anesthesia."],
+        ["금식이 풀리면 물부터 조금씩 드세요.", "When fasting ends, start with small amounts of water."],
+        ["물을 마시고 괜찮으면 죽부터 드세요.", "If you feel fine after drinking water, begin with soft porridge."]
+      ] }
+    ] },
+    { id: "exam", 제목: ["검사 받으시는 분", "Tests and examinations"], 묶음: [
+      { 제목: ["접수", "Check-in"], 내용: [
+        ["7층 원무과에서 번호표를 뽑아 주세요.", "Please take a number ticket at the administration department on the 7th floor."],
+        ["다른 병원의 검사 CD나 서류를 가져오셨다면 진료 전에 원무과에 내 주세요.", "If you brought test CDs or documents from another hospital, submit them to the administration department before seeing the doctor."],
+        ["받으신 검사 안내문을 가지고 기다리시면 순서대로 불러 드립니다.", "Keep your examination guide sheet with you. We will call you in order."]
+      ] },
+      { 제목: ["X-ray·CT·초음파·MRI", "X-ray, CT, ultrasound and MRI"], 내용: [
+        ["검사 안내문을 영상 접수함에 순서대로 넣어 주세요.", "Place your guide sheet in the radiology reception box in order."],
+        ["MRI는 검사 20분 전까지 와 주세요.", "For an MRI, please arrive 20 minutes before your examination time."]
+      ] },
+      { 제목: ["검사 위치", "Where to go"], 내용: [
+        ["2층: 물리치료, 도수치료, 족저압 검사, 체형(동작) 분석 검사", "2F: physical therapy, manual therapy, foot pressure test, posture (movement) analysis"],
+        ["6층: 건강검진, 내시경, 혈액·소변 검사, 심전도, 폐기능, 3.0T MRI, 흉부 X-ray", "6F: health check-ups, endoscopy, blood and urine tests, ECG, lung function test, 3.0T MRI, chest X-ray"],
+        ["7층: X-ray, CT, MRI, 초음파, 골다공증 검사, 유방촬영, 진료실", "7F: X-ray, CT, MRI, ultrasound, bone density test, mammography, doctors’ offices"],
+        ["9·10층: 병동에 오시면 간호사실에서 입실 확인을 먼저 해 주세요.", "9F and 10F: when you arrive at the ward, please check in at the nurses’ station first."]
+      ] }
+    ] }
+  ],
+  // [안내문 제목, 파일 주소, 영어 파일 주소(있을 때만)]  앱 안의 안내글은 "#guide/id"로 연결합니다.
+  안내문: [
+    { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "https://ssghospital.com/sub/s3/s3.php"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
+    { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
+    { 이름: "질환·재활", 파일: [["질환 안내", "https://ssghospital.com/sub/s4/s1.php", "https://ssgseoulhospital.com/our-services/"], ["재활 안내문", ""]] }
+  ],
+  // 의료진 한 명이 한 줄입니다. 오전·오후에는 외래 진료 요일만 적습니다(수술 요일 제외).
+  의료진: [
+    { 이름: "박동철", 진료과: "관절센터 · 정형외과", 직책: "무릎로봇인공관절센터장, 무릎줄기세포연구센터장", 전문분야: "무릎·고관절·발/발목", 오전: "수목금토", 오후: "월화목" },
+    { 이름: "왕배위", 진료과: "관절센터 · 정형외과", 직책: "어깨고난도내시경센터장, 어깨줄기세포연구센터장", 전문분야: "어깨·팔꿈치·손 질환, 관절내시경, 인공관절, 골절·스포츠외상", 오전: "화수금토", 오후: "월수목" },
+    { 이름: "서보경", 진료과: "관절센터 · 정형외과", 직책: "", 전문분야: "어깨·팔꿈치·손/손목", 오전: "화수토", 오후: "월목금", 알림: "2027년 1월 11일부터 진료합니다." },
+    { 이름: "이재민", 진료과: "관절센터 · 정형외과", 직책: "", 전문분야: "어깨·팔꿈치·손/손목", 오전: "월수목토", 오후: "화금" },
+    { 이름: "정진화", 진료과: "관절센터 · 정형외과", 직책: "", 전문분야: "무릎·고관절·발/발목", 오전: "월화토", 오후: "수목금" },
+    { 이름: "문정현", 진료과: "척추센터 · 신경외과", 직책: "", 전문분야: "척추내시경 수술, 허리·목 디스크와 협착증, 척추종양·척추외상", 오전: "월수목토", 오후: "월화금" },
+    { 이름: "김동욱", 진료과: "척추센터 · 정형외과", 직책: "척추내시경센터장", 전문분야: "목·허리 디스크 및 협착증", 오전: "화목금토", 오후: "화수금" },
+    { 이름: "김연호", 진료과: "척추센터 · 정형외과", 직책: "", 전문분야: "목·허리 디스크 및 협착증", 오전: "화금토", 오후: "월수목" },
+    { 이름: "권오진", 진료과: "족부센터 · 정형외과", 직책: "족부센터장", 전문분야: "발·발목, 무릎 관절염, 골절·스포츠손상, 인공관절(로봇), 관절내시경", 오전: "월화목토", 오후: "화수금" },
+    { 이름: "황인건", 진료과: "신경과", 직책: "", 전문분야: "두통, 어지럼증, 뇌혈관 질환, 치매, 파킨슨병, 손발저림", 오전: "월화수목금토", 오후: "월화수목금" },
+    { 이름: "양진선", 진료과: "내과/검진센터", 직책: "", 전문분야: "위·대장 내시경, 건강검진, 내과 진료", 오전: "월화수목금토", 오후: "월화수목금" },
+    { 이름: "유지한", 진료과: "내과/검진센터", 직책: "", 전문분야: "위·대장 내시경, 건강검진, 내과 진료", 오전: "월화수목금토", 오후: "월화수목금" }
+  ],
+  // 병원 "수술환자 입원안내문" 기준
+  준비물: [
+    { 이름: "입원할 때", 목록: ["신분증", "복용 중인 약과 처방전", "세면도구", "물컵", "슬리퍼", "휴지", "개인 속옷", "AUX 이어폰", "보호자 이불", "척추 수술: 보존치료 진료기록지"] },
+    { 이름: "수술 전에", 목록: ["매니큐어 지우기", "금속 액세서리 빼기", "화장하지 않기", "렌즈·안경·틀니·보청기 빼기", "밤 12시부터 금식 (물도 안 됨)"] },
+    { 이름: "퇴원할 때", 목록: ["입퇴원 창구에서 퇴원비 정산", "퇴원증을 간호스테이션에 제출", "퇴원 약 받기", "다음 진료 날짜 확인", "필요한 서류 신청", "두고 가는 물건 확인"] }
+  ],
+  // 병원 홈페이지 제증명발급 안내 기준(만 17세 이상 환자)
+  서류발급: [
+    { 이름: "환자 본인", 목록: ["환자 신분증 또는 사본", "사본발급 신청서"] },
+    { 이름: "가족 (배우자·부모·자녀 등)", 목록: ["환자 신분증 또는 사본", "신청하는 분의 신분증 또는 사본", "환자가 직접 서명한 동의서", "가족관계증명서 등 가족임을 확인할 서류", "사본발급 신청서"] },
+    { 이름: "그 밖의 대리인 (형제·자매 포함)", 목록: ["환자 신분증 또는 사본", "신청하는 분의 신분증 또는 사본", "환자가 직접 서명한 동의서", "환자가 직접 서명한 위임장", "사본발급 신청서"] }
+  ],
+  // [서식 제목, 파일 주소, 영어 파일 주소(있을 때만)]
+  서류서식: [["동의서 서식 (한글 파일)", "https://ssghospital.com/assets/file/agreement.hwp"], ["위임장 서식 (한글 파일)", "https://ssghospital.com/assets/file/warrant.hwp"]],
+  인터넷증명서: "https://clinic.mycerti.com/?hospitalCode=HOS00396",
+  서류상세안내: "https://ssghospital.com/sub/s3/s4.php",
+  // [층, 안내]
+  층별안내: [["11층", "중앙수술·시술센터, 직원식당, 대회의실"], ["10층", "10병동 (1001–1012호)"], ["9층", "9병동 (901–912호)"], ["7층", "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터"], ["6층", "내과, 종합건강검진센터, 진단검사·영상의학센터"], ["5층", "행정센터"], ["2층", "스포츠재활물리치료센터"]],
+  // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
+  자주묻는질문: [
+    { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
+    { 이름: "입원·면회", 질문: [["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
+    { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요."]] }
+  ],
+  질환질문: "https://ssghospital.com/bbs/board.php?bo_table=faq"
+};
+// 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
+// 번역이 없는 문구는 영어 화면에서도 한국어로 나옵니다.
+const 영어 = {
+  "어깨": "Shoulder",
+  "무릎": "Knee",
+  "발목": "Ankle",
+  "척추": "Spine",
+  "팔꿈치": "Elbow",
+  "손목": "Wrist",
+  "손가락": "Fingers",
+  "어깨 스트레칭": "Shoulder stretches",
+  "어깨 오십견 운동": "Exercises for frozen shoulder",
+  "어깨 회전근개파열 설명": "About rotator cuff tears",
+  "앞 무릎 통증에 효과적인 운동": "Effective exercises for front knee pain",
+  "무릎 앞쪽 통증 운동": "Exercises for pain at the front of the knee",
+  "발목 불안정성 수술 후 운동": "Exercises after ankle instability surgery",
+  "통풍과 예방법": "Gout and how to prevent it",
+  "수술환자 입원 안내": "Surgical patient admission guide",
+  "입원생활 안내": "Inpatient guide",
+  "무통주사와 수술 후 식사": "Pain pump and eating after surgery",
+  "검사 받으시는 분": "Tests and examinations",
+  "검사": "Tests",
+  "물컵": "Cup",
+  "슬리퍼": "Slippers",
+  "휴지": "Tissues",
+  "개인 속옷": "Underwear",
+  "AUX 이어폰": "AUX earphones",
+  "보호자 이불": "Blanket for your caregiver",
+  "척추 수술: 보존치료 진료기록지": "Spine surgery: records of conservative treatment",
+  "수술 전에": "Before surgery",
+  "매니큐어 지우기": "Remove nail polish",
+  "금속 액세서리 빼기": "Remove metal accessories",
+  "화장하지 않기": "Do not wear makeup",
+  "렌즈·안경·틀니·보청기 빼기": "Take out contact lenses, glasses, dentures and hearing aids",
+  "밤 12시부터 금식 (물도 안 됨)": "Fast from midnight (no water)",
+  "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요.": "If you have test CDs or documents from another hospital, bring them and submit them to the administration department on the 7th floor before seeing the doctor.",
+  "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다.": "Until 8 p.m. After that, visiting is restricted so patients can rest.",
+  "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다.": "Yes. Surgical patients must be accompanied. Please bring a separate blanket for your caregiver. If no one can stay, you can use the shared nursing room (4-person room, 24-hour care, an additional 60,000 won per day).",
+  "박동철": "Dr. Park Dong-cheol",
+  "왕배위": "Dr. Wang Bae-wi",
+  "서보경": "Dr. Suh Bo-kyung",
+  "이재민": "Dr. Lee Jae-min",
+  "정진화": "Dr. Jeong Jin-hwa",
+  "문정현": "Dr. Moon Jeong-hyun",
+  "김동욱": "Dr. Kim Dong-wook",
+  "김연호": "Dr. Kim Yeon-ho",
+  "권오진": "Dr. Kwon Oh-jin",
+  "황인건": "Dr. Hwang In-geon",
+  "양진선": "Dr. Yang Jin-seon",
+  "유지한": "Dr. Yoo Ji-han",
+  "신세계서울병원": "Shinsegae Seoul Hospital",
+  "서울 영등포구 경인로 841 (접수·수납 7층)": "841 Gyeongin-ro, Yeongdeungpo-gu, Seoul (reception on 7F)",
+  "평일": "Weekdays",
+  "점심시간": "Lunch break",
+  "토요일": "Saturday",
+  "일요일": "Sunday",
+  "의료진별로 휴가, 토요일 휴무, 설·추석 연휴에 휴진일 수 있습니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.": "Individual doctors may be away on leave, on some Saturdays, or during Seollal and Chuseok. To see a specific doctor, please call before you come.",
+  "공휴일": "Public holidays",
+  "설·추석 연휴": "Seollal & Chuseok holidays",
+  "전화 문의": "Please call us",
+  "내과·검진센터": "Internal medicine & check-ups",
+  "평일 08:30–17:30, 토요일 08:30–12:30": "Weekdays 08:30–17:30, Sat 08:30–12:30",
+  "이용 방법": "Where to park",
+  "건물 주차장에 주차하세요.": "Use the car park in the building.",
+  "외래 진료·퇴원 당일": "Outpatient visit or discharge day",
+  "최대 4시간": "Up to 4 hours",
+  "입원 당일": "Admission day",
+  "당일 하루": "All day",
+  "병문안·면회": "Visiting a patient",
+  "최대 1시간": "Up to 1 hour",
+  "1호선 영등포역": "Line 1, Yeongdeungpo Station",
+  "5번 출구 앞, 영등포동4가 우체국 건물 7층": "In front of Exit 5, 7F of the post office building",
+  "경방타임스퀘어·신세계백화점역 정류장": "Times Square / Shinsegae Department Store stop",
+  "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, 영등포03, 영등포04, 영등포05": "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, Yeongdeungpo 03, 04, 05",
+  "영등포역 정류장": "Yeongdeungpo Station stop",
+  "입원·병원생활": "Your hospital stay",
+  "입원·퇴원 절차": "Admission & discharge steps",
+  "입원생활 안내 영상": "Hospital stay video guide",
+  "질환·재활": "Conditions & rehabilitation",
+  "질환 안내": "Conditions & treatments",
+  "재활 안내문": "Rehabilitation guide",
+  "관절센터 · 정형외과": "Joint Treatment Center · Orthopedics",
+  "척추센터 · 신경외과": "Spine Treatment Center · Neurosurgery",
+  "척추센터 · 정형외과": "Spine Treatment Center · Orthopedics",
+  "족부센터 · 정형외과": "Foot Center · Orthopedics",
+  "신경과": "Neurology",
+  "내과/검진센터": "Internal Medicine & Check-up Center",
+  "무릎로봇인공관절센터장, 무릎줄기세포연구센터장": "Director, Robotic Knee Replacement and Knee Stem Cell Research",
+  "어깨고난도내시경센터장, 어깨줄기세포연구센터장": "Director, Advanced Shoulder Arthroscopy and Shoulder Stem Cell Research",
+  "척추내시경센터장": "Director, Spine Endoscopy Center",
+  "족부센터장": "Director, Foot Center",
+  "무릎·고관절·발/발목": "Knee, hip, foot and ankle",
+  "어깨·팔꿈치·손 질환, 관절내시경, 인공관절, 골절·스포츠외상": "Shoulder, elbow and hand, arthroscopy, joint replacement, fractures and sports injuries",
+  "어깨·팔꿈치·손/손목": "Shoulder, elbow, hand and wrist",
+  "척추내시경 수술, 허리·목 디스크와 협착증, 척추종양·척추외상": "Endoscopic spine surgery, disc disease and stenosis, spinal tumors and trauma",
+  "목·허리 디스크 및 협착증": "Neck and back disc disease and stenosis",
+  "발·발목, 무릎 관절염, 골절·스포츠손상, 인공관절(로봇), 관절내시경": "Foot and ankle, knee arthritis, fractures and sports injuries, robotic joint replacement, arthroscopy",
+  "두통, 어지럼증, 뇌혈관 질환, 치매, 파킨슨병, 손발저림": "Headache, dizziness, cerebrovascular disease, dementia, Parkinson’s disease, numbness in hands and feet",
+  "위·대장 내시경, 건강검진, 내과 진료": "Gastroscopy and colonoscopy, health check-ups, internal medicine",
+  "2027년 1월 11일부터 진료합니다.": "Seeing patients from January 11, 2027.",
+  "입원할 때": "For your admission",
+  "신분증": "Photo ID",
+  "복용 중인 약과 처방전": "Current medicines and prescriptions",
+  "세면도구": "Toiletries",
+  "퇴원할 때": "Before you go home",
+  "입퇴원 창구에서 퇴원비 정산": "Pay at the admission & discharge desk",
+  "퇴원증을 간호스테이션에 제출": "Give the discharge slip to the nurses’ station",
+  "퇴원 약 받기": "Collect your take-home medicines",
+  "다음 진료 날짜 확인": "Check your next appointment",
+  "필요한 서류 신청": "Request any documents you need",
+  "두고 가는 물건 확인": "Check for belongings left behind",
+  "환자 본인": "Patient",
+  "가족 (배우자·부모·자녀 등)": "Family (spouse, parents, children, etc.)",
+  "그 밖의 대리인 (형제·자매 포함)": "Other representatives (including siblings)",
+  "환자 신분증 또는 사본": "Patient’s ID or a copy",
+  "신청하는 분의 신분증 또는 사본": "Applicant’s ID or a copy",
+  "환자가 직접 서명한 동의서": "Consent form signed by the patient",
+  "환자가 직접 서명한 위임장": "Power of attorney signed by the patient",
+  "가족관계증명서 등 가족임을 확인할 서류": "Family relation certificate or other proof of relationship",
+  "사본발급 신청서": "Application form for copies",
+  "동의서 서식 (한글 파일)": "Consent form (HWP file)",
+  "위임장 서식 (한글 파일)": "Power of attorney form (HWP file)",
+  "11층": "11F",
+  "10층": "10F",
+  "9층": "9F",
+  "7층": "7F",
+  "6층": "6F",
+  "5층": "5F",
+  "2층": "2F",
+  "중앙수술·시술센터, 직원식당, 대회의실": "Surgery & procedure center, staff cafeteria, conference room",
+  "10병동 (1001–1012호)": "Ward 10 (rooms 1001–1012)",
+  "9병동 (901–912호)": "Ward 9 (rooms 901–912)",
+  "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터": "Reception & payment, Joint Treatment Center, Spine Treatment Center, Neurology, Internal Medicine, Imaging",
+  "내과, 종합건강검진센터, 진단검사·영상의학센터": "Internal Medicine, Health Check-up Center, Laboratory & Imaging",
+  "행정센터": "Administration",
+  "스포츠재활물리치료센터": "Sports Rehab & Physical Therapy Center",
+  "진료·예약": "Appointments",
+  "예약은 어떻게 하나요?": "How do I make an appointment?",
+  "주말에도 진료하나요?": "Are you open on weekends?",
+  "처음 갈 때 무엇을 가져가야 하나요?": "What should I bring to my first visit?",
+  "입원·면회": "Admission & visiting",
+  "퇴원은 어떻게 하나요?": "How does discharge work?",
+  "면회는 언제 할 수 있나요?": "When are visiting hours?",
+  "보호자가 함께 있을 수 있나요?": "Can a family member or caregiver stay with me?",
+  "서류": "Documents",
+  "진단서나 보험 서류는 어떻게 발급받나요?": "How do I get a medical certificate or insurance documents?",
+  "가족이 대신 서류를 받을 수 있나요?": "Can a family member collect documents for me?",
+  "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다.": "Tap ‘Book online’ on the home screen, or call +82-10-5011-1185. If you use KakaoTalk, you can also book, change or cancel on the hospital’s channel.",
+  "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.": "Yes, every weekend: Saturday 09:00–13:00 and 17:00–21:00, and Sunday 14:00–19:00. To see a specific doctor, please call before you come.",
+  "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다.": "We call your room when the bill is ready. Pay at the admission & discharge desk, then give the discharge slip to the nurses’ station. They will give you your medicines and next appointment date.",
+  "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다.": "You can request receipts, itemized bills, visit and admission confirmations, and reissued certificates online. You need a mobile phone registered in your own name. First-time medical certificates are issued by the department that treated you.",
+  "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요.": "Yes. They need a consent form signed by you, proof of relationship and other documents. See ‘Medical records & documents’ on the home screen."
+};
+/* ===== 여기까지 ===== */
+</script>
+<style>
+:root{--ink:#17251f;--sub:#53645c;--green:#0c5a45;--tint:#e4efe9;--line:#d3ddd7;--bg:#f7f9f7;--gold:#f2b63d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+#app,nav{max-width:520px;margin:auto}
+#app{padding:0 20px 112px}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{padding:16px 0}
+.top{display:flex;justify-content:space-between}
+.big #app{zoom:1.2}
+.check{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+.check input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--green)}
+.check input:checked+span{color:var(--sub);text-decoration:line-through}
+.need{margin:0;padding:0 0 0 22px}.need li{padding:5px 0}
+.doc{padding:16px 0;border-bottom:1px solid var(--line)}.doc h2{margin:0 0 4px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
+.lang{min-height:48px;padding:0 4px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+h1{font-size:28px;line-height:1.3;margin:0;outline:0}h2{font-size:20px;margin:32px 0 8px}
+p{margin:6px 0;color:var(--sub)}
+.main{display:block;width:100%;background:var(--green);color:#fff;border-radius:16px;padding:24px}
+.main b{display:block;font-size:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--tint);color:var(--green);font-weight:700;padding:8px 12px;text-align:center;width:100%}
+.solid{background:var(--green);color:#fff}
+.list{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row span:first-child{font-weight:600}.row span:last-child{color:var(--sub);text-align:right;font-size:16px}
+.tile small{display:block;font-weight:400;font-size:15px;color:var(--sub)}.tile.soon{background:none}.soon svg{opacity:.45}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;font-weight:700}
+.tile svg{display:block;width:64px;height:64px;margin:0 auto 8px;color:var(--green)}
+svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.back{min-height:48px;color:var(--green);font-weight:700;padding:0}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,auto);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a{min-width:48px;min-height:64px;display:grid;place-items:center;font-size:16px;color:var(--sub)}
+nav a[aria-current]{color:var(--green);font-weight:800;box-shadow:inset 0 3px var(--green)}
+#toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;width:max-content;max-width:90%}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--green)}
+details[open] summary::after{content:"−"}
+details{border-bottom:1px solid var(--line)}details p{margin:0 0 20px;white-space:pre-line}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s), c=내용, app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+let lang; try{lang=localStorage.getItem("lang")}catch{}
+if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
+const UI={
+ "글자 크게":"Larger text","글자 보통으로":"Normal text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel","병원 이용 안내":"Using the hospital",
+ "의료진 소개":"Our doctors","진료과":"Department","전문분야":"Specialty",
+ "입원·퇴원 준비물":"Admission & discharge checklist","체크한 내용은 이 휴대폰에만 저장됩니다.":"Your ticks are saved only on this phone.","모두 지우기":"Clear all",
+ "서류 발급 안내":"Medical records & documents","진료기록 사본 발급에 필요한 서류입니다. 만 17세 이상 환자 기준입니다.":"What you need to get a copy of medical records, for patients aged 17 or over.","서식 내려받기":"Forms",
+ "환자가 미성년자이거나 동의하기 어려운 상태라면 필요한 서류가 다릅니다. 오시기 전에 병원에 전화해 주세요.":"Different documents apply if the patient is a minor or unable to give consent. Please call the hospital before you come.",
+ "층별 안내":"Floor guide",
+ "재활 운동 동영상":"Rehab exercise videos","운동과 질환 설명 영상을 부위별로 안내합니다":"Exercise and health videos by body part","부위를 골라주세요.":"Choose a body part.",
+ "전화하기":"Call us","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
+ "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
+ "다른 부위 보기":"Other body parts","다른 안내문 보기":"Other guides","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","최신 진료시간표 보기":"See the latest schedule","인터넷으로 증명서 발급":"Get certificates online","자세한 발급 안내 보기":"See full requirements","질환별 질문 보기 (홈페이지)":"Medical questions on our website (Korean)","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
+ "자주 묻는 질문":"Frequently asked questions","질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
+ "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
+ "메뉴":"Menu","홈":"Home","재활영상":"Videos","질문":"FAQ","오시는 길 메뉴":"Visit",
+};
+const has=(o,k)=>Object.hasOwn(o,k)&&o[k];
+const t=k=>lang==="en"?has(영어,k)||has(UI,k)||k:k;
+let big; try{big=localStorage.getItem("big")==="1"}catch{}
+const langBtn=()=>`<div class="top"><button type="button" class="lang" data-big>${t(big?"글자 보통으로":"글자 크게")}</button><button type="button" class="lang" data-lang lang="${lang==="ko"?"en":"ko"}">${lang==="ko"?"English":"한국어"}</button></div>`;
+// 방문 수와 머문 시간: 방문 1번, 그리고 10초·1분·3분·5분·10분을 넘길 때마다 1번씩만 셉니다.
+// 쿠키를 쓰지 않고, 누구인지·어떤 화면을 보았는지는 보내지 않습니다. 앱이 화면에 보이는 동안만 시간을 잽니다.
+if(/^[a-z0-9-]+$/.test(c.방문집계)&&location.protocol==="https:"){
+ const count=q=>{const i=new Image(); i.referrerPolicy="no-referrer"; i.src=`https://${c.방문집계}.goatcounter.com/count?${q}&rnd=${Date.now()}`};
+ count("p=/&t="+encodeURIComponent("방문"));
+ const marks=[[10,"10초"],[60,"1분"],[180,"3분"],[300,"5분"],[600,"10분"]]; let sec=0;
+ const timer=setInterval(()=>{if(document.hidden)return; sec++;
+  if(sec>=marks[0][0]){const [n,l]=marks.shift(); count(`p=stay-${n}s&e=true&t=`+encodeURIComponent(l+" 이상 머묾")); if(!marks.length)clearInterval(timer)}},1000);
+}
+
+const body='<circle cx="32" cy="9" r="6"/><path d="M32 16v22M23 21h18M23 21l-6 10 4 10M41 21l6 10-4 10M32 38l-7 10v12M32 38l7 10v12"/>';
+const hand='<rect x="21" y="31" width="22" height="18" rx="6"/><path d="M24 32V18M30 31V12M36 31V13M41 33V19M22 43 12 34M28 49v11M37 49v11"/>';
+const dot={spine:[32,29],shoulder:[41,21],elbow:[47,31],wrist:[32,53],finger:[30,14],knee:[25,48],ankle:[25,57]};
+const icon=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${id==="wrist"||id==="finger"?hand:body}${dot[id]?`<circle cx="${dot[id][0]}" cy="${dot[id][1]}" r="6" fill="#f2b63d" stroke="#fff" stroke-width="2"/>`:""}</svg>`;
+const link=(url,label,cls)=>`<a class="${cls}" ${url?`href="${esc(url)}" ${/^(tel:|#)/.test(url)?"":'target="_blank" rel="noopener"'}`:'href="#" data-empty'}>${label}</a>`;
+const row=(a,b)=>`<div class="row"><span>${esc(t(a))}</span><span>${esc(t(b||"입력 예정"))}</span></div>`;
+// 영어 화면에서는 영어 자료를 먼저 열고, 없으면 한국어 자료라고 표시합니다.
+const item=([title,ko,en],go)=>{const u=lang==="en"?en||ko:ko;
+ return link(u,`<span>${esc(t(title))}</span><span>${u?t(go)+(lang==="en"&&!en?" (Korean)":""):t("준비 중")}</span>`,"row")};
+const head=(h,p="")=>`<header>${langBtn()}<h1 tabindex="-1">${esc(t(h))}</h1>${p?`<p>${esc(t(p))}</p>`:""}</header>`;
+const q=encodeURIComponent(c.병원이름), tel=()=>{const n=lang==="en"&&c.영어전화번호||c.전화번호;return n&&"tel:"+n.replace(/[^0-9+]/g,"")};
+const hours=()=>`<h2>${t("진료시간")}</h2><div class="list">${c.진료시간.map(x=>row(...x)).join("")}</div>`;
+const btn=(url,label,cls="btn")=>link(url,t(label),cls);
+const files=g=>`<div class="list">${g.파일.map(f=>item(f,"열기")).join("")}</div>`;
+
+const days=v=>v?[...v].map(d=>t(d)).join(lang==="en"?", ":"·"):"–";
+const block=(a,b)=>`<div class="doc"><b>${esc(t(a))}</b><p>${esc(t(b||"입력 예정"))}</p></div>`;
+
+const pages={
+ home:()=>head(c.병원이름)+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동과 질환 설명 영상을 부위별로 안내합니다")}</a>
+  <div class="pair">${btn(tel(),"전화하기")}<a class="btn" href="#visit">${t("오시는 길")}</a></div>
+  <div class="pair">${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}${btn(c.카카오채널,"카카오톡 채널")}</div>
+  <h2>${t("병원 이용 안내")}</h2><div class="list">${[["doctor","의료진 소개"],["check","입원·퇴원 준비물"],["paper","서류 발급 안내"],["floor","층별 안내"]].map(([h,l])=>`<a class="row" href="#${h}"><span>${t(l)}</span><span aria-hidden="true">›</span></a>`).join("")}</div>
+  ${hours()}<h2>${t("입원하시나요?")}</h2>${files(c.안내문[0])}
+  <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>`,
+ video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
+  return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+`<div class="list">${s.영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn" style="margin-top:24px" href="#video">${t("다른 부위 보기")}</a>`
+  :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div>`},
+ doc:()=>head("안내문","누르면 안내가 열립니다.")+c.안내문.map(g=>`<h2>${esc(t(g.이름))}</h2>${files(g)}`).join(""),
+ guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]);
+  return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+`<a class="btn" style="margin-top:32px" href="#doc">${t("다른 안내문 보기")}</a>`},
+ faq:()=>head("자주 묻는 질문","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join("")+`<div style="margin-top:24px">${btn(c.질환질문,"질환별 질문 보기 (홈페이지)")}</div>`,
+ doctor:()=>head("의료진 소개",c.의료진휴진안내)+`<div class="list">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div><div style="margin-top:24px">${btn(c.진료시간표,"최신 진료시간표 보기")}</div>`,
+ check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
+ paper:()=>head("서류 발급 안내","진료기록 사본 발급에 필요한 서류입니다. 만 17세 이상 환자 기준입니다.")+c.서류발급.map(g=>`<h2>${esc(t(g.이름))}</h2><ul class="need">${g.목록.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ul>`).join("")+`<p style="margin-top:24px">${t("환자가 미성년자이거나 동의하기 어려운 상태라면 필요한 서류가 다릅니다. 오시기 전에 병원에 전화해 주세요.")}</p><div class="pair">${btn(c.서류상세안내,"자세한 발급 안내 보기")}${btn(tel(),"전화하기")}</div><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div><h2>${t("서식 내려받기")}</h2><div class="list">${c.서류서식.map(f=>item(f,"열기")).join("")}</div>`,
+ floor:()=>head("층별 안내")+`<div class="list">${c.층별안내.map(x=>block(...x)).join("")}</div>`,
+ visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
+  <h2>${t("대중교통")}</h2><div class="list">${[...c.지하철,...c.버스].map(x=>block(...x)).join("")}</div><h2>${t("주차")}</h2><div class="list">${c.주차.map(x=>row(...x)).join("")}</div>${hours()}`
+};
+let ticks=[]; try{ticks=JSON.parse(localStorage.getItem("ticks"))||[]}catch{}
+const saveTicks=()=>{try{localStorage.setItem("ticks",JSON.stringify(ticks))}catch{}};
+app.addEventListener("change",e=>{const k=e.target.dataset.check;if(!k)return;ticks=ticks.filter(x=>x!==k);if(e.target.checked)ticks.push(k);saveTicks()});
+let first=true;
+function show(){
+ document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
+ $("nav").setAttribute("aria-label",t("메뉴"));
+ $("nav").innerHTML=[["home","홈"],["video","재활영상"],["doc","안내문"],["faq","질문"],["visit","오시는 길"]].map(([h,l])=>`<a href="#${h}">${t(h==="visit"&&lang==="en"?"오시는 길 메뉴":l)}</a>`).join("");
+ const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
+ app.innerHTML=pages[page](id); scrollTo(0,0);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+(["doctor","check","paper","floor"].includes(page)?"home":page==="guide"?"doc":page)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(!first)$("h1").focus({preventScroll:true}); first=false;
+}
+let timer;
+document.addEventListener("click",e=>{const k=e.target.closest("[data-lang],[data-big]"); if(!k)return; const isBig="big" in k.dataset;
+ if(isBig)big=!big;else lang=lang==="ko"?"en":"ko"; try{localStorage.setItem("lang",lang);localStorage.setItem("big",big?"1":"0")}catch{}
+ show()});
+app.onclick=e=>{const a=e.target.closest("[data-empty]");
+ if(a){e.preventDefault();$("#toast").textContent=t("아직 준비 중입니다");$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)}
+ if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
+onhashchange=show; show();
+</script>
+</body></html>
