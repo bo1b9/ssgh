@@ -41,6 +41,27 @@ const 내용 = {
   ],
   // 앱 안에서 바로 읽는 안내문입니다. 모든 문장은 ["한국어", "영어"] 한 쌍입니다.
   안내글: [
+    { id: "warn", 전화: true, 제목: ["이럴 땐 바로 전화하세요", "When to call us right away"], 묶음: [
+      { 제목: ["수술 부위", "Surgical wound"], 내용: [
+        ["수술 부위에 물이 들어갔을 때", "Water got into the wound"],
+        ["열감이 있거나 빨갛게 변했을 때", "The area feels hot or has turned red"],
+        ["진물이나 고름이 나거나 냄새가 날 때", "Fluid or pus is leaking, or it smells"],
+        ["통증이 점점 심해질 때", "The pain keeps getting worse"],
+        ["상처가 벌어졌을 때", "The wound has opened"],
+        ["38도가 넘는 열이 날 때", "You have a fever above 38°C"]] },
+      { 제목: ["깁스", "Cast"], 내용: [
+        ["통깁스가 망가졌을 때", "The cast is broken or damaged"],
+        ["깁스 속으로 물이 들어갔을 때", "Water got inside the cast"],
+        ["너무 조이거나 참기 힘들 만큼 아플 때", "It feels too tight or the pain is severe"],
+        ["손가락·발가락이 저리거나 감각이 둔할 때", "Fingers or toes tingle or feel numb"],
+        ["손가락·발가락이 차갑거나 색이 변했을 때", "Fingers or toes are cold or have changed colour"]] },
+      { 제목: ["다리", "Leg"], 내용: [
+        ["종아리가 붓고 아플 때", "Your calf is swollen and painful"]] },
+      { 제목: ["119에 바로 전화하세요", "Call 119 (emergency) at once"], 내용: [
+        ["갑자기 숨이 차거나 가슴이 아플 때", "Sudden shortness of breath or chest pain"]] },
+      { 제목: ["병원과 전화가 안 될 때", "If you cannot reach us"], 내용: [
+        ["기다리지 말고 가까운 응급실로 가세요.", "Do not wait. Go to the nearest emergency room."]] }
+    ] },
     { id: "steps", 제목: ["입원·퇴원 절차", "Admission & discharge steps"], 묶음: [
       { 제목: ["1. 입원 수속", "1. Check in for admission"], 내용: [
         ["7층 원무과 입퇴원 창구에서 입원 수속을 먼저 해 주세요. 병실을 배정해 드립니다.", "First, check in at the admission & discharge desk in the administration department on the 7th floor. We will assign your room."],
@@ -188,6 +209,7 @@ const 내용 = {
   // [안내문 제목, 파일 주소, 영어 파일 주소(있을 때만)]  앱 안의 안내글은 "#guide/id"로 연결합니다.
   안내문: [
     { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "#guide/steps", "#guide/steps"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
+    { 이름: "수술 후", 파일: [["이럴 땐 바로 전화하세요", "#guide/warn", "#guide/warn"]] },
     { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
     { 이름: "재활", 파일: [["재활 안내문", ""]] }
   ],
@@ -231,6 +253,7 @@ const 내용 = {
   자주묻는질문: [
     { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
     { 이름: "입원·면회", 질문: [["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
+    { 이름: "퇴원 후", 질문: [["수술 후 샤워는 언제 할 수 있나요?", "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다."]] },
     { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요."]] }
   ]
 };
@@ -398,6 +421,11 @@ const 영어 = {
   "주말에도 진료하나요?": "Are you open on weekends?",
   "처음 갈 때 무엇을 가져가야 하나요?": "What should I bring to my first visit?",
   "입원·면회": "Admission & visiting",
+  "수술 후": "After surgery",
+  "이럴 땐 바로 전화하세요": "When to call us right away",
+  "퇴원 후": "After discharge",
+  "수술 후 샤워는 언제 할 수 있나요?": "When can I shower after surgery?",
+  "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다.": "From 1–2 days after your stitches or external pins are removed. It may be later depending on your condition.",
   "퇴원은 어떻게 하나요?": "How does discharge work?",
   "면회는 언제 할 수 있나요?": "When are visiting hours?",
   "보호자가 함께 있을 수 있나요?": "Can a family member or caregiver stay with me?",
@@ -457,11 +485,13 @@ summary::after{content:"+";font-size:26px;color:var(--green)}
 details[open] summary::after{content:"−"}
 details{border-bottom:1px solid var(--line)}details p{margin:0 0 20px;white-space:pre-line}
 /* ===== 튀어나온 버튼: 누르면 들어갑니다 ===== */
-.btn,.main,.tile,a.row,summary,.lang,.back{--edge:#b9cbc2;position:relative;box-shadow:inset 0 1px 0 #fff9,0 5px 0 var(--edge),0 9px 14px #17251f24;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.btn:active,.main:active,.tile:active,a.row:active,summary:active,.lang:active,.back:active,.down{transform:translateY(5px)!important;box-shadow:inset 0 2px 5px #17251f33,0 0 0 var(--edge)!important}
+.btn,.main,.alert,.tile,a.row,summary,.lang,.back{--edge:#b9cbc2;position:relative;box-shadow:inset 0 1px 0 #fff9,0 5px 0 var(--edge),0 9px 14px #17251f24;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn:active,.main:active,.alert:active,.tile:active,a.row:active,summary:active,.lang:active,.back:active,.down{transform:translateY(5px)!important;box-shadow:inset 0 2px 5px #17251f33,0 0 0 var(--edge)!important}
 .btn{background:linear-gradient(#f1f8f4,#d5e7dd);--edge:#9dbbad}
 .main,.solid{--edge:#063526;background:linear-gradient(#13765b,#0c5a45);box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 var(--edge),0 10px 16px #17251f38}
 .main{--edge:#063526;padding-right:56px}.main::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:40px;line-height:1}
+.alert{display:block;margin-top:22px;padding:16px 56px 16px 20px;border-radius:16px;--edge:#d9a79d;background:#fdeae6;color:#6e1c0e}.alert b{display:block;font-size:20px;color:#a3220c}.alert::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:36px;line-height:1;color:#a3220c}
+.red{--edge:#6d1405;background:#b32a12;color:#fff}
 .pair{gap:14px;margin-top:18px}
 .press{border:0;display:grid;gap:13px;padding-bottom:5px}
 a.row{border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fff,#f3f7f5);padding:10px 16px}
@@ -489,7 +519,7 @@ details[open] summary{transform:translateY(3px);box-shadow:inset 0 2px 4px #1725
 .fwd{animation:in .28s cubic-bezier(.2,.8,.3,1)}.bwd{animation:out .28s cubic-bezier(.2,.8,.3,1)}
 nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:4px}nav a{min-height:54px;border-radius:12px}
 nav a[aria-current]{background:var(--tint);box-shadow:inset 0 3px 6px #17251f30}
-@media(prefers-reduced-motion:reduce){.fwd,.bwd{animation:none}.btn,.main,.tile,a.row,summary,.lang,.back{transition:none}}
+@media(prefers-reduced-motion:reduce){.fwd,.bwd{animation:none}.btn,.main,.alert,.tile,a.row,summary,.lang,.back{transition:none}}
 </style>
 </head>
 <body>
@@ -509,7 +539,7 @@ const UI={
  
  "층별 안내":"Floor guide",
  "재활 운동 동영상":"Rehab exercise videos","운동과 질환 설명 영상을 부위별로 안내합니다":"Exercise and health videos by body part","부위를 골라주세요.":"Choose a body part.",
- "전화하기":"Call us","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
+ "전화하기":"Call us","119 전화하기":"Call 119","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
  "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
  "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "자주 묻는 질문":"Frequently asked questions","질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
@@ -553,6 +583,7 @@ const pages={
  home:()=>head(c.병원이름)+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동과 질환 설명 영상을 부위별로 안내합니다")}</a>
   <div class="pair">${btn(tel(),"전화하기")}<a class="btn" href="#visit">${t("오시는 길")}</a></div>
   <div class="pair">${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}${btn(c.카카오채널,"카카오톡 채널")}</div>
+  <a class="alert" href="#guide/warn"><b>${t("이럴 땐 바로 전화하세요")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
   <section class="panel"><h2>${t("병원 이용 안내")}</h2><div class="list press">${[["doctor","의료진 소개"],["check","입원·퇴원 준비물"],["paper","서류 발급 안내"],["floor","층별 안내"]].map(([h,l])=>`<a class="row" href="#${h}"><span>${t(l)}</span><span aria-hidden="true">›</span></a>`).join("")}</div></section>
   <section class="panel warm"><h2>${t("입원하시나요?")}</h2>${files(c.안내문[0])}</section><section class="panel flat">${hours()}</section>
   <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
@@ -561,7 +592,7 @@ const pages={
   :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div>`},
  doc:()=>head("안내문","누르면 안내가 열립니다.")+c.안내문.map((g,i)=>`<section class="panel${i?"":" warm"}"><h2>${esc(t(g.이름))}</h2>${files(g)}</section>`).join(""),
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]);
-  return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+`<a class="btn" style="margin-top:32px" href="#doc">${t("다른 안내문 보기")}</a>`},
+  return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.전화?`<div style="margin-top:32px">${btn(tel(),"전화하기","btn solid")}</div><div style="margin-top:18px">${btn("tel:119","119 전화하기","btn red")}</div>`:"")+`<a class="btn" style="margin-top:32px" href="#doc">${t("다른 안내문 보기")}</a>`},
  faq:()=>head("자주 묻는 질문","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
  doctor:()=>head("의료진 소개",c.의료진휴진안내)+`<div class="list">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div>`,
  check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
