@@ -12,6 +12,7 @@ const 내용 = {
   병원이름: "신세계서울병원",
   전화번호: "1544-1180",
   변경안내: "내용은 변경될 수 있습니다.", // 모든 화면 맨 아래에 작게 나옵니다.
+  버튼소리: true, // 누를 때 나는 "톡" 소리. 끄려면 false
   방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
   홈페이지: "https://ssghospital.com/",
   네이버예약: "https://map.naver.com/p/entry/place/1426484121?placePath=/home", // 네이버 병원 페이지(예약 버튼 있음). 예약 전용 주소가 있으면 바꾸세요.
@@ -633,6 +634,16 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-lang],[dat
 app.onclick=e=>{const a=e.target.closest("[data-empty]");
  if(a){e.preventDefault();$("#toast").textContent=t("아직 준비 중입니다");$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
+// 버튼 소리: 눌리는 "톡"(낮은 소리)과 올라오는 "딸깍"(짧고 높은 소리)
+const click=x=>{const n=x.currentTime+.005;
+ const o=x.createOscillator(), g=x.createGain(); o.frequency.setValueAtTime(230,n); o.frequency.exponentialRampToValueAtTime(80,n+.05);
+ g.gain.setValueAtTime(.35,n); g.gain.exponentialRampToValueAtTime(.001,n+.07); o.connect(g).connect(x.destination); o.start(n); o.stop(n+.08);
+ const b=x.createBuffer(1,Math.ceil(x.sampleRate*.012),x.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
+ for(const [at,hz,v] of [[0,1800,.5],[.075,3200,.28]]){const s=x.createBufferSource(), f=x.createBiquadFilter(), k=x.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=hz; k.gain.value=v; s.connect(f).connect(k).connect(x.destination); s.start(n+at)}};
+let audio;
+if(c.버튼소리)document.addEventListener("click",e=>{if(!e.target.closest(".btn,.main,.alert,.tile,a.row,summary,.lang,.back,nav a,[data-check]"))return;
+ try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
+ audio.state==="running"?click(audio):audio.resume().then(()=>click(audio),()=>{})}catch{}},true);
 // 버튼이 눌리는 모습이 보이도록 아주 잠깐(0.12초) 뒤에 화면을 넘깁니다.
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-empty])'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
  e.preventDefault(); if(!a.closest("nav"))a.classList.add("down"); setTimeout(()=>{if(location.hash===a.hash)show();else location.hash=a.hash},120)});
