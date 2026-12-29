@@ -25,7 +25,6 @@ const 내용 = {
   상세주소: [["도로명", "서울 영등포구 경인로 841"], ["지번", "서울 영등포구 영등포동4가 425-2"]],
   진료시간: [["평일", "09:00–18:00"], ["점심시간", "13:00–14:00"], ["토요일", "09:00–13:00, 17:00–21:00"], ["일요일", "14:00–19:00"], ["공휴일", "14:00–19:00"], ["설·추석 연휴", "전화 문의"], ["내과·검진센터", "평일 08:30–17:30, 토요일 08:30–12:30"]],
   의료진휴진안내: "의료진별로 휴가, 토요일 휴무, 설·추석 연휴에 휴진일 수 있습니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.",
-  진료시간표: "https://ssghospital.com/sub/s3/s1.php",
   주차: [["이용 방법", "건물 주차장에 주차하세요."], ["외래 진료·퇴원 당일", "최대 4시간"], ["입원 당일", "당일 하루"], ["병문안·면회", "최대 1시간"]],
   지하철: [["1호선 영등포역", "5번 출구 앞, 영등포동4가 우체국 7층"]],
   버스: [["경방타임스퀘어·신세계백화점역 정류장", "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, 영등포03, 영등포04, 영등포05"], ["영등포역 정류장", "10, 11-1, 11-2, 83, 88, 530, 160, 503, 600, 662, 5615, 5618, 6512, 6513, 6515, 301, 320"]],
@@ -45,7 +44,7 @@ const 내용 = {
     { id: "steps", 제목: ["입원·퇴원 절차", "Admission & discharge steps"], 묶음: [
       { 제목: ["1. 입원 수속", "1. Check in for admission"], 내용: [
         ["7층 원무과 입퇴원 창구에서 입원 수속을 먼저 해 주세요. 병실을 배정해 드립니다.", "First, check in at the admission & discharge desk in the administration department on the 7th floor. We will assign your room."],
-        ["그다음 예진실에서 검사 순서를 안내받으세요.", "Then go to the pre-examination room, where you will be told the order of your tests."]
+        ["그다음 검사 순서를 안내받으세요.", "Then you will be told the order of your tests."]
       ] },
       { 제목: ["2. 병실로 가기", "2. Go to your ward"], 내용: [
         ["배정받은 병실이 있는 층의 간호스테이션으로 가세요. 담당 간호사가 자세히 안내해 드립니다.", "Go to the nurses’ station on the floor of your room. Your nurse will explain everything."],
@@ -190,7 +189,7 @@ const 내용 = {
   안내문: [
     { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "#guide/steps", "#guide/steps"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
     { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
-    { 이름: "질환·재활", 파일: [["질환 안내", "https://ssghospital.com/sub/s4/s1.php", "https://ssgseoulhospital.com/our-services/"], ["재활 안내문", ""]] }
+    { 이름: "재활", 파일: [["재활 안내문", ""]] }
   ],
   // 의료진 한 명이 한 줄입니다. 오전·오후에는 외래 진료 요일만 적습니다(수술 요일 제외).
   의료진: [
@@ -214,15 +213,18 @@ const 내용 = {
     { 이름: "퇴원할 때", 목록: ["입퇴원 창구에서 퇴원비 정산", "퇴원증을 간호스테이션에 제출", "퇴원 약 받기", "다음 진료 날짜 확인", "필요한 서류 신청", "두고 가는 물건 확인"] }
   ],
   // 병원 홈페이지 제증명발급 안내 기준(만 17세 이상 환자)
+  서류발급순서: ["해당 진료과 접수", "의사 상담과 신청서 작성", "신청서와 필요한 서류 제출", "발급 수수료 결제", "서류 받기"],
   서류발급: [
     { 이름: "환자 본인", 목록: ["환자 신분증 또는 사본", "사본발급 신청서"] },
     { 이름: "가족 (배우자·부모·자녀 등)", 목록: ["환자 신분증 또는 사본", "신청하는 분의 신분증 또는 사본", "환자가 직접 서명한 동의서", "가족관계증명서 등 가족임을 확인할 서류", "사본발급 신청서"] },
-    { 이름: "그 밖의 대리인 (형제·자매 포함)", 목록: ["환자 신분증 또는 사본", "신청하는 분의 신분증 또는 사본", "환자가 직접 서명한 동의서", "환자가 직접 서명한 위임장", "사본발급 신청서"] }
+    { 이름: "그 밖의 대리인 (형제·자매 포함)", 목록: ["환자 신분증 또는 사본", "신청하는 분의 신분증 또는 사본", "환자가 직접 서명한 동의서", "환자가 직접 서명한 위임장", "사본발급 신청서"] },
+    { 이름: "만 14~16세 환자", 목록: ["환자 신분증 대신 학생증, 청소년증, 여권 등을 내 주세요.", "나머지 서류는 위와 같습니다."] },
+    { 이름: "만 14세 미만 환자", 목록: ["법정대리인(부모 등)임을 확인할 서류", "법정대리인의 신분증 또는 사본", "법정대리인이 작성한 사본발급 신청서", "다른 사람이 신청하면 신청하는 분의 신분증, 법정대리인이 직접 서명한 동의서와 위임장도 필요합니다."] },
+    { 이름: "환자의 동의를 받을 수 없을 때", 목록: ["신청하는 분의 신분증", "가족관계증명서, 주민등록등본 등 가족임을 확인할 서류", "환자가 사망한 경우: 가족관계증명서, 제적등본, 사망진단서 등 사망을 확인할 서류", "의식이 없거나 중증인 경우: 직접 서명할 수 없음을 확인할 진단서", "행방불명인 경우: 주민등록등본, 법원의 실종선고 결정문 사본 등"] }
   ],
   // [서식 제목, 파일 주소, 영어 파일 주소(있을 때만)]
   서류서식: [["동의서 서식 (한글 파일)", "https://ssghospital.com/assets/file/agreement.hwp"], ["위임장 서식 (한글 파일)", "https://ssghospital.com/assets/file/warrant.hwp"]],
   인터넷증명서: "https://clinic.mycerti.com/?hospitalCode=HOS00396",
-  서류상세안내: "https://ssghospital.com/sub/s3/s4.php",
   // [층, 안내]
   층별안내: [["11층", "중앙수술·시술센터, 직원식당, 대회의실"], ["10층", "10병동 (1001–1012호)"], ["9층", "9병동 (901–912호)"], ["7층", "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터"], ["6층", "내과, 종합건강검진센터, 진단검사·영상의학센터"], ["5층", "행정센터"], ["2층", "스포츠재활물리치료센터"]],
   // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
@@ -230,12 +232,30 @@ const 내용 = {
     { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
     { 이름: "입원·면회", 질문: [["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
     { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. 홈 화면의 '서류 발급 안내'를 확인해 주세요."]] }
-  ],
-  질환질문: "https://ssghospital.com/bbs/board.php?bo_table=faq"
+  ]
 };
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
 // 번역이 없는 문구는 영어 화면에서도 한국어로 나옵니다.
 const 영어 = {
+  "만 14~16세 환자": "Patients aged 14 to 16",
+  "만 14세 미만 환자": "Patients under 14",
+  "환자의 동의를 받을 수 없을 때": "If the patient cannot give consent",
+  "환자 신분증 대신 학생증, 청소년증, 여권 등을 내 주세요.": "Instead of the patient’s ID, bring a student ID, youth ID, passport or similar.",
+  "나머지 서류는 위와 같습니다.": "The other documents are the same as above.",
+  "법정대리인(부모 등)임을 확인할 서류": "Proof that you are the legal guardian (such as a parent)",
+  "법정대리인의 신분증 또는 사본": "Legal guardian’s ID or a copy",
+  "법정대리인이 작성한 사본발급 신청서": "Application form for copies, filled in by the legal guardian",
+  "다른 사람이 신청하면 신청하는 분의 신분증, 법정대리인이 직접 서명한 동의서와 위임장도 필요합니다.": "If someone else applies, they also need their own ID, and a consent form and power of attorney signed by the legal guardian.",
+  "신청하는 분의 신분증": "Applicant’s ID",
+  "가족관계증명서, 주민등록등본 등 가족임을 확인할 서류": "Proof of relationship, such as a family relation certificate or resident registration",
+  "환자가 사망한 경우: 가족관계증명서, 제적등본, 사망진단서 등 사망을 확인할 서류": "If the patient has died: proof of death, such as a family relation certificate, removed family register or death certificate",
+  "의식이 없거나 중증인 경우: 직접 서명할 수 없음을 확인할 진단서": "If unconscious or seriously ill: a medical certificate showing the patient cannot sign",
+  "행방불명인 경우: 주민등록등본, 법원의 실종선고 결정문 사본 등": "If missing: resident registration, a copy of the court’s declaration of disappearance or similar",
+  "해당 진료과 접수": "Check in at the relevant department",
+  "의사 상담과 신청서 작성": "See the doctor and fill in the application form",
+  "신청서와 필요한 서류 제출": "Submit the form and required documents",
+  "발급 수수료 결제": "Pay the issuing fee",
+  "서류 받기": "Receive your documents",
   "도로명": "Road address",
   "서울 영등포구 경인로 841": "841 Gyeongin-ro, Yeongdeungpo-gu, Seoul",
   "지번": "Lot address",
@@ -316,8 +336,7 @@ const 영어 = {
   "입원·병원생활": "Your hospital stay",
   "입원·퇴원 절차": "Admission & discharge steps",
   "입원생활 안내 영상": "Hospital stay video guide",
-  "질환·재활": "Conditions & rehabilitation",
-  "질환 안내": "Conditions & treatments",
+  "재활": "Rehabilitation",
   "재활 안내문": "Rehabilitation guide",
   "관절센터 · 정형외과": "Joint Treatment Center · Orthopedics",
   "척추센터 · 신경외과": "Spine Treatment Center · Neurosurgery",
@@ -408,7 +427,7 @@ header{padding:16px 0}
 .check{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
 .check input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--green)}
 .check input:checked+span{color:var(--sub);text-decoration:line-through}
-.need{margin:0;padding:0 0 0 22px}.need li{padding:5px 0}
+h3{font-size:18px;margin:20px 0 4px}.need{margin:0;padding:0 0 0 22px}.need li{padding:5px 0}
 .doc{padding:16px 0;border-bottom:1px solid var(--line)}.doc h2{margin:0 0 4px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
 .lang{min-height:48px;padding:0 4px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -453,13 +472,13 @@ const UI={
  "글자 크게":"Larger text","글자 보통으로":"Normal text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel","병원 이용 안내":"Using the hospital",
  "의료진 소개":"Our doctors","진료과":"Department","전문분야":"Specialty",
  "입원·퇴원 준비물":"Admission & discharge checklist","체크한 내용은 이 휴대폰에만 저장됩니다.":"Your ticks are saved only on this phone.","모두 지우기":"Clear all",
- "서류 발급 안내":"Medical records & documents","진료기록 사본 발급에 필요한 서류입니다. 만 17세 이상 환자 기준입니다.":"What you need to get a copy of medical records, for patients aged 17 or over.","서식 내려받기":"Forms",
- "환자가 미성년자이거나 동의하기 어려운 상태라면 필요한 서류가 다릅니다. 오시기 전에 병원에 전화해 주세요.":"Different documents apply if the patient is a minor or unable to give consent. Please call the hospital before you come.",
+ "서류 발급 안내":"Medical records & documents","서식 내려받기":"Forms",
+ 
  "층별 안내":"Floor guide",
  "재활 운동 동영상":"Rehab exercise videos","운동과 질환 설명 영상을 부위별로 안내합니다":"Exercise and health videos by body part","부위를 골라주세요.":"Choose a body part.",
  "전화하기":"Call us","오시는 길":"Getting here","진료시간":"Opening hours","입원하시나요?":"Staying with us?","병원 홈페이지":"Hospital website",
  "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
- "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","최신 진료시간표 보기":"See the latest schedule","인터넷으로 증명서 발급":"Get certificates online","자세한 발급 안내 보기":"See full requirements","질환별 질문 보기 (홈페이지)":"Medical questions on our website (Korean)","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
+ "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","안내문":"Guides","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "자주 묻는 질문":"Frequently asked questions","질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
  "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
  "메뉴":"Menu","홈":"Home","재활영상":"Videos","질문":"FAQ","오시는 길 메뉴":"Visit",
@@ -509,10 +528,14 @@ const pages={
  doc:()=>head("안내문","누르면 안내가 열립니다.")+c.안내문.map(g=>`<h2>${esc(t(g.이름))}</h2>${files(g)}`).join(""),
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]);
   return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+`<a class="btn" style="margin-top:32px" href="#doc">${t("다른 안내문 보기")}</a>`},
- faq:()=>head("자주 묻는 질문","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join("")+`<div style="margin-top:24px">${btn(c.질환질문,"질환별 질문 보기 (홈페이지)")}</div>`,
- doctor:()=>head("의료진 소개",c.의료진휴진안내)+`<div class="list">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div><div style="margin-top:24px">${btn(c.진료시간표,"최신 진료시간표 보기")}</div>`,
+ faq:()=>head("자주 묻는 질문","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
+ doctor:()=>head("의료진 소개",c.의료진휴진안내)+`<div class="list">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div>`,
  check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
- paper:()=>head("서류 발급 안내","진료기록 사본 발급에 필요한 서류입니다. 만 17세 이상 환자 기준입니다.")+c.서류발급.map(g=>`<h2>${esc(t(g.이름))}</h2><ul class="need">${g.목록.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ul>`).join("")+`<p style="margin-top:24px">${t("환자가 미성년자이거나 동의하기 어려운 상태라면 필요한 서류가 다릅니다. 오시기 전에 병원에 전화해 주세요.")}</p><div class="pair">${btn(c.서류상세안내,"자세한 발급 안내 보기")}${btn(tel(),"전화하기")}</div><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div><h2>${t("서식 내려받기")}</h2><div class="list">${c.서류서식.map(f=>item(f,"열기")).join("")}</div>`,
+ paper:()=>{const ul=(l,tag="ul")=>`<${tag} class="need">${l.map(x=>`<li>${esc(t(x))}</li>`).join("")}</${tag}>`;
+  return head("서류 발급 안내")+`<h2>${t("인터넷으로 받기")}</h2><p>${t("진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.")}</p><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div>
+  <h2>${t("병원에서 받는 순서")}</h2>${ul(c.서류발급순서,"ol")}
+  <h2>${t("진료기록 사본에 필요한 서류")}</h2><p>${t("나이가 따로 없으면 만 17세 이상 환자 기준입니다.")}</p>${c.서류발급.map(g=>`<h3>${esc(t(g.이름))}</h3>${ul(g.목록)}`).join("")}
+  <h2>${t("서식 내려받기")}</h2><div class="list">${c.서류서식.map(f=>item(f,"열기")).join("")}</div><div style="margin-top:24px">${btn(tel(),"전화하기")}</div>`},
  floor:()=>head("층별 안내")+`<div class="list">${c.층별안내.map(x=>block(...x)).join("")}</div>`,
  visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="list" style="margin-bottom:20px">${c.상세주소.map(x=>block(...x)).join("")}</div><div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
   <h2>${t("대중교통")}</h2><div class="list">${[...c.지하철,...c.버스].map(x=>block(...x)).join("")}</div><h2>${t("주차")}</h2><div class="list">${c.주차.map(x=>row(...x)).join("")}</div>${hours()}`
