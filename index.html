@@ -42,6 +42,30 @@ const 내용 = {
   ],
   // 앱 안에서 바로 읽는 안내문입니다. 모든 문장은 ["한국어", "영어"] 한 쌍입니다.
   안내글: [
+    { id: "steps", 제목: ["입원·퇴원 절차", "Admission & discharge steps"], 묶음: [
+      { 제목: ["1. 입원 수속", "1. Check in for admission"], 내용: [
+        ["7층 원무과 입퇴원 창구에서 입원 수속을 먼저 해 주세요. 병실을 배정해 드립니다.", "First, check in at the admission & discharge desk in the administration department on the 7th floor. We will assign your room."],
+        ["그다음 예진실에서 검사 순서를 안내받으세요.", "Then go to the pre-examination room, where you will be told the order of your tests."]
+      ] },
+      { 제목: ["2. 병실로 가기", "2. Go to your ward"], 내용: [
+        ["배정받은 병실이 있는 층의 간호스테이션으로 가세요. 담당 간호사가 자세히 안내해 드립니다.", "Go to the nurses’ station on the floor of your room. Your nurse will explain everything."],
+        ["9병동은 9층, 10병동은 10층입니다.", "Ward 9 is on the 9th floor and Ward 10 is on the 10th floor."]
+      ] },
+      { 제목: ["3. 서류 신청", "3. Request documents"], 내용: [
+        ["진단서, 입·퇴원확인서 등 필요한 서류는 퇴원 2~3일 전에 원무과에 신청해 주세요.", "Request medical certificates, admission or discharge statements and other documents from the administration department 2–3 days before discharge."]
+      ] },
+      { 제목: ["4. 퇴원비 정산", "4. Pay your bill"], 내용: [
+        ["퇴원하는 날 계산서가 나오면 병실로 전화를 드립니다.", "On your discharge day, we will call your room when the bill is ready."],
+        ["입퇴원 창구에서 퇴원비를 정산해 주세요.", "Please pay at the admission & discharge desk."]
+      ] },
+      { 제목: ["5. 퇴원 약과 다음 진료", "5. Medicines and next appointment"], 내용: [
+        ["정산 후 받은 퇴원증을 간호스테이션에 내 주세요.", "After paying, give the discharge slip to the nurses’ station."],
+        ["퇴원 약을 드리고 다음 진료 날짜를 안내해 드립니다.", "You will receive your take-home medicines and your next appointment date."]
+      ] },
+      { 제목: ["퇴원 후 궁금한 점", "Questions after discharge"], 내용: [
+        ["불편하거나 궁금한 점이 있으면 1544-1180으로 전화해 주세요.", "If you feel unwell or have questions, please call 1544-1180."]
+      ] }
+    ] },
     { id: "surgery", 제목: ["수술환자 입원 안내", "Surgical patient admission guide"], 묶음: [
       { 제목: ["입원과 수술 시간", "Admission and surgery time"], 내용: [
         ["입원하는 날 7층 원무과에서 입원 수속을 해 주세요.", "On your admission day, please check in at the administration department on the 7th floor."],
@@ -164,7 +188,7 @@ const 내용 = {
   ],
   // [안내문 제목, 파일 주소, 영어 파일 주소(있을 때만)]  앱 안의 안내글은 "#guide/id"로 연결합니다.
   안내문: [
-    { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "https://ssghospital.com/sub/s3/s3.php"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
+    { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "#guide/steps", "#guide/steps"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
     { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
     { 이름: "질환·재활", 파일: [["질환 안내", "https://ssghospital.com/sub/s4/s1.php", "https://ssgseoulhospital.com/our-services/"], ["재활 안내문", ""]] }
   ],
