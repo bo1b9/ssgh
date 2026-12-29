@@ -22,6 +22,7 @@ const 내용 = {
   카카오채널: "https://pf.kakao.com/_xkxmzvb",
   네이버지도: "https://map.naver.com/p/entry/place/1426484121?placePath=/home",
   주소: "영등포동4가 우체국 7층",
+  상세주소: [["도로명", "서울 영등포구 경인로 841"], ["지번", "서울 영등포구 영등포동4가 425-2"]],
   진료시간: [["평일", "09:00–18:00"], ["점심시간", "13:00–14:00"], ["토요일", "09:00–13:00, 17:00–21:00"], ["일요일", "14:00–19:00"], ["공휴일", "14:00–19:00"], ["설·추석 연휴", "전화 문의"], ["내과·검진센터", "평일 08:30–17:30, 토요일 08:30–12:30"]],
   의료진휴진안내: "의료진별로 휴가, 토요일 휴무, 설·추석 연휴에 휴진일 수 있습니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.",
   진료시간표: "https://ssghospital.com/sub/s3/s1.php",
@@ -211,6 +212,10 @@ const 내용 = {
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
 // 번역이 없는 문구는 영어 화면에서도 한국어로 나옵니다.
 const 영어 = {
+  "도로명": "Road address",
+  "서울 영등포구 경인로 841": "841 Gyeongin-ro, Yeongdeungpo-gu, Seoul",
+  "지번": "Lot address",
+  "서울 영등포구 영등포동4가 425-2": "425-2 Yeongdeungpo-dong 4-ga, Yeongdeungpo-gu, Seoul",
   "내용은 변경될 수 있습니다.": "Information may change.",
   "어깨": "Shoulder",
   "무릎": "Knee",
@@ -485,7 +490,7 @@ const pages={
  check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
  paper:()=>head("서류 발급 안내","진료기록 사본 발급에 필요한 서류입니다. 만 17세 이상 환자 기준입니다.")+c.서류발급.map(g=>`<h2>${esc(t(g.이름))}</h2><ul class="need">${g.목록.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ul>`).join("")+`<p style="margin-top:24px">${t("환자가 미성년자이거나 동의하기 어려운 상태라면 필요한 서류가 다릅니다. 오시기 전에 병원에 전화해 주세요.")}</p><div class="pair">${btn(c.서류상세안내,"자세한 발급 안내 보기")}${btn(tel(),"전화하기")}</div><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div><h2>${t("서식 내려받기")}</h2><div class="list">${c.서류서식.map(f=>item(f,"열기")).join("")}</div>`,
  floor:()=>head("층별 안내")+`<div class="list">${c.층별안내.map(x=>block(...x)).join("")}</div>`,
- visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
+ visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="list" style="margin-bottom:20px">${c.상세주소.map(x=>block(...x)).join("")}</div><div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
   <h2>${t("대중교통")}</h2><div class="list">${[...c.지하철,...c.버스].map(x=>block(...x)).join("")}</div><h2>${t("주차")}</h2><div class="list">${c.주차.map(x=>row(...x)).join("")}</div>${hours()}`
 };
 let ticks=[]; try{ticks=JSON.parse(localStorage.getItem("ticks"))||[]}catch{}
