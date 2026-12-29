@@ -634,16 +634,17 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-lang],[dat
 app.onclick=e=>{const a=e.target.closest("[data-empty]");
  if(a){e.preventDefault();$("#toast").textContent=t("아직 준비 중입니다");$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
-// 버튼 소리: 눌리는 "톡"(낮은 소리)과 올라오는 "딸깍"(짧고 높은 소리)
-const click=x=>{const n=x.currentTime+.005;
- const o=x.createOscillator(), g=x.createGain(); o.frequency.setValueAtTime(230,n); o.frequency.exponentialRampToValueAtTime(80,n+.05);
- g.gain.setValueAtTime(.35,n); g.gain.exponentialRampToValueAtTime(.001,n+.07); o.connect(g).connect(x.destination); o.start(n); o.stop(n+.08);
- const b=x.createBuffer(1,Math.ceil(x.sampleRate*.012),x.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
- for(const [at,hz,v] of [[0,1800,.5],[.075,3200,.28]]){const s=x.createBufferSource(), f=x.createBiquadFilter(), k=x.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=hz; k.gain.value=v; s.connect(f).connect(k).connect(x.destination); s.start(n+at)}};
+// 버튼 소리: 눌리는 "톡"과 올라오는 "딸깍". 휴대폰 스피커는 낮은 음을 못 내므로 700Hz 이상으로 만듭니다.
+const click=x=>{const n=x.currentTime+.02, out=x.createDynamicsCompressor(); out.connect(x.destination);
+ for(const [at,from,to,len,v] of [[0,1500,700,.045,.9],[.085,2600,1700,.03,.55]]){const o=x.createOscillator(), g=x.createGain(); o.type="triangle";
+  o.frequency.setValueAtTime(from,n+at); o.frequency.exponentialRampToValueAtTime(to,n+at+len);
+  g.gain.setValueAtTime(.0001,n+at); g.gain.exponentialRampToValueAtTime(v,n+at+.002); g.gain.exponentialRampToValueAtTime(.0001,n+at+len);
+  o.connect(g).connect(out); o.start(n+at); o.stop(n+at+len+.01)}};
 let audio;
-if(c.버튼소리)document.addEventListener("click",e=>{if(!e.target.closest(".btn,.main,.alert,.tile,a.row,summary,.lang,.back,nav a,[data-check]"))return;
- try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
- audio.state==="running"?click(audio):audio.resume().then(()=>click(audio),()=>{})}catch{}},true);
+const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
+ return audio.state==="running"?Promise.resolve():audio.resume()}catch{return Promise.reject()}};
+if(c.버튼소리){document.addEventListener("touchend",()=>{wake().catch(()=>{})},{passive:true}); // 첫 소리가 늦지 않게 미리 깨웁니다.
+ document.addEventListener("click",e=>{if(e.target.closest(".btn,.main,.alert,.tile,a.row,summary,.lang,.back,nav a,[data-check]"))wake().then(()=>click(audio)).catch(()=>{})},true)}
 // 버튼이 눌리는 모습이 보이도록 아주 잠깐(0.12초) 뒤에 화면을 넘깁니다.
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-empty])'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
  e.preventDefault(); if(!a.closest("nav"))a.classList.add("down"); setTimeout(()=>{if(location.hash===a.hash)show();else location.hash=a.hash},120)});
