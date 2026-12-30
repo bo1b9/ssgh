@@ -33,6 +33,33 @@ const 내용 = {
   버스: [["경방타임스퀘어·신세계백화점역 정류장", "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, 영등포03, 영등포04, 영등포05"], ["영등포역 정류장", "10, 11-1, 11-2, 83, 88, 530, 160, 503, 600, 662, 5615, 5618, 6512, 6513, 6515, 301, 320"]],
   // [영상 제목, 유튜브 주소, 영어 영상 주소(있을 때만)]
   // 영상: [] 처럼 비어 있는 부위는 "준비 중"으로 표시됩니다.
+  // 재활 기록: 하루목표분을 채우면 100%입니다. (바꾸면 "하루 60분이 100%입니다." 문구도 찾아 고치세요.) 동작은 ["제목", "설명", "의학 용어", "그림(img/move 폴더)"] 순서입니다.
+  재활기록: {하루목표분: 60, 주의: "의료진이 알려 준 동작과 범위 안에서만 하세요.", 관절: [
+    {id:"shoulder", 이름:"어깨", 스트레칭:[
+      ["앞으로 올리기","팔을 앞으로 들어 귀 옆까지 올립니다.","전방거상","shoulder1"],
+      ["바깥으로 돌리기","팔꿈치를 옆구리에 붙이고 손을 바깥으로 돌립니다.","외회전","shoulder2"],
+      ["안으로 돌리기","팔꿈치를 옆구리에 붙이고 손을 배 쪽으로 돌립니다.","내회전","shoulder3"],
+      ["안쪽으로 모으기","팔을 가슴 앞을 지나 반대쪽으로 당깁니다.","내전","shoulder4"]], 근력운동:[]},
+    {id:"elbow", 이름:"팔꿈치", 스트레칭:[
+      ["팔꿈치 굽히기","손이 어깨에 가까워지게 굽힙니다.","굴곡","elbow1"],
+      ["팔꿈치 펴기","팔이 곧게 되도록 폅니다.","신전","elbow2"]], 근력운동:[]},
+    {id:"wrist", 이름:"손목", 스트레칭:[
+      ["손목 굽히기","손끝을 손바닥 쪽으로 내립니다.","굴곡","wrist1"],
+      ["손목 젖히기","손끝을 손등 쪽으로 올립니다.","신전","wrist2"]], 근력운동:[]},
+    {id:"finger", 이름:"손가락", 스트레칭:[
+      ["뿌리 마디 굽히고 펴기","손바닥과 이어진 가장 큰 마디입니다.","MCP 관절","finger1"],
+      ["가운데 마디 굽히고 펴기","손가락 가운데에 있는 마디입니다.","PIP 관절","finger2"],
+      ["끝 마디 굽히고 펴기","손톱 바로 아래 마디입니다.","DIP 관절","finger3"]], 근력운동:[]},
+    {id:"knee", 이름:"무릎", 스트레칭:[
+      ["무릎 굽히기","발뒤꿈치를 엉덩이 쪽으로 당깁니다.","굴곡","knee1"],
+      ["무릎 펴기","다리가 곧게 되도록 폅니다.","신전","knee2"]], 근력운동:[]},
+    {id:"ankle", 이름:"발목", 스트레칭:[
+      ["발목 올리기","발등을 정강이 쪽으로 당깁니다.","배측굴곡","ankle1"],
+      ["발목 내리기","발끝을 아래로 뻗습니다.","족저굴곡","ankle2"],
+      ["발목 바깥으로 돌리기","발바닥이 바깥을 보도록 새끼발가락 쪽을 올립니다.","외번","ankle3"]], 근력운동:[]},
+    {id:"toe", 이름:"발가락", 스트레칭:[
+      ["발가락 굽히기","발가락을 발바닥 쪽으로 오므립니다.","굴곡","toe1"],
+      ["발가락 젖히기","발가락을 발등 쪽으로 올립니다.","신전","toe2"]], 근력운동:[]}]},
   재활영상: [
     { id: "spine", 이름: "척추", 영상: [] },
     { id: "shoulder", 이름: "어깨", 영상: [["어깨 스트레칭", "https://youtu.be/hlE-VLRUbJE"], ["어깨 오십견 운동", "https://youtu.be/1VroDlljHE8"], ["어깨 회전근개파열 설명", "https://youtu.be/KjkOsWF0OOE"]] },
@@ -261,6 +288,17 @@ const 내용 = {
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
 // 번역이 없는 문구는 영어 화면에서도 한국어로 나옵니다.
 const 영어 = {
+ "의료진이 알려 준 동작과 범위 안에서만 하세요.":"Do only the movements, and only as far, as your care team told you.","발가락":"Toes",
+ "앞으로 올리기":"Raise your arm","팔을 앞으로 들어 귀 옆까지 올립니다.":"Lift your arm forward and up until it is beside your ear.","전방거상":"Forward elevation",
+ "바깥으로 돌리기":"Turn outward","팔꿈치를 옆구리에 붙이고 손을 바깥으로 돌립니다.":"Keep your elbow at your side and turn your hand outward.","외회전":"External rotation",
+ "안으로 돌리기":"Turn inward","팔꿈치를 옆구리에 붙이고 손을 배 쪽으로 돌립니다.":"Keep your elbow at your side and turn your hand toward your belly.","내회전":"Internal rotation",
+ "안쪽으로 모으기":"Bring across","팔을 가슴 앞을 지나 반대쪽으로 당깁니다.":"Pull your arm across your chest to the other side.","내전":"Adduction",
+ "굴곡":"Flexion","신전":"Extension","팔꿈치 굽히기":"Bend your elbow","손이 어깨에 가까워지게 굽힙니다.":"Bend until your hand comes near your shoulder.","팔꿈치 펴기":"Straighten your elbow","팔이 곧게 되도록 폅니다.":"Straighten your arm.",
+ "손목 굽히기":"Bend your wrist down","손끝을 손바닥 쪽으로 내립니다.":"Lower your fingertips toward the palm side.","손목 젖히기":"Bend your wrist back","손끝을 손등 쪽으로 올립니다.":"Raise your fingertips toward the back of the hand.",
+ "뿌리 마디 굽히고 펴기":"Base joint: bend and straighten","손바닥과 이어진 가장 큰 마디입니다.":"The large knuckle next to the palm.","MCP 관절":"MCP joint","가운데 마디 굽히고 펴기":"Middle joint: bend and straighten","손가락 가운데에 있는 마디입니다.":"The joint in the middle of the finger.","PIP 관절":"PIP joint","끝 마디 굽히고 펴기":"End joint: bend and straighten","손톱 바로 아래 마디입니다.":"The joint just below the nail.","DIP 관절":"DIP joint",
+ "무릎 굽히기":"Bend your knee","발뒤꿈치를 엉덩이 쪽으로 당깁니다.":"Slide your heel toward your buttocks.","무릎 펴기":"Straighten your knee","다리가 곧게 되도록 폅니다.":"Straighten your leg.",
+ "발목 올리기":"Pull your foot up","발등을 정강이 쪽으로 당깁니다.":"Pull the top of your foot toward your shin.","배측굴곡":"Dorsiflexion","발목 내리기":"Point your foot down","발끝을 아래로 뻗습니다.":"Stretch your toes downward.","족저굴곡":"Plantarflexion","발목 바깥으로 돌리기":"Turn your foot outward","발바닥이 바깥을 보도록 새끼발가락 쪽을 올립니다.":"Lift the little-toe side so the sole faces outward.","외번":"Eversion",
+ "발가락 굽히기":"Curl your toes","발가락을 발바닥 쪽으로 오므립니다.":"Curl your toes toward the sole.","발가락 젖히기":"Lift your toes","발가락을 발등 쪽으로 올립니다.":"Raise your toes toward the top of the foot.",
   "만 14~16세 환자": "Patients aged 14 to 16",
   "만 14세 미만 환자": "Patients under 14",
   "환자의 동의를 받을 수 없을 때": "If the patient cannot give consent",
@@ -564,6 +602,16 @@ a.row,summary,.copy{border-color:#e0e8f5;border-radius:16px}
 .floors{border:0;display:grid;gap:12px;margin-top:22px!important}.floors .doc{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:16px;border:1px solid #e0e8f5;border-radius:18px;background:#fff}.floors b{font-size:22px;color:var(--brand);text-align:center}.floors p{text-wrap:pretty;margin:0;color:var(--ink)}
 nav{box-shadow:0 -8px 24px -10px #0b1f4d33}nav a{grid-template-rows:26px auto;gap:1px;padding:6px 12px 5px;min-height:58px;line-height:1.3}nav svg{width:25px;height:25px;stroke-width:1.9}
 nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#5bbbe855}
+/* ===== 재활 기록 ===== */
+.prog{margin-top:22px;padding:20px;border:1px solid #e0e8f5;border-radius:22px;background:#fff;box-shadow:0 8px 20px -10px #0b1f4d38}
+.score{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px;color:var(--sub)}.score strong{font-size:56px;line-height:1.1;letter-spacing:-.04em;color:var(--ink)}.score small{font-size:28px}.score b{color:var(--ink)}
+.meter{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:12px;font-size:16px;color:var(--sub)}.meter b{color:var(--ink)}.meter i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tint);overflow:hidden}.meter u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--brand);transition:width .3s}.avg u{background:#7d92bd}
+.say{margin-top:14px;font-weight:700;color:var(--brand)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.panel .sum h2{margin:0}.sum b{font-size:24px;white-space:nowrap}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.adds .btn{font-size:19px;white-space:nowrap}
+.move{margin-top:12px;padding:12px 16px 14px;border:0;border-radius:18px;background:#fff}.move img{display:block;width:100%;height:auto;margin-bottom:8px}.move b{font-size:19px}.move small{color:var(--sub);font-size:15px}.move p{margin:2px 0 0}
+.care{margin-top:22px;font-weight:600;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.meter u{transition:none}}
 /* ===== 글자 크게 보기: 글자는 1.5배, 여백은 줄여서 자리를 만듭니다 ===== */
 .big nav a{font-size:21px}
 .big #app{padding:0 12px 90px}.big .d1>header,.big .d2>header{margin:0 -12px;padding:12px 12px 40px}
@@ -574,6 +622,7 @@ nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] s
 .big .d0>header{margin:0 -12px;padding:12px 12px 0;min-height:246px;background-position:right -44px bottom}.big .d0>header h1{font-size:29px;margin-top:16px}html[lang=en].big .d0>header h1{font-size:23px}
 .big .d0>.main{margin-top:-34px;padding:14px 30px 14px 62px}.big .d0>.main b{font-size:19px}.big .d0>.main::before{left:10px;width:42px;height:42px;margin-top:-21px;background-size:cover}.big .d0>.main::after{right:10px}
 .big .quick .tile{font-size:18px}.big .tile img{width:78px;height:78px}.big .floors .doc{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px}.big .docs .doc{padding:12px}
+.big .prog{padding:14px 12px}.big .score strong{font-size:44px}.big .meter,.big .score{font-size:15px}.big .adds{gap:6px}.big .adds .btn{font-size:16px;padding:4px 2px}.big .move{padding:10px}
 .big nav svg{width:28px;height:28px}
 .big div.row>:first-child{min-width:min-content;overflow-wrap:normal}html[lang=ko].big a.row:not(.res)>span:last-child{flex:none}
 </style>
@@ -588,6 +637,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
+ "재활기록":"Rehab log","재활 기록":"Rehab log","하루 60분이 100%입니다.":"60 minutes a day is 100%.","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","스트레칭":"Stretching","근력운동":"Strength exercise","5분 빼기":"Remove 5 minutes","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","동작 그림은 준비 중입니다.":"Pictures are coming soon.","다른 관절 보기":"Other joints","재활 기록하기":"Log your rehab","기록하지 못했습니다":"Could not save",
+ "운동한 만큼 눌러서 더하세요.":"Tap to add the minutes you did.",
+ "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
  "글자 크게":"Larger text","글자 작게":"Smaller text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
  "의료진 소개":"Our doctors","진료과":"Department","전문분야":"Specialty",
  "입원·퇴원 준비물":"Admission & discharge checklist","체크한 내용은 이 휴대폰에만 저장됩니다.":"Your ticks are saved only on this phone.","모두 지우기":"Clear all",
@@ -635,7 +687,23 @@ const files=g=>`<div class="list press">${g.파일.map(f=>item(f,"열기")).join
 const days=v=>v?[...v].map(d=>t(d)).join(lang==="en"?", ":"·"):"–";
 const block=(a,b)=>`<div class="doc"><b>${esc(t(a))}</b><p>${esc(t(b||"입력 예정")).replace(/T MRI/g,"T\u00a0MRI")}</p></div>`;
 
+// ===== 재활 기록: 날짜마다 관절별 [스트레칭 분, 근력운동 분]을 이 휴대폰에만 저장합니다. =====
+const R=c.재활기록; let log={}; try{const v=JSON.parse(localStorage.getItem("rehab")); if(v&&typeof v==="object"&&!Array.isArray(v))log=v}catch{}
+const dayOf=(ago=0)=>{const d=new Date; d.setHours(12,0,0,0); d.setDate(d.getDate()-ago); return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-")};
+const did=(day,id)=>log[day]?.[id]||[0,0], total=day=>Object.values(log[day]||{}).reduce((a,[x,y])=>a+x+y,0), pct=m=>Math.round(m/R.하루목표분*100);
+const mins=n=>lang==="en"?`${n} min`:`${n}분`;
+// 지난 7일 평균: 오늘은 빼고, 기록을 시작한 날부터 셉니다. 쉰 날은 0분입니다.
+const weekly=()=>{const start=Object.keys(log).filter(total).sort()[0], d=[1,2,3,4,5,6,7].map(dayOf).filter(x=>start&&x>=start); return d.length?d.reduce((a,x)=>a+total(x),0)/d.length:null};
+const progress=()=>{const m=total(dayOf()), avg=weekly(), gap=avg===null?0:Math.round(m-avg), en=lang==="en", bar=(name,v,cls)=>`<div class="meter ${cls}"><span>${t(name)}</span><b>${v===null?"–":pct(v)+"%"}</b><i><u style="width:${Math.min(100,pct(v||0))}%"></u></i></div>`;
+ const say=avg===null?(en?"From tomorrow you can compare with your 7-day average.":"내일부터 지난 7일 평균과 비교해 드립니다."):gap>0?(en?`${gap} min more than your average.`:`평균보다 ${gap}분 더 했습니다.`):gap<0?(en?`${-gap} min to reach your average.`:`평균까지 ${-gap}분 남았습니다.`):(en?"Same as your average.":"평균과 같습니다.");
+ return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${bar("오늘",m,"now")}${bar("지난 7일 평균",avg,"avg")}<div class="say">${say}</div></div>`};
+const kinds=["스트레칭","근력운동"], joint=id=>R.관절.find(x=>x.id===id);
+
 const pages={
+ rehab:id=>{const g=joint(id), today=dayOf();
+  return g?head(g.이름,"운동한 만큼 눌러서 더하세요.")+progress()+`<p class="care">${esc(t(R.주의))}</p>`+kinds.map((k,i)=>`<section class="panel${i?" warm":""}"><div class="sum"><h2>${t(k)}</h2><b data-live data-min="${i}">${mins(did(today,id)[i])}</b></div><div class="adds">${[[-5,"5분 빼기"],[5,"5분 더하기"],[10,"10분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-kind="${i}" aria-label="${t(k)} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>
+   ${g[k].length?g[k].map(([a,b,w,img])=>`<div class="doc move"><img src="img/move/${img}.webp" alt="" width="720" height="330" loading="lazy" onerror="this.remove()"><b>${esc(t(a))}</b> <small>${esc(t(w))}</small><p>${esc(t(b))}</p></div>`).join(""):`<p>${t("동작 그림은 준비 중입니다.")}</p>`}</section>`).join("")+`<a class="btn" style="margin-top:28px" href="#rehab">${t("다른 관절 보기")}</a>`
+  :head("재활 기록","하루 60분이 100%입니다.")+progress()+`<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>{const m=did(today,x.id); return `<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}${m[0]+m[1]?`<small data-live>${t("오늘")} ${mins(m[0]+m[1])}</small>`:""}</a>`}).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`},
  home:()=>head(c.병원이름).replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동과 질환 설명 영상을 부위별로 안내합니다")}</a>
   <div class="tiles quick">${[["#doctor","진료시간","time"],["#doc","입원·수술","bed"],["#visit","오시는 길","map"],[tel(),"전화하기","call"],lang==="en"&&c.영어예약?[c.영어예약,"온라인 예약","book"]:[c.네이버예약,"네이버 예약","book"],[c.카카오채널,"카카오톡 채널","chat"]].map(([h,l,i])=>link(h,pic(i)+t(l),"tile")).join("")}</div>
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
@@ -643,7 +711,7 @@ const pages={
   <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
  video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
   return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+`<div class="list press">${s.영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn" style="margin-top:24px" href="#video">${t("다른 부위 보기")}</a>`
-  :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div>`},
+  :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div><a class="btn" style="margin-top:28px" href="#rehab">${t("재활 기록하기")}</a>`},
  doc:()=>head("입원·수술","누르면 안내가 열립니다.")+c.안내문.map((g,i)=>`<section class="panel${i?"":" warm"}"><h2>${esc(t(g.이름))}</h2>${files(g)}</section>`).join(""),
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]);
   return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.내원?`<div style="margin-top:32px">${btn("#visit","오시는 길·진료시간","btn solid")}</div>`:"")+`<a class="btn" style="margin-top:32px" href="#doc">${t("다른 안내문 보기")}</a>`},
@@ -667,12 +735,12 @@ app.addEventListener("change",e=>{const k=e.target.dataset.check;if(!k)return;ti
 // ===== 검색: 모든 화면을 읽어 찾습니다. 내용을 고치면 검색에도 저절로 반영됩니다. 검색한 말은 어디에도 보내지 않습니다. =====
 let query="", jump=null; const books={};
 const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.parentElement?.closest("li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
-const words=e=>{const w=document.createTreeWalker(e,4), o=[]; while(w.nextNode()){const v=w.currentNode.data.trim(); if(v)o.push(v)} return o.join(" ")};
+const words=e=>{const w=document.createTreeWalker(e,4), o=[]; while(w.nextNode()){const v=w.currentNode.data.trim(); if(v&&!w.currentNode.parentElement?.closest("[data-live]"))o.push(v)} return o.join(" ")};
 const book=()=>books[lang]||=(()=>{const keep=at, out=[]; at={depth:0};
- for(const r of ["doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"paper","faq","home","settings"]){
+ for(const r of ["doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab",...R.관절.map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
   const [p,id]=r.split("/"), d=document.createElement("template"); d.innerHTML=pages[p](id); let title="", part="";
   unitsOf(d.content).forEach((e,n)=>{const text=words(e), h=e.getAttribute("href")||"", tag=e.tagName; if(tag==="H1"){title=text;part=""} if(/H[23]/.test(tag))part=text;
-   if("empty" in e.dataset||e.id==="clear"||(e.matches(".btn")&&h[0]==="#")||(r==="home"&&tag==="H1"))return;
+   if("empty" in e.dataset||"add" in e.dataset||e.id==="clear"||(e.matches(".btn")&&h[0]==="#")||(r==="home"&&tag==="H1"))return;
    out.push(h[0]==="#"?{r:h.slice(1),n:0,title:text,part:"",text,w:2}:{r,n,title,part:/H[123]/.test(tag)?"":part,text,w:tag==="H1"?3:/H[23]/.test(tag)?2:1})})}
  at=keep; return out})();
 const gap="[\\s·,.()–-]*", finder=w=>{const low=x=>x.replace(/\s/g,"").toLowerCase(), g=c.비슷한말.find(g=>g.slice(1).some(x=>low(x)===low(w))), same=g?(w.length>1?[g[0],w]:[g[0]]):[w];
@@ -707,17 +775,17 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href="#search"
  if(a.dataset.n){jump={r:a.hash.slice(1),n:+a.dataset.n};return}
  query="";delete seen["search/"]},true);
 let first=true, last=null, from=0; const seen={}; let y=0; addEventListener("scroll",()=>{y=scrollY},{passive:true});
-const tabs={home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
+const tabs={rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
 function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
  const nav=$("nav"), nx=nav.scrollLeft;
- nav.innerHTML=[["home","홈"],["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["video","재활영상"],["paper","서류 발급"],["faq","FAQ"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
+ nav.innerHTML=[["home","홈"],["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["video","재활영상"],["rehab","재활기록"],["paper","서류 발급"],["faq","FAQ"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
  const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
  // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
- const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
+ const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="rehab"?!!joint(id):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
  const key=page+"/"+(inner?id:""), moved=last&&last.key!==key; if(moved)from=last.key==="search/"?["search","검색"]:last.depth?0:["home","홈"];
- const up={guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
+ const up={guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?page==="rehab"?["rehab","재활기록"]:["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
  at={depth:page==="home"?0:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
  const back=moved&&at.depth<last.depth; if(moved)seen[last.key]=y;
  app.innerHTML=pages[page](id)+(c.변경안내?`<p class="note">${esc(t(c.변경안내))}</p>`:"");
@@ -748,6 +816,11 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
  if(a){e.preventDefault();toast(t("아직 준비 중입니다"))}
  const k=e.target.closest("[data-copy]");
  if(k)copyText(k.dataset.copy).then(ok=>{toast(t(ok?"주소를 복사했습니다":"복사하지 못했습니다")); if(ok){const i=k.querySelector("i"); k.classList.add("done"); i.textContent=t("복사됨"); setTimeout(()=>{k.classList.remove("done");i.textContent=t("복사")},2000)}})
+ const n=e.target.closest("[data-add]");
+ if(n){const id=location.hash.split("/")[1], day=dayOf(), i=+n.dataset.kind, old=log[day], v=[...did(day,id)]; v[i]=Math.max(0,v[i]+ +n.dataset.add);
+  if(total(day)-did(day,id)[i]+v[i]>1440)return; log={...log,[day]:{...old,[id]:v}};
+  try{localStorage.setItem("rehab",JSON.stringify(log))}catch{toast(t("기록하지 못했습니다"))}
+  app.querySelector(".prog").outerHTML=progress(); app.querySelectorAll("[data-min]").forEach(x=>x.textContent=mins(v[+x.dataset.min]))}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
 // 버튼 소리: 부드러운 나무 건반 같은 "톡". 휴대폰 스피커는 낮은 음을 못 내므로 800Hz 이상으로 만듭니다.
 // 소리 크기는 .13 숫자로 조절합니다.
@@ -769,6 +842,7 @@ document.addEventListener("click",e=>{const el=e.target.closest(".btn,.main,.ale
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-empty])'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
  e.preventDefault(); if(!a.closest("nav"))a.classList.add("down"); setTimeout(()=>{if(location.hash===a.hash)show();else location.hash=a.hash},120)});
 document.addEventListener("touchstart",()=>{},{passive:true}); // 아이폰에서 누름 효과가 보이게 합니다.
+let today=dayOf(); document.addEventListener("visibilitychange",()=>{if(!document.hidden&&today!==dayOf()){today=dayOf(); if(location.hash.startsWith("#rehab"))show()}}); // 날짜가 바뀌면 새로 셉니다.
 onhashchange=show; show();
 </script>
 </body></html>
