@@ -618,6 +618,8 @@ nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] s
 .score{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px;color:var(--sub)}.score strong{font-size:56px;line-height:1.1;letter-spacing:-.04em;color:var(--ink)}.score small{font-size:28px}.score b{color:var(--ink)}
 .meter{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:12px;font-size:16px;color:var(--sub)}.meter b{color:var(--ink)}.meter i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tint);overflow:hidden}.meter u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--brand);transition:width .3s}.avg u{background:#7d92bd}
 .say{margin-top:14px;font-weight:700;color:var(--brand)}
+.did{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:16px}.did li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--sub)}.did b{color:var(--ink);white-space:nowrap}.did li:last-child{margin-top:4px;font-weight:700}.did li:last-child span{color:var(--ink)}
+.mine{margin:10px 0 8px;color:var(--sub)}.mine b{font-size:20px;color:var(--ink)}.move .adds{margin-bottom:5px}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.panel .sum h2{margin:0}.sum b{font-size:24px;white-space:nowrap}
 .adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.adds .btn{font-size:19px;white-space:nowrap}
 .move{position:relative;margin-top:12px;padding:12px 16px 14px;border:0;border-radius:18px;background:#fff}.move img{display:block;width:100%;height:auto;margin-bottom:8px}.move b{font-size:19px}.move small{display:inline-block;color:var(--sub);font-size:15px}.move .tell p:not(.warn){margin:0}
@@ -650,8 +652,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
- "재활기록":"Rehab log","재활 기록":"Rehab log","하루 60분이 100%입니다.":"60 minutes a day is 100%.","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","5분 빼기":"Remove 5 minutes","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","동작 그림은 준비 중입니다.":"Pictures are coming soon.","다른 관절 보기":"Other joints","재활 기록하기":"Log your rehab","기록하지 못했습니다":"Could not save",
- "운동한 만큼 눌러서 더하세요.":"Tap to add the minutes you did.",
+ "재활기록":"Rehab log","재활 기록":"Rehab log","하루 60분이 100%입니다.":"60 minutes a day is 100%.","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","합계":"Total","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","동작 그림은 준비 중입니다.":"Pictures are coming soon.","다른 관절 보기":"Other joints","재활 기록하기":"Log your rehab","기록하지 못했습니다":"Could not save",
+ "동작마다 한 만큼 눌러서 더하세요.":"Add the minutes you did for each movement.",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
  "글자 크게":"Larger text","글자 작게":"Smaller text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
  "의료진 소개":"Our doctors","진료과":"Department","전문분야":"Specialty",
@@ -700,25 +702,28 @@ const files=g=>`<div class="list press">${g.파일.map(f=>item(f,"열기")).join
 const days=v=>v?[...v].map(d=>t(d)).join(lang==="en"?", ":"·"):"–";
 const block=(a,b)=>`<div class="doc"><b>${esc(t(a))}</b><p>${esc(t(b||"입력 예정")).replace(/T MRI/g,"T\u00a0MRI")}</p></div>`;
 
-// ===== 재활 기록: 날짜마다 관절별 [스트레칭 분, 근력운동 분]을 이 휴대폰에만 저장합니다. =====
+// ===== 재활 기록: 날짜마다 관절별·동작별(그림 이름) 분을 이 휴대폰에만 저장합니다. 0과 1은 동작 구분 없이 적은 스트레칭과 근력운동입니다. =====
 const R=c.재활기록; let log={}; try{const v=JSON.parse(localStorage.getItem("rehab")); if(v&&typeof v==="object"&&!Array.isArray(v))log=v}catch{}
 const dayOf=(ago=0)=>{const d=new Date; d.setHours(12,0,0,0); d.setDate(d.getDate()-ago); return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-")};
-const did=(day,id)=>log[day]?.[id]||[0,0], total=day=>Object.values(log[day]||{}).reduce((a,[x,y])=>a+x+y,0), pct=m=>Math.round(m/R.하루목표분*100);
+const did=(day,id)=>log[day]?.[id]||{}, add=v=>Object.values(v).reduce((a,x)=>a+(+x||0),0), total=day=>Object.values(log[day]||{}).reduce((a,v)=>a+add(v),0), pct=m=>Math.round(m/R.하루목표분*100);
 const mins=n=>lang==="en"?`${n} min`:`${n}분`;
 // 지난 7일 평균: 오늘은 빼고, 기록을 시작한 날부터 셉니다. 쉰 날은 0분입니다.
 const weekly=()=>{const start=Object.keys(log).filter(total).sort()[0], d=[1,2,3,4,5,6,7].map(dayOf).filter(x=>start&&x>=start); return d.length?d.reduce((a,x)=>a+total(x),0)/d.length:null};
 const progress=()=>{const m=total(dayOf()), avg=weekly(), gap=avg===null?0:Math.round(m-avg), en=lang==="en", bar=(name,v,cls)=>`<div class="meter ${cls}"><span>${t(name)}</span><b>${v===null?"–":pct(v)+"%"}</b><i><u style="width:${Math.min(100,pct(v||0))}%"></u></i></div>`;
  const say=avg===null?(en?"From tomorrow you can compare with your 7-day average.":"내일부터 지난 7일 평균과 비교해 드립니다."):gap>0?(en?`${gap} min more than your average.`:`평균보다 ${gap}분 더 했습니다.`):gap<0?(en?`${-gap} min to reach your average.`:`평균까지 ${-gap}분 남았습니다.`):(en?"Same as your average.":"평균과 같습니다.");
- return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${bar("오늘",m,"now")}${bar("지난 7일 평균",avg,"avg")}<div class="say">${say}</div></div>`};
+ const rows=R.관절.flatMap(g=>{const v=did(dayOf(),g.id); return [["0",kinds[0]],...g[kinds[0]].map(x=>[x[3],x[0]]),["1",kinds[1]],...g[kinds[1]].map(x=>[x[3],x[0]])].filter(([k])=>v[k]>0).map(([k,l])=>`<li><span>${esc(t(g.이름))} · ${esc(t(l))}</span><b>${mins(v[k])}</b></li>`)});
+ return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${bar("오늘",m,"now")}${bar("지난 7일 평균",avg,"avg")}<div class="say">${say}</div>${rows.length?`<ul class="did">${rows.join("")}<li><span>${t("합계")}</span><b>${mins(m)} · ${pct(m)}%</b></li></ul>`:""}</div>`};
 const tell=b=>{const l=[b].flat(), steps=l.filter(x=>x[0]!=="!"), one=x=>esc(t(x).replace(/^!/,"")); return `<div class="tell" hidden>${steps.length>1?`<ol class="need">${steps.map(x=>`<li>${one(x)}</li>`).join("")}</ol>`:`<p>${one(steps[0])}</p>`}${l.filter(x=>x[0]==="!").map(x=>`<p class="warn">${one(x)}</p>`).join("")}</div>`};
 const ask=(card,on)=>{card.querySelector(".tell").hidden=!on; card.querySelector(".ask").setAttribute("aria-expanded",on)}; // 물음표를 누르면 설명이 열리고 닫힙니다.
+const adder=(id,key,label)=>`<div class="adds" data-live>${[[-1,"1분 빼기"],[1,"1분 더하기"],[5,"5분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-key="${key}" aria-label="${esc(t(label))} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>`;
+const sumOf=(g,i)=>{const v=did(dayOf(),g.id); return (+v[i]||0)+g[kinds[i]].reduce((a,x)=>a+(+v[x[3]]||0),0)};
 const kinds=["스트레칭","근력·균형 운동"], joint=id=>R.관절.find(x=>x.id===id);
 
 const pages={
  rehab:id=>{const g=joint(id), today=dayOf();
-  return g?head(g.이름,"운동한 만큼 눌러서 더하세요.")+progress()+`<p class="care">${esc(t(R.주의))}</p><p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+kinds.map((k,i)=>`<section class="panel${i?" warm":""}"><div class="sum"><h2>${t(k)}</h2><b data-live data-min="${i}">${mins(did(today,id)[i])}</b></div><div class="adds">${[[-5,"5분 빼기"],[5,"5분 더하기"],[10,"10분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-kind="${i}" aria-label="${t(k)} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>
-   ${i?(g.근력설명?`<p class="how">${esc(t(g.근력설명))}</p>`:""):g.스트레칭구분?`<div class="how">${g.스트레칭구분.map(m=>`<h3>${esc(t(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(t(m.주의))}</p>`:""}`).join("")}</div><p class="how">${esc(t(g.그림기준))}</p>`:""}${g[k].length?g[k].map(([a,b,w,img])=>`<div class="doc move"><img src="img/move/${img}.webp" alt="" width="720" height="330" loading="lazy" onerror="this.remove()"><div class="name"><span><b>${esc(t(a))}</b> <small>${esc(t(w))}</small></span><button type="button" class="ask" data-live aria-expanded="false" aria-label="${t(a)} ${t("설명 보기")}">?</button></div>${tell(b)}</div>`).join(""):`<p>${t("동작 그림은 준비 중입니다.")}</p>`}</section>`).join("")+`<a class="btn" style="margin-top:28px" href="#rehab">${t("다른 관절 보기")}</a>`
-  :head("재활 기록","하루 60분이 100%입니다.")+progress()+`<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>{const m=did(today,x.id); return `<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}${m[0]+m[1]?`<small data-live>${t("오늘")} ${mins(m[0]+m[1])}</small>`:""}</a>`}).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`},
+  return g?head(g.이름,"동작마다 한 만큼 눌러서 더하세요.")+progress()+`<p class="care">${esc(t(R.주의))}</p><p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+kinds.map((k,i)=>`<section class="panel${i?" warm":""}"><div class="sum"><h2>${t(k)}</h2><b data-live data-min="${i}">${mins(sumOf(g,i))}</b></div>${g[k].length?"":adder(id,i,k)}
+   ${i?(g.근력설명?`<p class="how">${esc(t(g.근력설명))}</p>`:""):g.스트레칭구분?`<div class="how">${g.스트레칭구분.map(m=>`<h3>${esc(t(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(t(m.주의))}</p>`:""}`).join("")}</div><p class="how">${esc(t(g.그림기준))}</p>`:""}${g[k].length?g[k].map(([a,b,w,img])=>`<div class="doc move"><img src="img/move/${img}.webp" alt="" width="720" height="330" loading="lazy" onerror="this.remove()"><div class="name"><span><b>${esc(t(a))}</b> <small>${esc(t(w))}</small></span><button type="button" class="ask" data-live aria-expanded="false" aria-label="${t(a)} ${t("설명 보기")}">?</button></div>${tell(b)}<div class="mine" data-live>${t("오늘")} <b data-mine="${img}">${mins(did(today,id)[img]||0)}</b></div>${adder(id,img,a)}</div>`).join(""):`<p>${t("동작 그림은 준비 중입니다.")}</p>`}</section>`).join("")+`<a class="btn" style="margin-top:28px" href="#rehab">${t("다른 관절 보기")}</a>`
+  :head("재활 기록","하루 60분이 100%입니다.")+progress()+`<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>{const m=add(did(today,x.id)); return `<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}${m?`<small data-live>${t("오늘")} ${mins(m)}</small>`:""}</a>`}).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`},
  home:()=>head(c.병원이름).replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동과 질환 설명 영상을 부위별로 안내합니다")}</a>
   <div class="tiles quick">${[["#doctor","진료시간","time"],["#doc","입원·수술","bed"],["#visit","오시는 길","map"],[tel(),"전화하기","call"],lang==="en"&&c.영어예약?[c.영어예약,"온라인 예약","book"]:[c.네이버예약,"네이버 예약","book"],[c.카카오채널,"카카오톡 채널","chat"]].map(([h,l,i])=>link(h,pic(i)+t(l),"tile")).join("")}</div>
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
@@ -833,10 +838,11 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
  if(k)copyText(k.dataset.copy).then(ok=>{toast(t(ok?"주소를 복사했습니다":"복사하지 못했습니다")); if(ok){const i=k.querySelector("i"); k.classList.add("done"); i.textContent=t("복사됨"); setTimeout(()=>{k.classList.remove("done");i.textContent=t("복사")},2000)}})
  const h=e.target.closest(".ask"); if(h)ask(h.closest(".move"),h.getAttribute("aria-expanded")!=="true");
  const n=e.target.closest("[data-add]");
- if(n){const id=location.hash.split("/")[1], day=dayOf(), i=+n.dataset.kind, old=log[day], v=[...did(day,id)]; v[i]=Math.max(0,v[i]+ +n.dataset.add);
-  if(total(day)-did(day,id)[i]+v[i]>1440)return; log={...log,[day]:{...old,[id]:v}};
-  try{localStorage.setItem("rehab",JSON.stringify(log))}catch{toast(t("기록하지 못했습니다"))}
-  app.querySelector(".prog").outerHTML=progress(); app.querySelectorAll("[data-min]").forEach(x=>x.textContent=mins(v[+x.dataset.min]))}
+ if(n){const id=location.hash.split("/")[1], day=dayOf(), k=n.dataset.key, v={...did(day,id)}, was=+v[k]||0; v[k]=Math.max(0,was+ +n.dataset.add);
+  if(total(day)-was+v[k]>1440)return; log={...log,[day]:{...log[day],[id]:v}}; let ok=true;
+  try{localStorage.setItem("rehab",JSON.stringify(log))}catch{ok=false}
+  app.querySelector(".prog").outerHTML=progress(); app.querySelectorAll("[data-min]").forEach(x=>x.textContent=mins(sumOf(joint(id),+x.dataset.min))); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(v[x.dataset.mine]||0));
+  toast(ok?`${t("오늘")} ${t("합계")} ${mins(total(day))} · ${pct(total(day))}%`:t("기록하지 못했습니다"))}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
 // 버튼 소리: 부드러운 나무 건반 같은 "톡". 휴대폰 스피커는 낮은 음을 못 내므로 800Hz 이상으로 만듭니다.
 // 소리 크기는 .13 숫자로 조절합니다.
