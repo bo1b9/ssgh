@@ -10,7 +10,10 @@
 /* ===== 내용 수정은 이 부분만 하면 됩니다. 따옴표 "" 안만 바꾸세요. =====
    주소가 비어 있으면("") 화면에 "준비 중"으로 표시됩니다. */
 const 하루세번 = ["10초씩 3세트, 하루 3번","3 sets of 10 seconds, 3 times a day"];
-const 어깨시기 = [["수술 4주 뒤부터","From 4 weeks after surgery","회전근개"],["광범위파열은 6주 뒤부터","Massive tear: from week 6","회전근개"],["수술한 분은 2주 뒤부터","If you had surgery: from week 2","오십견"]];
+const 어깨공통 = [["수술 4주 뒤부터","From 4 weeks after surgery","회전근개"],["광범위파열은 6주 뒤부터","Massive tear: from week 6","회전근개"],["수술한 분은 2주 뒤부터","If you had surgery: from week 2","오십견"]];
+const 어깨시기 = [...어깨공통,["수술 3개월 뒤부터","From 3 months after surgery","불안정성"]]; // 방카트: 그 밖의 스트레칭은 3개월 뒤
+const 어깨시기6주 = [...어깨공통,["수술 6주 뒤부터","From 6 weeks after surgery","불안정성"]]; // 방카트: 6주 뒤에 시작하는 동작
+const 근력시기 = [["수술 6개월 뒤부터","From 6 months after surgery","회전근개"],["수술 6개월 뒤부터","From 6 months after surgery","불안정성"],["수술 3개월 뒤부터","From 3 months after surgery","오십견"]];
 const 내용 = {
   병원이름: "신세계서울병원",
   전화번호: "1544-1180",
@@ -41,7 +44,8 @@ const 내용 = {
     {id:"shoulder", 이름:"어깨", 안내:["r-shoulder"],
       나눔:[
         {id:"shoulder-cuff", 태그:"회전근개", 이름:["회전근개 봉합수술 후","After rotator cuff repair"], 소개:["끊어진 힘줄을 꿰맨 분. 광범위파열도 여기입니다.","If a torn tendon was repaired, including massive tears."]},
-        {id:"shoulder-frozen", 태그:"오십견", 이름:["오십견, 석회성건염, 충돌증후군","Frozen shoulder, calcific tendinitis, impingement"], 소개:["힘줄을 꿰매지 않은 분. 꿰매는 수술도 함께 받았으면 ‘회전근개 봉합수술 후’를 보세요.","If no tendon was repaired. If you also had a repair, use “After rotator cuff repair”."]}],
+        {id:"shoulder-frozen", 태그:"오십견", 이름:["오십견, 석회성건염, 충돌증후군","Frozen shoulder, calcific tendinitis, impingement"], 소개:["힘줄을 꿰매지 않은 분. 꿰매는 수술도 함께 받았으면 ‘회전근개 봉합수술 후’를 보세요.","If no tendon was repaired. If you also had a repair, use “After rotator cuff repair”."]},
+        {id:"shoulder-bankart", 태그:"불안정성", 안내:["r-bankart"], 시기별:true, 이름:["어깨 불안정성(방카트) 수술 후","After shoulder instability (Bankart) surgery"], 소개:["어깨가 자꾸 빠지거나 불안정해서 수술한 분.","If you had surgery because your shoulder kept dislocating or felt unstable."]}],
       설명:[["붉은 표시가 수술했거나 아픈 어깨입니다. 그림은 왼쪽 기준이니, 오른쪽이면 반대로 하세요.", "The red mark shows the operated or painful shoulder. The pictures show the left side; do the opposite for the right."]],
       "기본 운동":[
         {그림:"sa1", 이름:["어깨 으쓱하기","Shoulder shrug"], 때:[["수술 다음날부터","From the day after surgery"]], 방법:[["고개를 약간 숙이고 눈은 정면을 봅니다.","Lower your head slightly and look straight ahead."],["어깨를 귀에 붙인다는 느낌으로 천천히 올렸다가 천천히 내립니다.","Slowly raise your shoulders toward your ears, then slowly lower them."]]},
@@ -49,38 +53,41 @@ const 내용 = {
         {그림:"sa3", 이름:["손 쥐었다 펴기","Open and close your hand"], 때:[["수술 다음날부터","From the day after surgery"]], 방법:[["잼잼하듯 주먹을 쥐었다 폈다 반복합니다.","Make a fist and open your hand, again and again."]]},
         {그림:"sa4", 이름:["손목 돌리기","Wrist circles"], 때:[["수술 다음날부터","From the day after surgery"]], 방법:[["보조기를 찬 채 손목을 양쪽 방향으로 천천히 돌립니다.","Keep the brace on and slowly circle your wrist both ways."]]},
         {그림:"sa5", 이름:["팔꿈치 굽혔다 펴기","Bend and straighten your elbow"], 때:[["수술 다음날부터","From the day after surgery"]], 방법:[["건강한 손으로 수술한 팔의 손목을 잡습니다.","Hold the wrist of the operated arm with your healthy hand."],["건강한 팔의 힘으로 팔꿈치를 천천히 굽혔다 폅니다.","Use the healthy arm to slowly bend and straighten the elbow."]]},
+        {그림:"sa6", 이름:["바깥으로 밀기 (정면까지만)","Push outward (only to straight ahead)"], 용어:["외회전","External rotation"], 때:[["수술 다음날부터","From the day after surgery","불안정성"]], 방법:[["보조기를 찬 채 팔꿈치를 옆구리에 붙입니다.","Keep the brace on and your elbow at your side."],["건강한 손으로 수술한 팔의 손목을 바깥쪽으로 밀어 정면까지만 보냅니다.","With your healthy hand, push the operated wrist outward, only until it points straight ahead."],["10초 유지합니다.","Hold for 10 seconds."],["!수술한 팔을 혼자 힘으로 들거나 돌리지 마세요.","!Do not lift or turn the operated arm by its own strength."]]}, // 방카트 화면에서만 기본 운동
         {앞:["날개뼈 주변 스트레칭","Stretches around the shoulder blade"], 그림:"sd1", 이름:["벽에 대고 가슴 늘리기","Chest stretch on a wall"], 용어:["소흉근","Pectoralis minor"], 때:어깨시기, 방법:[["벽을 바라보고 30도쯤 비스듬히 섭니다. 아픈 어깨가 벽에 가깝게 합니다.","Face a wall, turned about 30 degrees, with the painful shoulder closer to it."],["아픈 팔을 선서하듯 올려 아래팔을 벽에 댑니다.","Raise the painful arm as if taking an oath and rest the forearm on the wall."],["아래팔은 그대로 두고, 같은 쪽 다리를 앞으로 한 발 내딛습니다. 선서하는 팔이 뒤로 더 젖혀지며 가슴이 늘어납니다.","Leave the forearm there and step forward with the leg on the same side. The arm moves further back and the chest stretches."],["10초 유지합니다.","Hold for 10 seconds."]]},
-        {그림:"sd2", 이름:["머리 당겨 목 옆 늘리기","Side neck stretch"], 용어:["견갑거근","Levator scapulae"], 때:어깨시기, 방법:[["아픈 팔의 손을 반대쪽 엉덩이에 댑니다.","Place the hand of the painful arm on the opposite buttock."],["건강한 손으로 머리를 잡고 아프지 않은 쪽으로 천천히 당깁니다. 목은 힘을 뺍니다.","Hold your head with the healthy hand and slowly pull it away from the painful side. Relax your neck."],["10초 유지합니다.","Hold for 10 seconds."]]},
-        {그림:"sd3", 이름:["옆으로 누워 안쪽으로 돌리기","Turn inward, lying on your side"], 용어:["내회전","Internal rotation"], 때:어깨시기, 방법:[["아픈 어깨가 바닥에 닿게 옆으로 눕습니다.","Lie on the side of the painful shoulder."],["아픈 팔을 90도로 올리고 팔꿈치도 90도로 굽힌 뒤, 건강한 손으로 손목을 잡습니다.","Bring that arm up 90 degrees, bend the elbow 90 degrees and hold the wrist with your healthy hand."],["바닥 쪽으로 지긋이 내리다가 약간 아프면 멈추고 10초 유지합니다.","Gently lower it toward the floor, stop when it hurts slightly and hold for 10 seconds."]]}],
+        {그림:"sd2", 이름:["머리 당겨 목 옆 늘리기","Side neck stretch"], 용어:["견갑거근","Levator scapulae"], 때:어깨시기6주, 방법:[["아픈 팔의 손을 반대쪽 엉덩이에 댑니다.","Place the hand of the painful arm on the opposite buttock."],["건강한 손으로 머리를 잡고 아프지 않은 쪽으로 천천히 당깁니다. 목은 힘을 뺍니다.","Hold your head with the healthy hand and slowly pull it away from the painful side. Relax your neck."],["10초 유지합니다.","Hold for 10 seconds."]]},
+        {그림:"sd3", 이름:["옆으로 누워 안쪽으로 돌리기","Turn inward, lying on your side"], 용어:["내회전","Internal rotation"], 때:어깨시기6주, 방법:[["아픈 어깨가 바닥에 닿게 옆으로 눕습니다.","Lie on the side of the painful shoulder."],["아픈 팔을 90도로 올리고 팔꿈치도 90도로 굽힌 뒤, 건강한 손으로 손목을 잡습니다.","Bring that arm up 90 degrees, bend the elbow 90 degrees and hold the wrist with your healthy hand."],["바닥 쪽으로 지긋이 내리다가 약간 아프면 멈추고 10초 유지합니다.","Gently lower it toward the floor, stop when it hurts slightly and hold for 10 seconds."]]}],
       스트레칭설명:[
+        {태그:"불안정성", 대상:["스트레칭하는 방법","How to stretch"], 방법:[["어깨 주변의 힘을 빼고 관절을 지긋이 늘입니다.","Relax the muscles around your shoulder and stretch the joint gently."],["약간 아픈 정도까지만 늘이고 10초 유지합니다.","Stretch only until it hurts slightly and hold for 10 seconds."]]},
+        {태그:"불안정성", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["수술 6주 뒤: ‘벽 타고 올리기’와 ‘뒷짐 지고 올리기’ 두 가지만","From 6 weeks: only “Walk up the wall” and “Slide up your back”"],["수술 3개월 뒤: 나머지 스트레칭 모두","From 3 months: all other stretches"],["외래에서 확인을 받은 뒤 시작하세요.","Start only after your doctor has checked you at the clinic."]]},
         {태그:"회전근개", 대상:["스트레칭하는 방법","How to stretch"], 방법:[["어깨 주변의 힘을 빼고 관절을 지긋이 늘입니다.","Relax the muscles around your shoulder and stretch the joint gently."],["약간 아픈 정도까지만 늘이고 10초 유지합니다.","Stretch only until it hurts slightly and hold for 10 seconds."]], 주의:["힘을 주면 꿰맨 힘줄이 다시 끊어질 수 있으니 조심하세요.","Be careful: using force can tear the repaired tendon again."]},
         {태그:"회전근개", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["회전근개 봉합: 수술 4주 뒤","Rotator cuff repair: 4 weeks after surgery"],["광범위파열: 수술 6주 뒤","Massive tear: 6 weeks after surgery"],["외래에서 확인을 받은 뒤 시작하세요.","Start only after your doctor has checked you at the clinic."]]},
         {태그:"오십견", 대상:["스트레칭하는 방법","How to stretch"], 방법:[["약간 아픈 정도까지만 늘이고 10초 유지합니다.","Stretch only until it hurts slightly and hold for 10 seconds."],["오십견인 분은 아픈 팔에 함께 힘을 주어 들어 올리거나 돌려도 괜찮습니다.","With frozen shoulder, you may also use the muscles of the painful arm to lift or turn it."]]},
         {태그:"오십견", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["수술을 받았으면 2주 뒤, 외래에서 확인을 받은 뒤 시작하세요.","If you had surgery, start 2 weeks later, after your doctor has checked you at the clinic."]]}],
       스트레칭:[
-        {앞:["수술 직후","Right after surgery"], 그림:"sa6", 이름:["바깥으로 밀기 (정면까지만)","Push outward (only to straight ahead)"], 용어:["외회전","External rotation"], 때:[["수술 다음날부터","From the day after surgery"]], 횟수:하루세번, 방법:[["보조기를 찬 채 팔꿈치를 옆구리에 붙입니다.","Keep the brace on and your elbow at your side."],["건강한 손으로 수술한 팔의 손목을 바깥쪽으로 밀어 정면까지만 보냅니다.","With your healthy hand, push the operated wrist outward, only until it points straight ahead."],["10초 유지합니다.","Hold for 10 seconds."],["!수술한 팔을 혼자 힘으로 들거나 돌리지 마세요.","!Do not lift or turn the operated arm by its own strength."]]},
-        {앞:["벽·책상·손으로","With a wall, desk or your hand"], 그림:"shoulder1", 이름:["벽 타고 올리기","Walk up the wall"], 용어:["전방거상","Forward elevation"], 때:어깨시기, 횟수:하루세번, 방법:[["손가락으로 벽을 타고 아픈 팔을 천천히 올립니다.","Slowly walk your fingers up a wall to raise the painful arm."],["올린 팔과 같은 쪽 발을 앞에 딛고 무릎을 굽힙니다.","Step forward with the foot on the same side and bend that knee."],["몸을 살짝 옆으로 돌려 겨드랑이를 벽에 가까이 합니다.","Turn your body slightly sideways to bring your armpit close to the wall."],["손은 벽에 붙인 채 160도 정도까지 올립니다. 10초 유지합니다.","Keep your hand on the wall and go up to about 160 degrees. Hold for 10 seconds."]]},
+        {앞:["수술 직후","Right after surgery"], 그림:"sa6", 이름:["바깥으로 밀기 (정면까지만)","Push outward (only to straight ahead)"], 용어:["외회전","External rotation"], 때:[["수술 다음날부터","From the day after surgery","회전근개"],["수술 다음날부터","From the day after surgery","오십견"]], 횟수:하루세번, 방법:[["보조기를 찬 채 팔꿈치를 옆구리에 붙입니다.","Keep the brace on and your elbow at your side."],["건강한 손으로 수술한 팔의 손목을 바깥쪽으로 밀어 정면까지만 보냅니다.","With your healthy hand, push the operated wrist outward, only until it points straight ahead."],["10초 유지합니다.","Hold for 10 seconds."],["!수술한 팔을 혼자 힘으로 들거나 돌리지 마세요.","!Do not lift or turn the operated arm by its own strength."]]},
+        {앞:["벽·책상·손으로","With a wall, desk or your hand"], 그림:"shoulder1", 이름:["벽 타고 올리기","Walk up the wall"], 용어:["전방거상","Forward elevation"], 때:어깨시기6주, 횟수:하루세번, 방법:[["손가락으로 벽을 타고 아픈 팔을 천천히 올립니다.","Slowly walk your fingers up a wall to raise the painful arm."],["올린 팔과 같은 쪽 발을 앞에 딛고 무릎을 굽힙니다.","Step forward with the foot on the same side and bend that knee."],["몸을 살짝 옆으로 돌려 겨드랑이를 벽에 가까이 합니다.","Turn your body slightly sideways to bring your armpit close to the wall."],["손은 벽에 붙인 채 160도 정도까지 올립니다. 10초 유지합니다.","Keep your hand on the wall and go up to about 160 degrees. Hold for 10 seconds."]]},
         {그림:"sb1", 이름:["책상 잡고 숙이기","Bend forward at a desk"], 용어:["전방거상","Forward elevation"], 때:어깨시기, 횟수:하루세번, 방법:[["두 손으로 책상을 잡고 섭니다.","Stand holding a desk with both hands."],["엉덩이를 뒤로 빼면서 상체를 천천히 숙여 어깨를 늘입니다.","Move your hips back and slowly bend forward to stretch your shoulders."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"shoulder2", 이름:["문고리 잡고 몸 돌리기","Hold a door handle and turn"], 용어:["외회전","External rotation"], 때:어깨시기, 횟수:하루세번, 방법:[["아픈 팔의 팔꿈치를 옆구리에 붙이고 90도쯤 굽힙니다.","Keep the elbow of the painful arm at your side, bent about 90 degrees."],["그 손으로 문고리를 잡고 어깨의 힘을 뺍니다.","Hold a door handle with that hand and relax your shoulder."],["문고리를 잡은 채 몸을 아프지 않은 쪽으로 천천히 돌립니다. 팔이 아니라 몸을 움직여 어깨를 늘입니다.","Keep holding it and slowly turn your body away from the painful side. Move your body, not your arm."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"sb2", 이름:["앉아서 바깥으로 돌리기","Turn outward, sitting"], 용어:["외회전","External rotation"], 때:어깨시기, 횟수:하루세번, 방법:[["앉아서 아픈 팔의 팔꿈치를 책상 위에 세웁니다.","Sit and rest the elbow of the painful arm on a desk, forearm up."],["건강한 손으로 손목을 잡고 바깥쪽으로 천천히 밉니다.","Hold the wrist with your healthy hand and slowly push it outward."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"sb3", 이름:["옆으로 벌리기","Open out to the side"], 용어:["외전","Abduction"], 때:어깨시기, 횟수:하루세번, 방법:[["책상 옆에 앉아 아픈 팔의 팔꿈치를 책상 위에 올립니다.","Sit beside a desk and rest the elbow of the painful arm on it."],["몸을 책상 쪽으로 천천히 기울여 겨드랑이를 벌립니다.","Slowly lean toward the desk to open your armpit."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"sb4", 이름:["깍지 끼고 뒤로 올리기","Clasp hands and lift back"], 용어:["신전","Extension"], 때:어깨시기, 횟수:하루세번, 방법:[["두 손을 등 뒤에서 깍지 낍니다.","Clasp your hands behind you."],["팔꿈치를 편 채 두 팔을 뒤로 천천히 올립니다.","Keep your elbows straight and slowly lift both arms backward."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"shoulder4", 이름:["안쪽으로 모으기","Bring across"], 용어:["내전","Adduction"], 때:어깨시기, 횟수:하루세번, 방법:[["반대 손으로 아픈 팔의 팔꿈치 부근을 잡습니다.","Hold the painful arm near the elbow with your other hand."],["아픈 팔은 힘을 빼고, 반대 손으로 가슴 앞을 지나 반대쪽으로 천천히 당깁니다.","Relax the painful arm and slowly pull it across your chest with the other hand."],["10초 유지합니다.","Hold for 10 seconds."]]},
-        {그림:"shoulder3", 이름:["뒷짐 지고 올리기","Slide up your back"], 용어:["내회전","Internal rotation"], 때:어깨시기, 횟수:하루세번, 방법:[["반대 손을 뒷짐 지듯 등 뒤로 보내 아픈 팔의 손목을 잡고, 두 손으로 뒷짐을 집니다.","Reach behind your back with the other hand and hold the wrist of the painful arm."],["아픈 팔은 힘을 빼고, 반대 손으로 밀어 등을 따라 천천히 올립니다.","Relax the painful arm and slowly push it up along your back with the other hand."],["아픈 손이 날개뼈 아래쪽 끝에 닿을 정도까지 올립니다. 10초 유지합니다.","Go up until the hand reaches the lower tip of your shoulder blade. Hold for 10 seconds."],["!봉합수술을 받은 분은 아픈 손에 힘을 주어 올리면 안 됩니다. 회전근개 근육을 쓰게 됩니다.","!If you had a repair, do not lift with the painful hand. That uses the rotator cuff muscles.","회전근개"]]},
+        {그림:"shoulder3", 이름:["뒷짐 지고 올리기","Slide up your back"], 용어:["내회전","Internal rotation"], 때:어깨시기6주, 횟수:하루세번, 방법:[["반대 손을 뒷짐 지듯 등 뒤로 보내 아픈 팔의 손목을 잡고, 두 손으로 뒷짐을 집니다.","Reach behind your back with the other hand and hold the wrist of the painful arm."],["아픈 팔은 힘을 빼고, 반대 손으로 밀어 등을 따라 천천히 올립니다.","Relax the painful arm and slowly push it up along your back with the other hand."],["아픈 손이 날개뼈 아래쪽 끝에 닿을 정도까지 올립니다. 10초 유지합니다.","Go up until the hand reaches the lower tip of your shoulder blade. Hold for 10 seconds."],["!봉합수술을 받은 분은 아픈 손에 힘을 주어 올리면 안 됩니다. 회전근개 근육을 쓰게 됩니다.","!If you had a repair, do not lift with the painful hand. That uses the rotator cuff muscles.","회전근개"]]},
         {앞:["막대로","With a stick"], 그림:"sc1", 이름:["누워서 막대 올리기","Raise a stick, lying down"], 용어:["전방거상","Forward elevation"], 때:어깨시기, 횟수:하루세번, 방법:[["누워서 두 손으로 막대를 어깨너비로 잡습니다.","Lie on your back and hold a stick with your hands shoulder-width apart."],["팔꿈치를 편 채 건강한 팔의 힘으로 머리 위까지 천천히 올립니다.","Keep your elbows straight and use the healthy arm to slowly raise it overhead."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"sc2", 이름:["누워서 막대로 바깥 돌리기","Push outward with a stick, lying down"], 용어:["외회전","External rotation"], 때:어깨시기, 횟수:하루세번, 방법:[["누워서 두 팔꿈치를 옆구리에 붙이고 90도로 굽혀 막대를 잡습니다.","Lie down, elbows at your sides and bent 90 degrees, and hold a stick."],["건강한 팔로 막대를 밀어 아픈 팔을 바깥쪽으로 보냅니다.","Push the stick with the healthy arm to turn the painful arm outward."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"sc3", 이름:["막대로 벌리고 모으기","Swing a stick side to side"], 용어:["수평외전·내전","Horizontal abduction and adduction"], 때:어깨시기, 횟수:하루세번, 방법:[["두 손으로 막대를 가슴 높이에서 잡습니다.","Hold a stick at chest height with both hands."],["건강한 팔의 힘으로 막대를 양옆으로 천천히 밀고 당깁니다.","Use the healthy arm to slowly push and pull it from side to side."],["양쪽 끝에서 10초씩 유지합니다.","Hold for 10 seconds at each end."]]},
         {그림:"sc4", 이름:["등 뒤에서 막대 올리기","Pull a stick up behind your back"], 용어:["내회전","Internal rotation"], 때:어깨시기, 횟수:하루세번, 방법:[["등 뒤에서 막대를 세워 건강한 손은 위쪽, 아픈 손은 아래쪽을 잡습니다.","Hold a stick upright behind your back, healthy hand on top, painful hand below."],["건강한 손으로 막대를 위로 당겨 아픈 손을 등을 따라 올립니다.","Pull it up with the healthy hand so the painful hand slides up your back."],["10초 유지합니다.","Hold for 10 seconds."]]},
         {그림:"sc5", 이름:["막대 잡고 뒤로 들기","Lift a stick backward"], 용어:["신전","Extension"], 때:어깨시기, 횟수:하루세번, 방법:[["등 뒤에서 두 손으로 막대를 잡습니다.","Hold a stick behind you with both hands."],["팔꿈치를 편 채 막대를 뒤로 천천히 들어 올립니다.","Keep your elbows straight and slowly lift the stick backward."],["10초 유지합니다.","Hold for 10 seconds."]]}],
       "근력·균형 운동":[
-        {앞:["누워서·엎드려서","Lying down"], 그림:"sf1", 이름:["옆으로 누워 팔 들기","Raise your arm, lying on your side"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["운동할 팔이 위로 가게 옆으로 눕습니다. 엄지가 앞을 향하게 합니다.","Lie on your side with the exercising arm on top, thumb pointing forward."],["팔을 앞으로 천천히 들어 10초 유지하고 천천히 돌아옵니다.","Slowly raise the arm forward, hold for 10 seconds and slowly return."]]},
-        {그림:"sf2", 이름:["옆으로 누워 바깥으로 돌리기","Turn outward, lying on your side"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["운동할 팔이 위로 가게 옆으로 눕습니다.","Lie on your side with the exercising arm on top."],["팔꿈치를 90도로 굽히고 옆구리 사이에 수건을 끼워 빠지지 않게 합니다.","Bend the elbow 90 degrees and keep a rolled towel between the elbow and your side."],["팔을 바깥으로 천천히 돌려 10초 유지하고 천천히 돌아옵니다.","Slowly turn the arm outward, hold for 10 seconds and slowly return."]]},
-        {그림:"sf3", 이름:["엎드려 옆으로 들기","Lift to the side, face down"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["엎드려서 운동할 팔을 침대 밖으로 내립니다. 팔은 몸과 90도입니다.","Lie face down with the exercising arm off the bed, at 90 degrees to your body."],["팔을 옆으로 천천히 들어 10초 유지하고 천천히 돌아옵니다.","Slowly lift the arm out to the side, hold for 10 seconds and slowly return."]]},
-        {그림:"sf4", 이름:["엎드려 뒤로 들기","Lift backward, face down"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["엎드려서 운동할 팔을 침대 밖 바닥 쪽으로 내립니다.","Lie face down with the exercising arm hanging off the bed."],["팔을 뒤로 천천히 들어 10초 유지하고 천천히 돌아옵니다.","Slowly lift the arm backward, hold for 10 seconds and slowly return."]]},
-        {앞:["고무밴드로","With an elastic band"], 그림:"sg1", 이름:["밴드 앞으로 밀기·뒤로 당기기","Band: push forward, pull back"], 용어:["굴곡근·신전근","Flexors and extensors"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["팔꿈치를 편 채 밴드를 앞으로 밀고, 돌아서서 뒤로도 당깁니다.","Keep your elbow straight. Push the band forward, then turn around and pull it back."],["10초 유지합니다.","Hold for 10 seconds."]]},
-        {그림:"sg2", 이름:["밴드 옆으로 벌리기","Band: lift to the side"], 용어:["외전근","Abductors"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["팔꿈치를 편 채 팔을 옆으로 벌립니다.","Keep your elbow straight and lift the arm out to the side."],["10초 유지합니다.","Hold for 10 seconds."]]},
-        {그림:"sg3", 이름:["밴드 바깥으로 당기기","Band: pull outward"], 용어:["외회전근","External rotators"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["팔꿈치를 90도로 굽혀 옆구리에 붙이고, 몸 안쪽에서 바깥쪽으로 당깁니다.","Bend the elbow 90 degrees at your side and pull from the inside to the outside."],["10초 유지합니다.","Hold for 10 seconds."]]},
-        {그림:"sg4", 이름:["밴드 안으로 당기기","Band: pull inward"], 용어:["내회전근","Internal rotators"], 때:[["수술 3개월 뒤부터","From 3 months after surgery"]], 횟수:하루세번, 방법:[["팔꿈치를 90도로 굽혀 옆구리에 붙이고, 몸 안쪽으로 당깁니다.","Bend the elbow 90 degrees at your side and pull toward your body."],["10초 유지합니다.","Hold for 10 seconds."]]}]},
+        {앞:["누워서·엎드려서","Lying down"], 그림:"sf1", 이름:["옆으로 누워 팔 들기","Raise your arm, lying on your side"], 때:근력시기, 횟수:하루세번, 방법:[["운동할 팔이 위로 가게 옆으로 눕습니다. 엄지가 앞을 향하게 합니다.","Lie on your side with the exercising arm on top, thumb pointing forward."],["팔을 앞으로 천천히 들어 10초 유지하고 천천히 돌아옵니다.","Slowly raise the arm forward, hold for 10 seconds and slowly return."]]},
+        {그림:"sf2", 이름:["옆으로 누워 바깥으로 돌리기","Turn outward, lying on your side"], 때:근력시기, 횟수:하루세번, 방법:[["운동할 팔이 위로 가게 옆으로 눕습니다.","Lie on your side with the exercising arm on top."],["팔꿈치를 90도로 굽히고 옆구리 사이에 수건을 끼워 빠지지 않게 합니다.","Bend the elbow 90 degrees and keep a rolled towel between the elbow and your side."],["팔을 바깥으로 천천히 돌려 10초 유지하고 천천히 돌아옵니다.","Slowly turn the arm outward, hold for 10 seconds and slowly return."]]},
+        {그림:"sf3", 이름:["엎드려 옆으로 들기","Lift to the side, face down"], 때:근력시기, 횟수:하루세번, 방법:[["엎드려서 운동할 팔을 침대 밖으로 내립니다. 팔은 몸과 90도입니다.","Lie face down with the exercising arm off the bed, at 90 degrees to your body."],["팔을 옆으로 천천히 들어 10초 유지하고 천천히 돌아옵니다.","Slowly lift the arm out to the side, hold for 10 seconds and slowly return."]]},
+        {그림:"sf4", 이름:["엎드려 뒤로 들기","Lift backward, face down"], 때:근력시기, 횟수:하루세번, 방법:[["엎드려서 운동할 팔을 침대 밖 바닥 쪽으로 내립니다.","Lie face down with the exercising arm hanging off the bed."],["팔을 뒤로 천천히 들어 10초 유지하고 천천히 돌아옵니다.","Slowly lift the arm backward, hold for 10 seconds and slowly return."]]},
+        {앞:["고무밴드로","With an elastic band"], 그림:"sg1", 이름:["밴드 앞으로 밀기·뒤로 당기기","Band: push forward, pull back"], 용어:["굴곡근·신전근","Flexors and extensors"], 때:근력시기, 횟수:하루세번, 방법:[["팔꿈치를 편 채 밴드를 앞으로 밀고, 돌아서서 뒤로도 당깁니다.","Keep your elbow straight. Push the band forward, then turn around and pull it back."],["10초 유지합니다.","Hold for 10 seconds."]]},
+        {그림:"sg2", 이름:["밴드 옆으로 벌리기","Band: lift to the side"], 용어:["외전근","Abductors"], 때:근력시기, 횟수:하루세번, 방법:[["팔꿈치를 편 채 팔을 옆으로 벌립니다.","Keep your elbow straight and lift the arm out to the side."],["10초 유지합니다.","Hold for 10 seconds."]]},
+        {그림:"sg3", 이름:["밴드 바깥으로 당기기","Band: pull outward"], 용어:["외회전근","External rotators"], 때:근력시기, 횟수:하루세번, 방법:[["팔꿈치를 90도로 굽혀 옆구리에 붙이고, 몸 안쪽에서 바깥쪽으로 당깁니다.","Bend the elbow 90 degrees at your side and pull from the inside to the outside."],["10초 유지합니다.","Hold for 10 seconds."]]},
+        {그림:"sg4", 이름:["밴드 안으로 당기기","Band: pull inward"], 용어:["내회전근","Internal rotators"], 때:근력시기, 횟수:하루세번, 방법:[["팔꿈치를 90도로 굽혀 옆구리에 붙이고, 몸 안쪽으로 당깁니다.","Bend the elbow 90 degrees at your side and pull toward your body."],["10초 유지합니다.","Hold for 10 seconds."]]}]},
     {id:"elbow", 이름:"팔꿈치", 안내:["r-elbow"], "기본 운동":[], 스트레칭:[
       {그림:"el1", 이름:["반대 손으로 굽혔다 펴기","Bend and straighten with the other hand"], 용어:["수동 운동","Passive motion"], 때:[["상과염(엘보) 수술 뒤 3주까지","Epicondylitis surgery: first 3 weeks"]], 횟수:["하루 3세트","3 sets a day"], 방법:[["반드시 보조기를 찬 채로 합니다. 외래에서 맞춘 각도 안에서만 움직입니다.","Always keep the brace on and stay within the angle set at the clinic."],["반대 손으로 수술한 팔을 잡고 천천히 굽혔다 폅니다. 수술한 팔은 힘을 뺍니다.","Hold the operated arm with your other hand and slowly bend and straighten it. Keep the operated arm relaxed."],["10회가 한 세트입니다. 하루 3세트 합니다.","10 times is one set. Do 3 sets a day."]]}], "근력·균형 운동":[]},
     {id:"wrist", 이름:"손목", 안내:["r-wrist"], 설명:[["손목 골절 수술 뒤 한 달은 손목을 움직이지 말고 손가락 운동만 하세요.","For one month after wrist fracture surgery, do not move your wrist. Do only the finger exercises."]], 이어서:["finger","손가락 운동 보기"], "기본 운동":[], 스트레칭:[
@@ -366,7 +373,7 @@ const 내용 = {
         ["9·10층: 병동에 오시면 간호사실에서 입실 확인을 먼저 해 주세요.", "9F and 10F: when you arrive at the ward, please check in at the nurses’ station first."]
       ] }
     ] },
-    { id: "r-shoulder", 재활: "shoulder", 제목: ["어깨 수술 후 재활", "Rehab after shoulder surgery"], 묶음: [
+    { id: "r-shoulder", 재활: "shoulder", 제목: ["회전근개·오십견 수술 후 재활", "Rehab after rotator cuff or frozen shoulder surgery"], 묶음: [
       { 제목: ["꼭 지켜 주세요", "Important"], 내용: [
         ["운동은 수술 다음날부터 시작합니다. 어깨가 굳는 것을 막아 줍니다.", "Start exercising the day after surgery. It keeps your shoulder from getting stiff."],
         ["수술한 팔을 혼자 힘으로 들어 올리지 마세요.", "Do not lift the operated arm by its own strength."],
@@ -388,9 +395,21 @@ const 내용 = {
       { 제목: ["외래 오시는 때", "Clinic visits"], 내용: [
         ["2주: 실밥 빼기", "2 weeks: stitches out"],
         ["4주(광범위파열 6주): 스트레칭 시작. 보조기를 차고 오세요.", "4 weeks (6 for a massive tear): start stretching. Come with your brace on."],
-        ["3개월: 근력 운동 시작", "3 months: start strengthening"],
-        ["6개월: MRI 검사", "6 months: MRI"],
+        ["3개월: 오십견·석회성건염·충돌증후군은 근력 운동 시작", "3 months: start strengthening after frozen shoulder, calcific tendinitis or impingement surgery"],
+        ["6개월: MRI 검사. 회전근개 봉합은 근력 운동 시작", "6 months: MRI. Start strengthening after a rotator cuff repair"],
         ["1년, 그 뒤 해마다 한 번", "1 year, then once every year"]] }
+    ] },
+    { id: "r-bankart", 재활: "shoulder-bankart", 제목: ["어깨 불안정성(방카트) 수술 후 재활", "Rehab after shoulder instability (Bankart) surgery"], 묶음: [
+      { 제목: ["꼭 지켜 주세요", "Important"], 내용: [
+        ["수술한 팔을 혼자 힘으로 들어 올리지 마세요.", "Do not lift the operated arm by its own strength."],
+        ["새 운동은 외래와 재활치료실에서 배운 뒤에 시작하세요.", "Learn each new exercise at the clinic or therapy room before you start it."]] },
+      { 제목: ["운동을 시작하는 때", "When to start each exercise"], 내용: [
+        ["수술 다음날부터: 기본 운동 6가지", "From the day after surgery: the 6 basic exercises"],
+        ["6주 뒤부터: 벽 타고 올리기, 뒷짐 지고 올리기", "From 6 weeks: walk up the wall, slide up your back"],
+        ["3개월 뒤부터: 나머지 스트레칭 모두", "From 3 months: all other stretches"],
+        ["6개월 뒤부터: 근력 운동", "From 6 months: strengthening"]] },
+      { 제목: ["보조기·운전·샤워", "Brace, driving and showering"], 내용: [
+        ["언제부터 되는지 외래에서 확인하세요.", "Ask at the clinic when you can stop the brace, drive and shower."]] }
     ] },
     { id: "r-elbow", 재활: "elbow", 제목: ["팔꿈치 상과염 수술 후 재활", "Rehab after elbow epicondylitis surgery"], 묶음: [
       { 제목: ["보조기", "Brace"], 내용: [
@@ -499,7 +518,7 @@ const 내용 = {
     { 이름: "입원·병원생활", 파일: [["수술환자 입원 안내", "#guide/surgery", "#guide/surgery"], ["입원생활 안내", "#guide/stay", "#guide/stay"], ["무통주사와 수술 후 식사", "#guide/aftersurgery", "#guide/aftersurgery"], ["입원·퇴원 절차", "#guide/steps", "#guide/steps"], ["입원·퇴원 준비물", "#check", "#check"], ["입원생활 안내 영상", "https://youtu.be/O6XjCoCLe6k"]] },
     { 이름: "수술 후", 파일: [["빨리 오셔야 할 때", "#guide/warn", "#guide/warn"]] },
     { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
-    { 이름: "수술 후 재활", 파일: [["어깨 수술 후 재활", "#guide/r-shoulder", "#guide/r-shoulder"], ["팔꿈치 상과염 수술 후 재활", "#guide/r-elbow", "#guide/r-elbow"], ["손목 골절 수술 후 재활", "#guide/r-wrist", "#guide/r-wrist"], ["무릎 인공관절 수술 후 재활", "#guide/r-knee", "#guide/r-knee"], ["전방십자인대 수술 후 재활", "#guide/r-acl", "#guide/r-acl"], ["발목 인대 수술 후 재활", "#guide/r-ankle", "#guide/r-ankle"], ["척추 수술 후 퇴원 안내", "#guide/r-spine", "#guide/r-spine"], ["척추 수술 후 생활 자세", "#guide/r-spine2", "#guide/r-spine2"]] }
+    { 이름: "수술 후 재활", 파일: [["회전근개·오십견 수술 후 재활", "#guide/r-shoulder", "#guide/r-shoulder"], ["어깨 불안정성(방카트) 수술 후 재활", "#guide/r-bankart", "#guide/r-bankart"], ["팔꿈치 상과염 수술 후 재활", "#guide/r-elbow", "#guide/r-elbow"], ["손목 골절 수술 후 재활", "#guide/r-wrist", "#guide/r-wrist"], ["무릎 인공관절 수술 후 재활", "#guide/r-knee", "#guide/r-knee"], ["전방십자인대 수술 후 재활", "#guide/r-acl", "#guide/r-acl"], ["발목 인대 수술 후 재활", "#guide/r-ankle", "#guide/r-ankle"], ["척추 수술 후 퇴원 안내", "#guide/r-spine", "#guide/r-spine"], ["척추 수술 후 생활 자세", "#guide/r-spine2", "#guide/r-spine2"]] }
   ],
   // 의료진 한 명이 한 줄입니다. 오전·오후에는 외래 진료 요일만 적습니다(수술 요일 제외).
   의료진: [
@@ -538,7 +557,7 @@ const 내용 = {
   // [층, 안내]
   // 검색: 처음에 보여줄 추천 단어 ["한국어","영어"] 와, 비슷한 말: 맨 앞이 앱에 있는 단어, 뒤는 환자가 대신 적을 만한 단어
   검색추천: [["주차","Parking"],["면회","Visiting"],["MRI","MRI"],["샤워","Shower"],["진단서","Certificate"],["식사","Meal"],["실밥","Stitches"]],
-  비슷한말: [["서류 발급","서류떼기","서류안내"], ["MRI","엠알아이"], ["CT","시티","씨티"], ["X-ray","엑스레이","엑스선"], ["오시는 길","위치","약도","지도"], ["의료진","의사","원장","선생님"], ["휴진","휴무"], ["수수료","비용","돈","가격","요금"], ["식사","밥","음식"], ["샤워","목욕","씻기","머리감기"], ["면회","문병","방문"], ["주차","주차장","차","자동차","파킹"], ["간병","간병인"], ["혈액·소변","피검사","채혈"], ["실밥","봉합사","스티치"], ["깁스","기브스","석고"], ["지하철","전철","역"], ["물리치료","재활치료"], ["근력","근력운동"], ["균형","밸런스"], ["영상","비디오","유튜브"], ["와이파이","인터넷","wifi"], ["금식","공복"], ["무통","진통제"], ["진단서","보험서류","증명서"], ["담배","흡연"]],
+  비슷한말: [["서류 발급","서류떼기","서류안내"], ["MRI","엠알아이"], ["CT","시티","씨티"], ["X-ray","엑스레이","엑스선"], ["오시는 길","위치","약도","지도"], ["의료진","의사","원장","선생님"], ["휴진","휴무"], ["수수료","비용","돈","가격","요금"], ["식사","밥","음식"], ["샤워","목욕","씻기","머리감기"], ["면회","문병","방문"], ["주차","주차장","차","자동차","파킹"], ["간병","간병인"], ["혈액·소변","피검사","채혈"], ["실밥","봉합사","스티치"], ["깁스","기브스","석고"], ["지하철","전철","역"], ["물리치료","재활치료"], ["근력","근력운동"], ["균형","밸런스"], ["영상","비디오","유튜브"], ["와이파이","인터넷","wifi"], ["금식","공복"], ["무통","진통제"], ["진단서","보험서류","증명서"], ["담배","흡연"], ["불안정성","탈구","탈골","습관성탈구"]],
   층별안내: [["11층", "중앙수술·시술센터"], ["10층", "10병동 (1001–1012호)"], ["9층", "9병동 (901–912호)"], ["7층", "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터 (1.5T MRI), 유방촬영실, 골밀도검사실, 초음파실"], ["6층", "내과, 종합건강검진센터, 진단검사·영상의학센터 (3T MRI), 적외선 체열검사 (DITI), 심장초음파"], ["2층", "스포츠재활물리치료센터, 족저압검사"]],
   // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
   자주묻는질문: [
@@ -551,7 +570,7 @@ const 내용 = {
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
 // 번역이 없는 문구는 영어 화면에서도 한국어로 나옵니다.
 const 영어 = {
- "운동":"Exercises","허리 운동":"Back exercises","목 운동":"Neck exercises","스트레칭 (수술 2~6주 뒤, 의료진 확인 후)":"Stretching (2–6 weeks after surgery, once approved)","오십견 운동":"Frozen shoulder exercises","날개뼈(견갑골) 운동 (의료진 확인 후)":"Shoulder blade exercises (once approved)","근력 운동 (수술 3개월 뒤부터)":"Strengthening (from 3 months after surgery)","인대 수술 후 운동":"After ligament surgery","수술 후 재활":"Rehab after surgery","어깨 수술 후 재활":"Rehab after shoulder surgery","팔꿈치 상과염 수술 후 재활":"Rehab after elbow epicondylitis surgery","손목 골절 수술 후 재활":"Rehab after wrist fracture surgery","무릎 인공관절 수술 후 재활":"Rehab after knee replacement","전방십자인대 수술 후 재활":"Rehab after ACL surgery","발목 인대 수술 후 재활":"Rehab after ankle ligament surgery","척추 수술 후 퇴원 안내":"Going home after spine surgery","척추 수술 후 생활 자세":"Posture after spine surgery","질환 알기":"About the condition","시술·수술 알기":"About procedures and surgery",
+ "운동":"Exercises","허리 운동":"Back exercises","목 운동":"Neck exercises","스트레칭 (수술 2~6주 뒤, 의료진 확인 후)":"Stretching (2–6 weeks after surgery, once approved)","오십견 운동":"Frozen shoulder exercises","날개뼈(견갑골) 운동 (의료진 확인 후)":"Shoulder blade exercises (once approved)","근력 운동 (수술 3개월 뒤부터)":"Strengthening (from 3 months after surgery)","인대 수술 후 운동":"After ligament surgery","수술 후 재활":"Rehab after surgery","회전근개·오십견 수술 후 재활":"Rehab after rotator cuff or frozen shoulder surgery","어깨 불안정성(방카트) 수술 후 재활":"Rehab after shoulder instability (Bankart) surgery","팔꿈치 상과염 수술 후 재활":"Rehab after elbow epicondylitis surgery","손목 골절 수술 후 재활":"Rehab after wrist fracture surgery","무릎 인공관절 수술 후 재활":"Rehab after knee replacement","전방십자인대 수술 후 재활":"Rehab after ACL surgery","발목 인대 수술 후 재활":"Rehab after ankle ligament surgery","척추 수술 후 퇴원 안내":"Going home after spine surgery","척추 수술 후 생활 자세":"Posture after spine surgery","질환 알기":"About the condition","시술·수술 알기":"About procedures and surgery",
  "허리통증·허리디스크 운동":"Exercises for back pain and lumbar disc","허리통증 완화 운동 3가지":"3 exercises to ease back pain","목디스크 운동":"Exercises for neck disc","목 통증 폼롤러 스트레칭 3가지":"3 foam roller stretches for neck pain","만성 허리 통증":"Chronic back pain","디스크내장증":"Internal disc disruption","이상근증후군":"Piriformis syndrome","후관절낭종":"Facet joint cyst","거북목·일자목":"Forward head and straight neck","경추척수증":"Cervical myelopathy","양방향 척추내시경 1편":"Biportal spinal endoscopy, part 1","양방향 척추내시경 2편: 부작용과 주의사항":"Biportal spinal endoscopy, part 2: side effects and precautions","흉추 내시경":"Thoracic spine endoscopy","척추유합술, 나에게 맞는 방법":"Spinal fusion: which method suits me","최소침습 척추유합술":"Minimally invasive spinal fusion","사측방유합술의 장점":"Benefits of oblique lateral fusion","요추 사측방유합술(OLIF)":"Oblique lumbar interbody fusion (OLIF)","척추 재수술":"Repeat spine surgery","경추 후궁성형술":"Cervical laminoplasty","경추 전방 디스크 절제·유합술(ACDF)":"Anterior cervical discectomy and fusion (ACDF)","경추 인공디스크치환술":"Cervical artificial disc replacement","3분 어깨 스트레칭":"3-minute shoulder stretches","기구를 이용한 어깨 스트레칭":"Shoulder stretches with a stick","오십견 스트레칭":"Frozen shoulder stretches","어깨 근력 강화 운동":"Shoulder strengthening exercises","어깨 견갑골 운동":"Shoulder blade exercises","회전근개 파열(어깨 힘줄 파열)":"Rotator cuff tear (torn shoulder tendon)","어깨 석회성건염":"Calcific tendinitis of the shoulder","어깨 충돌증후군":"Shoulder impingement syndrome","어깨 힘줄 재생을 돕는 콜라겐 치료":"Collagen treatment for shoulder tendons","테니스엘보·골프엘보 운동":"Exercises for tennis and golfer’s elbow","테넥스(TENEX) 시술":"TENEX procedure","드퀘르벵(건초염)":"De Quervain’s tenosynovitis","손목터널증후군":"Carpal tunnel syndrome","방아쇠수지":"Trigger finger","관절염에 좋은 운동":"Exercises good for arthritis","하지정맥류":"Varicose veins",
  "발가락":"Toes",
   "만 14~16세 환자": "Patients aged 14 to 16",
@@ -739,7 +758,13 @@ const 영어 = {
 /* 글꼴: Pretendard (font/LICENSE.txt). 그림: img 폴더 */
 @font-face{font-family:P;font-weight:400 500;font-display:swap;src:url(font/m.woff2) format("woff2")}
 @font-face{font-family:P;font-weight:600 900;font-display:swap;src:url(font/b.woff2) format("woff2")}
-:root{--ink:#101b36;--sub:#4a5775;--brand:#143d92;--tint:#e5edfb;--line:#d5deee;--bg:#f4f7fc;--gold:#f2b63d}
+:root{--ink:#101b36;--sub:#4a5775;--brand:#143d92;--brand2:#2456b8;--deep:#0a2259;--glow:#2f86d2;--tint:#e5edfb;--rim:#afc1e2;--line:#d5deee;--bg:#f4f7fc;--gold:#f2b63d}
+/* 메뉴마다 색 하나: 홈·진료시간 남색, 오시는 길 청록, 입원·수술 보라, 재활 초록, 서류·FAQ 갈색. 재활기록 안에서는 스트레칭 초록, 근력 주황, 기본 파랑 */
+[data-sec=visit]{--brand:#0b6470;--brand2:#117a8a;--deep:#063f47;--glow:#3fb0bf;--tint:#dff1f3;--rim:#a5cbd1}
+[data-sec=doc]{--brand:#66397f;--brand2:#8250a0;--deep:#3f2051;--glow:#b07fcf;--tint:#f0e8f6;--rim:#cbb5da}
+[data-sec=video],[data-sec=rehab]{--brand:#17693f;--brand2:#217e4e;--deep:#0c4226;--glow:#4fae7a;--tint:#e0f1e7;--rim:#a9cfb8}
+[data-sec=paper],[data-sec=faq],#k2,[data-jump="2"]{--brand:#8f4a12;--brand2:#ac5a18;--deep:#5a2c08;--glow:#dd9250;--tint:#fbecd9;--rim:#e2c19c}
+#k0,[data-jump="0"]{--brand:#143d92;--brand2:#2456b8;--deep:#0a2259;--tint:#e5edfb;--rim:#afc1e2}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 P,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
 #app,nav{max-width:520px;margin:auto}
@@ -757,7 +782,7 @@ h3{font-size:18px;margin:20px 0 4px}.need{margin:0;padding:0 0 0 22px}.need li{p
 .doc{padding:16px 0;border-bottom:1px solid var(--line)}.doc h2{margin:0 0 4px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}
 .lang{min-height:48px;padding:0 4px;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-h1{font-size:28px;line-height:1.3;margin:0;outline:0}h2{font-size:20px;margin:32px 0 8px}
+h1{text-wrap:balance;font-size:28px;line-height:1.3;margin:0;outline:0}h2{font-size:20px;margin:32px 0 8px}
 p{margin:6px 0;color:var(--sub)}
 .main{display:block;width:100%;background:var(--brand);color:#fff;border-radius:16px;padding:24px}
 .main b{display:block;font-size:24px}
@@ -785,9 +810,9 @@ details{border-bottom:1px solid var(--line)}details p{margin:0 0 20px;white-spac
 /* ===== 튀어나온 버튼: 누르면 들어갑니다 ===== */
 .btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back{--edge:#bccae4;position:relative;box-shadow:inset 0 1px 0 #fff9,0 5px 0 var(--edge),0 9px 14px #0b1f4d24;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .btn:active,.main:active,.alert:active,.tile:active,.copy:active,a.row:active,summary:active,.lang:active,.back:active,.down{transform:translateY(5px)!important;box-shadow:inset 0 2px 5px #0b1f4d33,0 0 0 var(--edge)!important}
-.btn{background:linear-gradient(#fff,#e2ebfa);--edge:#afc1e2}
-.main,.solid{--edge:#0a2259;background:linear-gradient(#2456b8,#143d92);box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 var(--edge),0 10px 16px #0b1f4d38}
-.main{--edge:#0a2259;padding-right:56px}.main::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:40px;line-height:1}
+.btn{background:linear-gradient(#fff,var(--tint));--edge:var(--rim)}
+.main,.solid{--edge:var(--deep);background:linear-gradient(var(--brand2),var(--brand));box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 var(--edge),0 10px 16px #0b1f4d38}
+.main{--edge:var(--deep);padding-right:56px}.main::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:40px;line-height:1}
 .alert{display:block;margin-top:22px;padding:16px 56px 16px 20px;border-radius:16px;--edge:#d9a79d;background:#fdeae6;color:#6e1c0e}.alert b{display:block;font-size:20px;color:#a3220c}.alert::after{content:"›";position:absolute;right:22px;top:50%;transform:translateY(-54%);font-size:36px;line-height:1;color:#a3220c}
 .night{margin-top:26px;padding:18px 18px 23px;border-radius:18px;background:#0a1c4a;color:#fff}.night h2{margin:0;font-size:22px}.night p{color:#d5e0f5;margin:4px 0 14px}.night .btn{--edge:#a87608;background:linear-gradient(#ffd566,#f2b63d);color:#2b1d00}.night b{white-space:nowrap}
 .pair{gap:14px;margin-top:18px}
@@ -809,14 +834,14 @@ form.bar{margin:22px 0 0}.bar svg,.find svg{width:24px;height:24px;flex:none;col
 .res small{display:block;font-weight:400;font-size:15px;color:var(--sub)}.res span:first-child{min-width:0;overflow-wrap:anywhere}mark{background:#ffe08a;color:inherit;border-radius:4px;padding:0 1px}
 @keyframes hit{0%,60%{background:#ffe08a}}.hit{animation:hit 2.6s;border-radius:10px}
 /* ===== 메뉴 묶음 ===== */
-.panel{margin:28px -8px 0;padding:18px 16px 18px;border-radius:20px;background:#e4ecfa}.panel h2{margin:0 0 12px}
+.panel{margin:28px -8px 0;padding:18px 16px 18px;border-radius:20px;background:var(--tint)}.panel h2{margin:0 0 12px}
 .panel.warm{background:#f6ecd6}.panel.warm a.row{--edge:#d6c5a0}
 .panel.flat{background:#fff;border:1px solid var(--line);padding-bottom:4px}.panel.flat .row:last-child{border:0}
 /* ===== 한 단계 안쪽 화면 ===== */
 #app{overflow-x:clip}h1:focus-visible{outline:0}
 .d1>header,.d2>header{margin:0 -20px;padding:16px 20px 44px;background:var(--brand);color:#fff}
-.d2>header{background:#0a2259}
-.d1>header p,.d2>header p{color:#d3e1fa}
+
+.d1>header p,.d2>header p{color:#ffffffe0}
 .d1 .back,.d2 .back{--edge:#06163b;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 14px;padding:0 18px 0 14px;border-radius:22px;background:var(--gold);color:#2b1d00;font-size:17px;box-shadow:inset 0 1px 0 #fff9,0 4px 0 #9a6c0c}
 .back b{font-size:26px;line-height:1;margin-top:-4px}
 .d1 .lang,.d2 .lang{background:#ffffff1f;color:#fff;border-color:#ffffff55;--edge:#0004}
@@ -849,25 +874,28 @@ html[lang=en] .d0>header h1{font-size:33px}
 .tile.soon img{opacity:.5}.main,.alert,.night{border-radius:22px;text-wrap:balance}
 .alert{background:linear-gradient(#fff4f1,#fde5df);border:1px solid #f6cfc6;margin-top:26px}
 .night{background:radial-gradient(circle at 92% 0,#3f8fdc 0,#1c4aa3 26%,#0a1c4a 68%);padding:22px 20px 26px}
-.d1>header{background:radial-gradient(circle at 100% 0,#2f86d2 0,#1a4ca8 42%,#143d92 75%)}.d2>header{background:radial-gradient(circle at 100% 0,#1f5cb0 0,#0f3079 42%,#0a2259 75%)}
+.d1>header{background:radial-gradient(circle at 100% 0,var(--glow) 0,var(--brand2) 42%,var(--brand) 75%)}.d2>header{background:radial-gradient(circle at 100% 0,var(--brand2) 0,var(--brand) 42%,var(--deep) 75%)}
 .sheet{border-radius:30px 30px 0 0}
 a.row,summary,.copy{border-color:#e0e8f5;border-radius:16px}
 .panel.warm{background:#fbf1dc}
 .docs{border:0;display:grid;gap:14px}.docs .doc{padding:18px;border:1px solid #e0e8f5;border-radius:18px;background:#fff;box-shadow:0 6px 16px -8px #0b1f4d2e}.docs .doc h2{font-size:22px;margin-bottom:8px}
 .floors{border:0;display:grid;gap:12px;margin-top:22px!important}.floors .doc{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:16px;border:1px solid #e0e8f5;border-radius:18px;background:#fff}.floors b{font-size:22px;color:var(--brand);text-align:center}.floors p{text-wrap:pretty;margin:0;color:var(--ink)}
 nav{box-shadow:0 -8px 24px -10px #0b1f4d33}nav a{grid-template-rows:26px auto;gap:1px;padding:6px 12px 5px;min-height:58px;line-height:1.3}nav svg{width:25px;height:25px;stroke-width:1.9}
-nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#5bbbe855}
+nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#fff}
+nav a svg{color:#143d92}nav a[href="#visit"] svg{color:#0b6470}nav a[href="#doc"] svg{color:#66397f}nav a[href="#video"] svg,nav a[href="#rehab"] svg{color:#17693f}nav a[href="#paper"] svg,nav a[href="#faq"] svg{color:#8f4a12}
+.quick .tile:nth-child(1){background:#e9f0fd}.quick .tile:nth-child(2){background:#f1e9f7}.quick .tile:nth-child(3){background:#e0f2f4}.quick .tile:nth-child(4){background:#fbecdf}.quick .tile:nth-child(5){background:#e2f3e8}.quick .tile:nth-child(6){background:#fff3c4}
+#k0{background:var(--tint);border:0;padding-bottom:18px}
 /* ===== 재활 기록 ===== */
 .prog{margin-top:22px;padding:20px;border:1px solid #e0e8f5;border-radius:22px;background:#fff;box-shadow:0 8px 20px -10px #0b1f4d38}
 .score{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px;color:var(--sub)}.score strong{font-size:56px;line-height:1.1;letter-spacing:-.04em;color:var(--ink)}.score small{font-size:28px}.score b{color:var(--ink)}
-.meter{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:12px;font-size:16px;color:var(--sub)}.meter b{color:var(--ink)}.meter i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tint);overflow:hidden}.meter u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--brand);transition:width .3s}.avg u{background:#7d92bd}
+.meter{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:12px;font-size:16px;color:var(--sub)}.meter b{color:var(--ink)}.meter i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tint);overflow:hidden}.meter u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--brand);transition:width .3s}.avg u{background:#8d96a8}
 .say{margin-top:14px;font-weight:700;color:var(--brand)}
 .did{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:16px}.did li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--sub)}.did b{color:var(--ink);white-space:nowrap}.did li:last-child{margin-top:4px;font-weight:700}.did li:last-child span{color:var(--ink)}
 .goal{margin:10px 0 10px;font-weight:700}.when{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.when span{padding:3px 10px;border-radius:10px;background:var(--tint);color:var(--brand);font-size:15px;font-weight:700}.warm .when span{background:#fbf1dc;color:#7a5200}.mine{margin:8px 0;color:var(--sub)}.mine b{font-size:22px;color:var(--ink)}.pickup{display:grid;gap:16px;margin-top:22px}.links{display:grid;gap:14px;margin-top:28px}.my .doc{display:block;color:inherit;text-decoration:none}.my small{color:var(--sub);font-size:15px}.panel h3{margin:22px 0 0}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.panel .sum h2{margin:0}.sum b{font-size:24px;white-space:nowrap}
 .adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}.adds .btn{font-size:19px;white-space:nowrap}
 .move{position:relative;margin-top:12px;padding:12px 16px 14px;border:0;border-radius:18px;background:#fff}.move img{display:block;width:100%;height:auto;margin-bottom:8px}.move b{font-size:19px}.move small{display:inline-block;color:var(--sub);font-size:15px}.move .tell p:not(.warn){margin:0}
-.how{color:var(--ink)}.name{display:flex;align-items:center;justify-content:space-between;gap:10px}.ask{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(#ffd566,#f2b63d);color:#2b1d00;font-size:24px;font-weight:800;text-align:center;line-height:46px;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #a87608;touch-action:manipulation}.ask:active{transform:translateY(3px);box-shadow:none}.ask[aria-expanded=true]{background:var(--brand);color:#fff;box-shadow:0 3px 0 #0a2259}.tell{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.how .warn+h3,.how .need+h3{margin-top:16px}p.how{margin:12px 2px 0;font-weight:600}
+.how{color:var(--ink)}.name{display:flex;align-items:center;justify-content:space-between;gap:10px}.ask{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(#ffd566,#f2b63d);color:#2b1d00;font-size:24px;font-weight:800;text-align:center;line-height:46px;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #a87608;touch-action:manipulation}.ask:active{transform:translateY(3px);box-shadow:none}.ask[aria-expanded=true]{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}.tell{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.how .warn+h3,.how .need+h3{margin-top:16px}p.how{margin:12px 2px 0;font-weight:600}
 div.how{padding:14px 16px;border-radius:18px;background:#fff}.how h3{margin:0 0 4px}.warn{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fdeae6;color:#a3220c;font-weight:700}
 .care{margin-top:22px;font-weight:600;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.meter u{transition:none}}
@@ -972,7 +1000,8 @@ const pages={
   if(!g)return head("재활 기록","한 관절을 하루 60분 하면 100%입니다.")+myList()+`<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
   if(g.나눔&&!z)return head(g.이름,"받은 수술이나 병을 고르세요.")+progress(g.id)+`<div class="pickup">${g.나눔.map(x=>`<a class="main" href="#rehab/${x.id}"><b>${esc(L(x.이름))}</b>${esc(L(x.소개))}</a>`).join("")}</div><div class="links">${video}${other}</div>`;
-  const notes=g.스트레칭설명?.filter(m=>!m.태그||m.태그===w), of=k=>g[k].filter(x=>see(x.때,w).length), l=[kinds[1],kinds[2],kinds[0]].filter(k=>of(k).length); // 기본 운동은 맨 뒤 탭
+  const notes=g.스트레칭설명?.filter(m=>!m.태그||m.태그===w), of=k=>{const a=g[k].filter(x=>see(x.때,w).length); if(!z?.시기별||k!==kinds[1])return a;
+   const m=new Map; a.forEach(x=>{const h=see(x.때,w)[0]; m.set(h[0],[...m.get(h[0])||[],{...x,앞:m.has(h[0])?0:h}])}); return [...m.values()].flat()}, l=[kinds[1],kinds[2],kinds[0]].filter(k=>of(k).length); // 기본 운동은 맨 뒤 탭
   return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+progress(g.id)+`<p class="care">${esc(L(R.주의))}</p>${(g.설명||[]).map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
    +(l.length>1?`<div class="chips" data-live>${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
    +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
@@ -1052,7 +1081,7 @@ const tabs={rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.5
 function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
- const nav=$("nav"), nx=nav.scrollLeft;
+ const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec={guide:"doc",check:"doc",floor:"visit"}[sec]||sec||"home";
  nav.innerHTML=[["home","홈"],["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["video","재활영상"],["rehab","재활기록"],["paper","서류 발급"],["faq","FAQ"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
  const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
  // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
@@ -1098,12 +1127,12 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
   app.querySelector(".prog").outerHTML=progress(id); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(v[x.dataset.mine]||0));
   toast(ok?`${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
-// 버튼 소리: 부드러운 나무 건반 같은 "톡". 휴대폰 스피커는 낮은 음을 못 내므로 800Hz 이상으로 만듭니다.
-// 소리 크기는 .13 숫자로 조절합니다.
-const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.13; out.connect(x.destination);
- for(const [hz,len,v] of [[880,.11,1],[2650,.035,.3],[5300,.012,.1]]){const o=x.createOscillator(), g=x.createGain();
-  o.frequency.setValueAtTime(hz*1.06,n); o.frequency.exponentialRampToValueAtTime(hz,n+.012);
-  g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(v,n+.002); g.gain.exponentialRampToValueAtTime(.0005,n+len); g.gain.linearRampToValueAtTime(0,n+len+.005);
+// 버튼 소리: 묵직한 나무를 누르는 듯한 "툭". 낮은 음(210·430Hz)이 무게를, 짧은 1300Hz가 휴대폰 스피커에서도 또렷함을 줍니다.
+// 소리 크기는 .25 숫자로 조절합니다.
+const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.25; out.connect(x.destination);
+ for(const [hz,len,v,wave] of [[430,.13,1,"triangle"],[210,.19,.6,"sine"],[1300,.03,.35,"sine"]]){const o=x.createOscillator(), g=x.createGain(); o.type=wave;
+  o.frequency.setValueAtTime(hz*1.5,n); o.frequency.exponentialRampToValueAtTime(hz,n+.03);
+  g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(v,n+.003); g.gain.exponentialRampToValueAtTime(.0005,n+len); g.gain.linearRampToValueAtTime(0,n+len+.005);
   o.connect(g).connect(out); o.start(n); o.stop(n+len+.01)}};
 let audio;
 const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
