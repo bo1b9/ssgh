@@ -39,27 +39,29 @@ const 내용 = {
       ["앞으로 올리기","팔을 앞으로 들어 귀 옆까지 올립니다.","전방거상","shoulder1"],
       ["바깥으로 돌리기","팔꿈치를 옆구리에 붙이고 손을 바깥으로 돌립니다.","외회전","shoulder2"],
       ["안으로 돌리기","팔꿈치를 옆구리에 붙이고 손을 배 쪽으로 돌립니다.","내회전","shoulder3"],
-      ["안쪽으로 모으기","팔을 가슴 앞을 지나 반대쪽으로 당깁니다.","내전","shoulder4"]], 근력운동:[]},
+      ["안쪽으로 모으기","팔을 가슴 앞을 지나 반대쪽으로 당깁니다.","내전","shoulder4"]], "근력·균형 운동":[]},
     {id:"elbow", 이름:"팔꿈치", 스트레칭:[
       ["팔꿈치 굽히기","손이 어깨에 가까워지게 굽힙니다.","굴곡","elbow1"],
-      ["팔꿈치 펴기","팔이 곧게 되도록 폅니다.","신전","elbow2"]], 근력운동:[]},
+      ["팔꿈치 펴기","팔이 곧게 되도록 폅니다.","신전","elbow2"]], "근력·균형 운동":[]},
     {id:"wrist", 이름:"손목", 스트레칭:[
       ["손목 굽히기","손끝을 손바닥 쪽으로 내립니다.","굴곡","wrist1"],
-      ["손목 젖히기","손끝을 손등 쪽으로 올립니다.","신전","wrist2"]], 근력운동:[]},
+      ["손목 젖히기","손끝을 손등 쪽으로 올립니다.","신전","wrist2"]], "근력·균형 운동":[]},
     {id:"finger", 이름:"손가락", 스트레칭:[
       ["뿌리 마디 굽히고 펴기","손바닥과 이어진 가장 큰 마디입니다.","MCP 관절","finger1"],
       ["가운데 마디 굽히고 펴기","손가락 가운데에 있는 마디입니다.","PIP 관절","finger2"],
-      ["끝 마디 굽히고 펴기","손톱 바로 아래 마디입니다.","DIP 관절","finger3"]], 근력운동:[]},
+      ["끝 마디 굽히고 펴기","손톱 바로 아래 마디입니다.","DIP 관절","finger3"]], "근력·균형 운동":[]},
     {id:"knee", 이름:"무릎", 스트레칭:[
       ["무릎 굽히기","발뒤꿈치를 엉덩이 쪽으로 당깁니다.","굴곡","knee1"],
-      ["무릎 펴기","다리가 곧게 되도록 폅니다.","신전","knee2"]], 근력운동:[]},
+      ["무릎 펴기","다리가 곧게 되도록 폅니다.","신전","knee2"]], "근력·균형 운동":[
+      ["다리 들어 올리기 10초","무릎을 편 채 다리를 들어 올리고 10초 버팁니다.","SLR","knee3"]]},
     {id:"ankle", 이름:"발목", 스트레칭:[
       ["발목 올리기","발등을 정강이 쪽으로 당깁니다.","배측굴곡","ankle1"],
       ["발목 내리기","발끝을 아래로 뻗습니다.","족저굴곡","ankle2"],
-      ["발목 바깥으로 돌리기","발바닥이 바깥을 보도록 새끼발가락 쪽을 올립니다.","외번","ankle3"]], 근력운동:[]},
+      ["발목 바깥으로 돌리기","발바닥이 바깥을 보도록 새끼발가락 쪽을 올립니다.","외번","ankle3"]], "근력·균형 운동":[
+      ["한 발로 서기 20초","수술한 발로만 서서 20초 버팁니다.","균형 연습","ankle4"]]},
     {id:"toe", 이름:"발가락", 스트레칭:[
       ["발가락 굽히기","발가락을 발바닥 쪽으로 오므립니다.","굴곡","toe1"],
-      ["발가락 젖히기","발가락을 발등 쪽으로 올립니다.","신전","toe2"]], 근력운동:[]}]},
+      ["발가락 젖히기","발가락을 발등 쪽으로 올립니다.","신전","toe2"]], "근력·균형 운동":[]}]},
   재활영상: [
     { id: "spine", 이름: "척추", 영상: [] },
     { id: "shoulder", 이름: "어깨", 영상: [["어깨 스트레칭", "https://youtu.be/hlE-VLRUbJE"], ["어깨 오십견 운동", "https://youtu.be/1VroDlljHE8"], ["어깨 회전근개파열 설명", "https://youtu.be/KjkOsWF0OOE"]] },
@@ -275,7 +277,7 @@ const 내용 = {
   // [층, 안내]
   // 검색: 처음에 보여줄 추천 단어 ["한국어","영어"] 와, 비슷한 말: 맨 앞이 앱에 있는 단어, 뒤는 환자가 대신 적을 만한 단어
   검색추천: [["주차","Parking"],["면회","Visiting"],["MRI","MRI"],["샤워","Shower"],["진단서","Certificate"],["식사","Meal"],["실밥","Stitches"]],
-  비슷한말: [["MRI","엠알아이"], ["CT","시티","씨티"], ["X-ray","엑스레이","엑스선"], ["오시는 길","위치","약도","지도"], ["의료진","의사","원장","선생님"], ["휴진","휴무"], ["수수료","비용","돈","가격","요금"], ["식사","밥","음식"], ["샤워","목욕","씻기","머리감기"], ["면회","문병","방문"], ["주차","주차장","차","자동차","파킹"], ["간병","간병인"], ["혈액·소변","피검사","채혈"], ["실밥","봉합사","스티치"], ["깁스","기브스","석고"], ["지하철","전철","역"], ["물리치료","재활치료"], ["영상","비디오","유튜브"], ["와이파이","인터넷","wifi"], ["금식","공복"], ["무통","진통제"], ["진단서","보험서류","증명서"], ["담배","흡연"]],
+  비슷한말: [["MRI","엠알아이"], ["CT","시티","씨티"], ["X-ray","엑스레이","엑스선"], ["오시는 길","위치","약도","지도"], ["의료진","의사","원장","선생님"], ["휴진","휴무"], ["수수료","비용","돈","가격","요금"], ["식사","밥","음식"], ["샤워","목욕","씻기","머리감기"], ["면회","문병","방문"], ["주차","주차장","차","자동차","파킹"], ["간병","간병인"], ["혈액·소변","피검사","채혈"], ["실밥","봉합사","스티치"], ["깁스","기브스","석고"], ["지하철","전철","역"], ["물리치료","재활치료"], ["근력","근력운동"], ["균형","밸런스"], ["영상","비디오","유튜브"], ["와이파이","인터넷","wifi"], ["금식","공복"], ["무통","진통제"], ["진단서","보험서류","증명서"], ["담배","흡연"]],
   층별안내: [["11층", "중앙수술·시술센터"], ["10층", "10병동 (1001–1012호)"], ["9층", "9병동 (901–912호)"], ["7층", "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터 (1.5T MRI), 유방촬영실, 골밀도검사실, 초음파실"], ["6층", "내과, 종합건강검진센터, 진단검사·영상의학센터 (3T MRI), 적외선 체열검사 (DITI), 심장초음파"], ["2층", "스포츠재활물리치료센터, 족저압검사"]],
   // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
   자주묻는질문: [
@@ -288,6 +290,7 @@ const 내용 = {
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
 // 번역이 없는 문구는 영어 화면에서도 한국어로 나옵니다.
 const 영어 = {
+ "다리 들어 올리기 10초":"Straight leg raise, 10 seconds","무릎을 편 채 다리를 들어 올리고 10초 버팁니다.":"Keep your knee straight, lift your leg and hold for 10 seconds.","한 발로 서기 20초":"Stand on one foot, 20 seconds","수술한 발로만 서서 20초 버팁니다.":"Stand only on the foot that had surgery and hold for 20 seconds.","균형 연습":"Balance",
  "의료진이 알려 준 동작과 범위 안에서만 하세요.":"Do only the movements, and only as far, as your care team told you.","발가락":"Toes",
  "앞으로 올리기":"Raise your arm","팔을 앞으로 들어 귀 옆까지 올립니다.":"Lift your arm forward and up until it is beside your ear.","전방거상":"Forward elevation",
  "바깥으로 돌리기":"Turn outward","팔꿈치를 옆구리에 붙이고 손을 바깥으로 돌립니다.":"Keep your elbow at your side and turn your hand outward.","외회전":"External rotation",
@@ -609,7 +612,7 @@ nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] s
 .say{margin-top:14px;font-weight:700;color:var(--brand)}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.panel .sum h2{margin:0}.sum b{font-size:24px;white-space:nowrap}
 .adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.adds .btn{font-size:19px;white-space:nowrap}
-.move{margin-top:12px;padding:12px 16px 14px;border:0;border-radius:18px;background:#fff}.move img{display:block;width:100%;height:auto;margin-bottom:8px}.move b{font-size:19px}.move small{color:var(--sub);font-size:15px}.move p{margin:2px 0 0}
+.move{margin-top:12px;padding:12px 16px 14px;border:0;border-radius:18px;background:#fff}.move img{display:block;width:100%;height:auto;margin-bottom:8px}.move b{font-size:19px}.move small{display:inline-block;color:var(--sub);font-size:15px}.move p{margin:2px 0 0}
 .care{margin-top:22px;font-weight:600;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.meter u{transition:none}}
 /* ===== 글자 크게 보기: 글자는 1.5배, 여백은 줄여서 자리를 만듭니다 ===== */
@@ -637,7 +640,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
- "재활기록":"Rehab log","재활 기록":"Rehab log","하루 60분이 100%입니다.":"60 minutes a day is 100%.","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","스트레칭":"Stretching","근력운동":"Strength exercise","5분 빼기":"Remove 5 minutes","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","동작 그림은 준비 중입니다.":"Pictures are coming soon.","다른 관절 보기":"Other joints","재활 기록하기":"Log your rehab","기록하지 못했습니다":"Could not save",
+ "재활기록":"Rehab log","재활 기록":"Rehab log","하루 60분이 100%입니다.":"60 minutes a day is 100%.","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","5분 빼기":"Remove 5 minutes","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","동작 그림은 준비 중입니다.":"Pictures are coming soon.","다른 관절 보기":"Other joints","재활 기록하기":"Log your rehab","기록하지 못했습니다":"Could not save",
  "운동한 만큼 눌러서 더하세요.":"Tap to add the minutes you did.",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
  "글자 크게":"Larger text","글자 작게":"Smaller text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
@@ -697,7 +700,7 @@ const weekly=()=>{const start=Object.keys(log).filter(total).sort()[0], d=[1,2,3
 const progress=()=>{const m=total(dayOf()), avg=weekly(), gap=avg===null?0:Math.round(m-avg), en=lang==="en", bar=(name,v,cls)=>`<div class="meter ${cls}"><span>${t(name)}</span><b>${v===null?"–":pct(v)+"%"}</b><i><u style="width:${Math.min(100,pct(v||0))}%"></u></i></div>`;
  const say=avg===null?(en?"From tomorrow you can compare with your 7-day average.":"내일부터 지난 7일 평균과 비교해 드립니다."):gap>0?(en?`${gap} min more than your average.`:`평균보다 ${gap}분 더 했습니다.`):gap<0?(en?`${-gap} min to reach your average.`:`평균까지 ${-gap}분 남았습니다.`):(en?"Same as your average.":"평균과 같습니다.");
  return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${bar("오늘",m,"now")}${bar("지난 7일 평균",avg,"avg")}<div class="say">${say}</div></div>`};
-const kinds=["스트레칭","근력운동"], joint=id=>R.관절.find(x=>x.id===id);
+const kinds=["스트레칭","근력·균형 운동"], joint=id=>R.관절.find(x=>x.id===id);
 
 const pages={
  rehab:id=>{const g=joint(id), today=dayOf();
