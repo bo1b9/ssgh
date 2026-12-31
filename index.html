@@ -846,6 +846,7 @@ form.bar{margin:22px 0 0}.bar svg,.find svg{width:24px;height:24px;flex:none;col
 #app{overflow-x:clip}h1:focus-visible{outline:0}
 .d1>header,.d2>header{margin:0 -20px;padding:16px 20px 44px;background:var(--brand);color:#fff}
 
+header p{white-space:pre-line}
 .d1>header p,.d2>header p{color:#ffffffe0}
 .d1 .back,.d2 .back{--edge:#06163b;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 14px;padding:0 18px 0 14px;border-radius:22px;background:var(--gold);color:#2b1d00;font-size:17px;box-shadow:inset 0 1px 0 #fff9,0 4px 0 #9a6c0c}
 .back b{font-size:26px;line-height:1;margin-top:-4px}
@@ -929,7 +930,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
- "재활 도전":"Rehab Challenge","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
+ "재활 도전":"Rehab Challenge","오늘도 한 걸음 더!\n한 관절을 하루 60분 하면 100%입니다.":"One more step today!\n60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
  "분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.":"No minutes to log; these do not count toward your percentage. Do them whenever you can, at the right time.","받은 수술이나 병을 고르세요.":"Choose your surgery or condition.","내일부터 지난 7일 평균과 비교해 드립니다.":"From tomorrow you can compare with your 7-day average.","평균과 같습니다.":"Same as your average.","영상으로 보기":"Watch videos","그림으로 보고 기록하기":"See pictures and log","운동 그림 보고 기록하기":"See the exercises and log","손가락 운동 보기":"Finger exercises",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
  "글자 크게":"Larger text","글자 작게":"Smaller text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
@@ -1002,7 +1003,7 @@ const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.�
 
 const pages={
  rehab:id=>{const g=joint(id), z=partOf(id), w=z?.태그;
-  if(!g)return head("재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+myList()+`<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
+  if(!g)return head("재활 도전","오늘도 한 걸음 더!\n한 관절을 하루 60분 하면 100%입니다.")+myList()+`<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
   if(g.나눔&&!z)return head(g.이름,"받은 수술이나 병을 고르세요.")+progress(g.id)+`<div class="pickup">${g.나눔.map(x=>`<a class="main" href="#rehab/${x.id}"><b>${esc(L(x.이름))}</b>${esc(L(x.소개))}</a>`).join("")}</div><div class="links">${video}${other}</div>`;
   const notes=g.스트레칭설명?.filter(m=>!m.태그||m.태그===w), of=k=>{const a=g[k].filter(x=>see(x.때,w).length); if(!z?.시기별||k!==kinds[1])return a;
@@ -1135,7 +1136,7 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
 // 버튼 소리: 묵직한 나무를 누르는 듯한 "툭". 낮은 음(210·430Hz)이 무게를, 짧은 1300Hz가 휴대폰 스피커에서도 또렷함을 줍니다.
 // 소리 크기는 .25 숫자로 조절합니다.
 const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.25; out.connect(x.destination);
- for(const [hz,len,v,at] of [[1319,.09,.8,0],[1976,.17,.9,.055],[3951,.07,.18,.055]]){const m=n+at, o=x.createOscillator(), g=x.createGain(); o.type="sine";
+ for(const [hz,len,v,at] of [[1109,.09,.8,0],[1661,.17,.9,.055],[3322,.07,.18,.055]]){const m=n+at, o=x.createOscillator(), g=x.createGain(); o.type="sine";
   o.frequency.value=hz;
   g.gain.setValueAtTime(0,m); g.gain.linearRampToValueAtTime(v,m+.003); g.gain.exponentialRampToValueAtTime(.0005,m+len); g.gain.linearRampToValueAtTime(0,m+len+.005);
   o.connect(g).connect(out); o.start(m); o.stop(m+len+.01)}};
