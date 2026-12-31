@@ -899,7 +899,7 @@ nav a svg{color:#143d92}nav a[href="#visit"] svg{color:#0b6470}nav a[href="#doc"
 .did{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:16px}.did li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--sub)}.did b{color:var(--ink);white-space:nowrap}.did li:last-child{margin-top:4px;font-weight:700}.did li:last-child span{color:var(--ink)}
 .goal{margin:10px 0 10px;font-weight:700}.when{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.when span{padding:3px 10px;border-radius:10px;background:var(--tint);color:var(--brand);font-size:15px;font-weight:700}.warm .when span{background:#fbf1dc;color:#7a5200}.mine{margin:8px 0;color:var(--sub)}.mine b{font-size:22px;color:var(--ink)}.pickup{display:grid;gap:16px;margin-top:22px}.links{display:grid;gap:14px;margin-top:28px}.my .doc{display:block;color:inherit;text-decoration:none}.my small{color:var(--sub);font-size:15px}.panel h3{margin:22px 0 0}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.panel .sum h2{margin:0}.sum b{font-size:24px;white-space:nowrap}
-.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}.adds .btn{font-size:19px;white-space:nowrap}
+.adds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-bottom:6px}.adds .btn{font-size:19px;white-space:nowrap}
 .move{position:relative;margin-top:12px;padding:12px 16px 14px;border:0;border-radius:18px;background:#fff}.move img{display:block;width:100%;height:auto;margin-bottom:8px}.move b{font-size:19px}.move small{display:inline-block;color:var(--sub);font-size:15px}.move .tell p:not(.warn){margin:0}
 .how{color:var(--ink)}.name{display:flex;align-items:center;justify-content:space-between;gap:10px}.ask{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(#ffd566,#f2b63d);color:#2b1d00;font-size:24px;font-weight:800;text-align:center;line-height:46px;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #a87608;touch-action:manipulation}.ask:active{transform:translateY(3px);box-shadow:none}.ask[aria-expanded=true]{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}.tell{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.how .warn+h3,.how .need+h3{margin-top:16px}p.how{margin:12px 2px 0;font-weight:600}
 div.how{padding:14px 16px;border-radius:18px;background:#fff}.how h3{margin:0 0 4px}.warn{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fdeae6;color:#a3220c;font-weight:700}
@@ -915,7 +915,7 @@ div.how{padding:14px 16px;border-radius:18px;background:#fff}.how h3{margin:0 0 
 .big .d0>header{margin:0 -12px;padding:12px 12px 0;min-height:246px;background-position:right -44px bottom}.big .d0>header h1{font-size:29px;margin-top:16px}html[lang=en].big .d0>header h1{font-size:23px}
 .big .d0>.main{margin-top:-34px;padding:14px 30px 14px 62px}.big .d0>.main b{font-size:19px}.big .d0>.main::before{left:10px;width:42px;height:42px;margin-top:-21px;background-size:cover}.big .d0>.main::after{right:10px}
 .big .quick .tile{font-size:18px}.big .tile img{width:78px;height:78px}.big .floors .doc{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px}.big .docs .doc{padding:12px}
-.big .prog{padding:14px 12px}.big .score strong{font-size:44px}.big .meter,.big .score{font-size:15px}.big .adds{gap:6px}.big .adds .btn{font-size:16px;padding:4px 2px}.big .move{padding:10px}
+.big .prog{padding:14px 12px}.big .score strong{font-size:44px}.big .meter,.big .score{font-size:15px}.big .move{padding:10px}
 .big nav svg{width:28px;height:28px}
 .big div.row>:first-child{min-width:min-content;overflow-wrap:normal}html[lang=ko].big a.row:not(.res)>span:last-child{flex:none}
 </style>
@@ -930,7 +930,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
- "재활 도전":"Rehab Challenge","오늘도 한 걸음 더!\n한 관절을 하루 60분 하면 100%입니다.":"One more step today!\n60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
+ "재활 도전":"Rehab Challenge","오늘도 한 걸음 더!\n한 관절을 하루 60분 하면 100%입니다.":"One more step today!\n60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
  "분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.":"No minutes to log; these do not count toward your percentage. Do them whenever you can, at the right time.","받은 수술이나 병을 고르세요.":"Choose your surgery or condition.","내일부터 지난 7일 평균과 비교해 드립니다.":"From tomorrow you can compare with your 7-day average.","평균과 같습니다.":"Same as your average.","영상으로 보기":"Watch videos","그림으로 보고 기록하기":"See pictures and log","운동 그림 보고 기록하기":"See the exercises and log","손가락 운동 보기":"Finger exercises",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
  "글자 크게":"Larger text","글자 작게":"Smaller text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
@@ -996,7 +996,7 @@ const progress=id=>{const m=total(dayOf(),id), avg=weekly(id), gap=avg===null?0:
 const myList=()=>{const l=R.관절.filter(g=>total(dayOf(),g.id)||weekly(g.id)); return l.length?`<div class="list my" data-live>${l.map(g=>`<a class="doc" href="#rehab/${g.id}"><b>${esc(t(g.이름))}</b> <small>${mins(total(dayOf(),g.id))} / ${mins(R.하루목표분)}</small>${meters(g.id)}</a>`).join("")}</div>`:""};
 const tell=l=>{const steps=l.filter(x=>x[0][0]!=="!"), one=x=>esc(L(x).replace(/^!/,"")); return `<div class="tell" hidden>${steps.length>1?`<ol class="need">${steps.map(x=>`<li>${one(x)}</li>`).join("")}</ol>`:`<p>${one(steps[0])}</p>`}${l.filter(x=>x[0][0]==="!").map(x=>`<p class="warn">${one(x)}</p>`).join("")}</div>`};
 const ask=(card,on)=>{card.querySelector(".tell").hidden=!on; card.querySelector(".ask").setAttribute("aria-expanded",on)}; // 물음표를 누르면 설명이 열리고 닫힙니다.
-const adder=(g,x)=>`<div class="adds" data-live>${[[-1,"1분 빼기"],[1,"1분 더하기"],[5,"5분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-key="${x.그림}" aria-label="${esc(L(x.이름))} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>`;
+const adder=(g,x)=>`<div class="adds" data-live>${[[-1,"1분 빼기"],[1,"1분 더하기"],[5,"5분 더하기"],[10,"10분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-key="${x.그림}" aria-label="${esc(L(x.이름))} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>`;
 const openTab=id=>{app.querySelectorAll("[data-jump]").forEach(b=>{const on="k"+b.dataset.jump===id; b.classList.toggle("solid",on); b.setAttribute("aria-pressed",on)}); app.querySelectorAll(".panel[id]").forEach(x=>x.hidden=x.id!==id)}; // 재활기록의 스트레칭·근력·기본 운동 탭
 const card=(g,k,x,w)=>`${x.앞?`<h3>${esc(L(x.앞))}</h3>`:""}<div class="doc move"><img src="img/move/${x.그림}.webp" alt="" loading="lazy" onerror="this.remove()"><div class="when">${see(x.때,w).map(y=>`<span>${esc(L(y))}</span>`).join(" ")}</div><div class="name"><span><b>${esc(L(x.이름))}</b>${x.용어?` <small>${esc(L(x.용어))}</small>`:""}</span><button type="button" class="ask" data-live aria-expanded="false" aria-label="${esc(L(x.이름))} ${t("설명 보기")}">?</button></div>${tell(see(x.방법,w))}${x.횟수?`<div class="goal">${esc(L(x.횟수))}</div>`:""}${k!==kinds[0]?`<div class="mine" data-live>${t("오늘")} <b data-mine="${x.그림}">${mins(+did(dayOf(),g.id)[x.그림]||0)}</b></div>${adder(g,x)}`:""}</div>`;
 const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.안내||joint(id)?.안내||[]).includes(x.id)).map(x=>`<a class="btn" href="#guide/${x.id}">${esc(x.제목[lang==="en"?1:0])}</a>`).join("");
@@ -1133,12 +1133,19 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
   app.querySelector(".prog").outerHTML=progress(id); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(v[x.dataset.mine]||0));
   toast(ok?`${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
-// 버튼 소리: 묵직한 나무를 누르는 듯한 "툭". 낮은 음(210·430Hz)이 무게를, 짧은 1300Hz가 휴대폰 스피커에서도 또렷함을 줍니다.
 // 소리 크기는 .25 숫자로 조절합니다.
-const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.19; out.connect(x.destination);
- for(const [hz,len,v,at] of [[988,.09,.8,0],[1480,.17,.9,.055],[2960,.07,.18,.055]]){const m=n+at, o=x.createOscillator(), g=x.createGain(); o.type="sine";
+// 누름 소리: 음 하나가 [높이, 길이(초), 크기, 시작(초)] 입니다. 더하는 분이 클수록 음이 많고 길어집니다. 전체 크기는 .14 입니다.
+const sounds={
+ 누름:[[784,.09,.8,0],[1175,.15,.8,.055],[2350,.06,.12,.055]],
+ 탭:[[587,.13,.9,0],[1175,.06,.15,0]],
+ "-1":[[494,.1,.8,0],[370,.17,.8,.07]],
+ 1:[[523,.1,.8,0],[659,.18,.85,.07]],
+ 5:[[523,.12,.8,0],[659,.12,.85,.075],[784,.32,.95,.15],[1568,.14,.14,.15]],
+ 10:[[523,.14,.8,0],[659,.14,.85,.08],[784,.16,.9,.16],[1047,.75,.8,.25],[784,.6,.3,.25],[659,.6,.25,.25],[262,.6,.3,.25],[1568,.4,.12,.36],[2093,.45,.1,.45]]};
+const click=(x,k)=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.14; out.connect(x.destination);
+ for(const [hz,len,v,at] of sounds[k]){const m=n+at, o=x.createOscillator(), g=x.createGain(); o.type="sine";
   o.frequency.value=hz;
-  g.gain.setValueAtTime(0,m); g.gain.linearRampToValueAtTime(v,m+.003); g.gain.exponentialRampToValueAtTime(.0005,m+len); g.gain.linearRampToValueAtTime(0,m+len+.005);
+  g.gain.setValueAtTime(0,m); g.gain.linearRampToValueAtTime(v,m+.004); g.gain.exponentialRampToValueAtTime(.0005,m+len); g.gain.linearRampToValueAtTime(0,m+len+.005);
   o.connect(g).connect(out); o.start(m); o.stop(m+len+.01)}};
 let audio;
 const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
@@ -1147,7 +1154,7 @@ const feels=k=>feel===k||feel==="both";
 document.addEventListener("touchend",()=>{if(feels("sound"))wake().catch(()=>{})},{passive:true}); // 첫 소리가 늦지 않게 미리 깨웁니다.
 document.addEventListener("click",e=>{const el=e.target.closest(".ask,.btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back,nav a,[data-check],[data-feel]"); if(!el)return;
  if(el.dataset.feel){feel=el.dataset.feel;try{localStorage.setItem("feel",feel)}catch{}}
- if(feels("sound"))wake().then(()=>click(audio)).catch(()=>{});
+ if(feels("sound"))wake().then(()=>click(audio,el.dataset.add||(el.closest("nav")?"탭":"누름"))).catch(()=>{});
  if(feels("buzz"))try{navigator.vibrate&&navigator.vibrate(40)}catch{}},true);
 // 버튼이 눌리는 모습이 보이도록 아주 잠깐(0.12초) 뒤에 화면을 넘깁니다.
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-empty])'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
