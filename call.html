@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>신세계서울병원 전화</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center;background:#0b51ab;color:#fff;font:18px/1.5 system-ui,sans-serif}
+h1{margin:0;font-size:26px}p{margin:0}
+a{display:block;padding:18px 28px;border-radius:16px;background:#f5b83d;color:#0f1b33;font-size:24px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>신세계서울병원</h1>
+<p id="name"></p>
+<a id="call" href="tel:15441180">1544-1180</a>
+<p>노란 버튼을 누르면 전화가 걸립니다.</p>
+<script>
+// 수정용 복사본(클로드 안에서 열리는 앱)의 전화 버튼이 거쳐 가는 화면입니다. 여기 적힌 번호로만 겁니다. 앱의 전화번호가 바뀌면 여기도 바꾸세요.
+const 번호={"15441180":["대표 전화","1544-1180"],"01085611185":["골절수술 입원 (24시간)","010-8561-1185"],"+821050111185":["English line","+82-10-5011-1185"]};
+const k=location.hash.slice(1), n=Object.hasOwn(번호,k)?k:"15441180", a=document.getElementById("call");
+document.getElementById("name").textContent=번호[n][0]; a.textContent=번호[n][1]; a.href="tel:"+n;
+if(n===k)location.href=a.href;
+</script>
+</body>
+</html>
