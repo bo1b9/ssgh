@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b51ab">
 <title>신세계서울병원</title>
+<!-- 카카오톡·문자로 주소를 보낼 때 나오는 미리보기. 그림은 img/share.jpg (1200×630) -->
+<meta name="description" content="재활 운동, 입원·수술 안내, 진료시간, 오시는 길을 한곳에서 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://bo1b9.github.io/ssgh/">
+<meta property="og:title" content="신세계서울병원 환자 안내">
+<meta property="og:description" content="재활 운동, 입원·수술 안내, 진료시간, 오시는 길을 한곳에서 보세요.">
+<meta property="og:image" content="https://bo1b9.github.io/ssgh/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 /* 출처: 병원 홈페이지 ssghospital.com (2026년 12월 29일 확인) */
 /* ===== 내용 수정은 이 부분만 하면 됩니다. 따옴표 "" 안만 바꾸세요. =====
    주소가 비어 있으면("") 화면에 "준비 중"으로 표시됩니다. */
 const 하루세번 = ["10초씩 3세트, 하루 3번","3 sets of 10 seconds, 3 times a day"];
-const 어깨공통 = [["수술 4주 뒤부터","From 4 weeks after surgery","회전근개"],["광범위파열은 6주 뒤부터","Massive tear: from week 6","회전근개"],["수술한 분은 2주 뒤부터","If you had surgery: from week 2","오십견"]];
+const 어깨공통 = [["수술 4주 뒤부터","From 4 weeks after surgery","회전근개"],["광범위파열 또는 약한 뼈는 6주 뒤부터","Massive tear or weak bone: from week 6","회전근개"],["수술한 분은 2주 뒤부터","If you had surgery: from week 2","오십견"]];
 const 어깨시기 = [...어깨공통,["수술 3개월 뒤부터","From 3 months after surgery","불안정성"]]; // 방카트: 그 밖의 스트레칭은 3개월 뒤
 const 어깨시기6주 = [...어깨공통,["수술 6주 뒤부터","From 6 weeks after surgery","불안정성"]]; // 방카트: 6주 뒤에 시작하는 동작
 const 근력시기 = [["수술 6개월 뒤부터","From 6 months after surgery","회전근개"],["수술 6개월 뒤부터","From 6 months after surgery","불안정성"],["수술 3개월 뒤부터","From 3 months after surgery","오십견"]];
@@ -38,12 +49,25 @@ const 내용 = {
   버스: [["경방타임스퀘어·신세계백화점역 정류장", "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, 영등포03, 영등포04, 영등포05"], ["영등포역 정류장", "10, 11-1, 11-2, 83, 88, 530, 160, 503, 600, 662, 5615, 5618, 6512, 6513, 6515, 301, 320"]],
   // [영상 제목, 유튜브 주소, 영어 영상 주소(있을 때만)]
   // 영상: [] 처럼 비어 있는 부위는 "준비 중"으로 표시됩니다.
+  // 수술 시기: 환자가 수술받은 날을 넣으면 "수술 후 며칠째"와 다음 시기를 보여 줍니다. [언제(일·주·개월), [한글, 영어]]. 아래 안내글·재활기록의 시기를 고치면 여기도 똑같이 고쳐 주세요.
+  수술시기: {
+    "shoulder-cuff": [["2주",["외래: 실밥 빼기","Clinic visit: stitches out"]],["4주",["외래, 스트레칭 시작. 광범위파열 또는 약한 뼈는 아직 아닙니다(6주).","Clinic visit, stretching starts. Not yet for a massive tear or weak bone (week 6)."]],["6주",["광범위파열 또는 약한 뼈: 외래, 스트레칭 시작","Massive tear or weak bone: clinic visit, stretching starts"]],["6개월",["MRI 검사, 근력 운동 시작","MRI scan, strengthening starts"]]],
+    "shoulder-frozen": [["2주",["외래: 실밥 빼기, 스트레칭 시작","Clinic visit: stitches out, stretching starts"]],["3개월",["근력 운동 시작","Strengthening starts"]]],
+    "shoulder-bankart": [["6주",["벽 타고 올리기, 뒷짐 지고 올리기 시작","“Walk up the wall” and “Slide up your back” start"]],["3개월",["나머지 스트레칭 시작","All other stretches start"]],["6개월",["근력 운동 시작","Strengthening starts"]]],
+    elbow: [["1주",["외래: 보조기 각도 조정","Clinic visit: brace angle adjusted"]],["2주",["외래: 보조기 각도 확인","Clinic visit: brace angle checked"]],["3주",["외래: 보조기를 벗어도 되는지 확인","Clinic visit: ask whether the brace can come off"]]],
+    wrist: [["1개월",["손목 굽히기·젖히기 시작","Wrist bending and extending start"]]],
+    "knee-tka": [["4주",["다리 들기 10초로 늘리기, 발뒤꿈치 들기, 조금 쪼그리기, 실내 자전거 시작","Hold leg raises for 10 seconds; heel raises, small squats and the exercise bike start"]]],
+    "knee-acl": [["2주",["굽히기 90도까지, 디디는 힘 50%","Bend to 90°, 50% of your weight"]],["4주",["굽히기 120도까지, 디디는 힘 75%","Bend to 120°, 75% of your weight"]]],
+    "ankle-lig": [["2주",["부츠 신고 디디기, 발목 바깥으로 돌리기 시작","Weight-bearing in the boot and turning the ankle outward start"]],["4주",["발목 올리기·내리기, 수술한 발로 서기 시작","Ankle up and down, standing on the operated foot start"]],["6주",["고무밴드 당기기, 발뒤꿈치 들기, 쪼그리기 시작","Band pulls, heel raises and squats start"]],["3개월",["발목 안쪽으로 돌리기, 조깅 시작","Turning the ankle inward and jogging start"]]],
+    "ankle-fx": [["4주",["외래: 디뎌도 되는지 확인, 발목 스트레칭 시작","Clinic visit: ask about weight-bearing; ankle stretches start"]]],
+    spine: [["7일",["단방향 내시경: 실밥 빼기","Single-port endoscopy: stitches out"]],["11일",["양방향 내시경: 실밥 빼기 (11~12일째)","Two-port endoscopy: stitches out (day 11–12)"]],["14일",["유합술·현미경 수술: 실밥 빼기. 신경성형술: 외래","Fusion or microscopic surgery: stitches out. Neuroplasty: clinic visit"]],["6주",["유합술·현미경 수술: 외래","Fusion or microscopic surgery: clinic visit"]]],
+  },
   // 재활 기록: 동작 한 개가 { 그림(img/move 폴더), 이름, 용어, 때(하는 시기), 횟수, 방법 } 입니다. 글은 모두 [한글, 영어] 짝입니다.
   // 한 관절을 하루 60분(하루목표분) 하면 100%입니다. 기본 운동에 넣은 동작은 분을 적지 않고 퍼센트에도 넣지 않습니다. 나눔이 있는 관절은 수술별로 화면이 나뉘고, 글 짝의 셋째 칸(태그)이 있으면 그 수술 화면에만 나옵니다. 방법 맨 앞에 !를 붙이면 빨간 주의 칸이 됩니다. 앞에는 그 동작부터 시작되는 작은 제목입니다.
   재활기록: {하루목표분: 60, 주의: ["의료진이 알려 준 동작과 시기에 맞춰 하세요.", "Follow the movements and timing your care team gave you."], 관절: [
     {id:"shoulder", 이름:"어깨", 안내:["r-shoulder"],
       나눔:[
-        {id:"shoulder-cuff", 태그:"회전근개", 이름:["회전근개 봉합수술 후","After rotator cuff repair"], 소개:["끊어진 힘줄을 꿰맨 분. 광범위파열도 여기입니다.","If a torn tendon was repaired, including massive tears."]},
+        {id:"shoulder-cuff", 태그:"회전근개", 이름:["회전근개 봉합수술 후","After rotator cuff repair"], 소개:["끊어진 힘줄을 꿰맨 분. 광범위파열이거나 뼈가 약한 분도 여기입니다.","If a torn tendon was repaired, including massive tears or weak bone."]},
         {id:"shoulder-frozen", 태그:"오십견", 이름:["오십견, 석회성건염, 충돌증후군","Frozen shoulder, calcific tendinitis, impingement"], 소개:["힘줄을 꿰매지 않은 분. 꿰매는 수술도 함께 받았으면 ‘회전근개 봉합수술 후’를 보세요.","If no tendon was repaired. If you also had a repair, use “After rotator cuff repair”."]},
         {id:"shoulder-bankart", 태그:"불안정성", 안내:["r-bankart"], 시기별:true, 이름:["어깨 불안정성(방카트) 수술 후","After shoulder instability (Bankart) surgery"], 소개:["어깨가 자꾸 빠지거나 불안정해서 수술한 분","If you had surgery because your shoulder kept dislocating or felt unstable."]}],
       설명:[["붉은 표시가 수술했거나 아픈 어깨입니다.", "The red mark shows the operated or painful shoulder."]],
@@ -61,7 +85,7 @@ const 내용 = {
         {태그:"불안정성", 대상:["스트레칭하는 방법","How to stretch"], 방법:[["어깨 주변의 힘을 빼고 관절을 지그시 늘입니다.","Relax the muscles around your shoulder and stretch the joint gently."],["약간 아픈 정도까지만 늘이고 10초 유지합니다.","Stretch only until it hurts slightly and hold for 10 seconds."]]},
         {태그:"불안정성", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["수술 6주 뒤: ‘벽 타고 올리기’와 ‘뒷짐 지고 올리기’ 두 가지만","From 6 weeks: only “Walk up the wall” and “Slide up your back”"],["수술 3개월 뒤: 나머지 스트레칭 모두","From 3 months: all other stretches"],["외래에서 확인을 받은 뒤 시작하세요.","Start only after your doctor has checked you at the clinic."]]},
         {태그:"회전근개", 대상:["스트레칭하는 방법","How to stretch"], 방법:[["어깨 주변의 힘을 빼고 관절을 지그시 늘입니다.","Relax the muscles around your shoulder and stretch the joint gently."],["약간 아픈 정도까지만 늘이고 10초 유지합니다.","Stretch only until it hurts slightly and hold for 10 seconds."]], 주의:["힘을 주면 꿰맨 힘줄이 다시 끊어질 수 있으니 조심하세요.","Be careful: using force can tear the repaired tendon again."]},
-        {태그:"회전근개", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["회전근개 봉합: 수술 4주 뒤","Rotator cuff repair: 4 weeks after surgery"],["광범위파열: 수술 6주 뒤","Massive tear: 6 weeks after surgery"],["외래에서 확인을 받은 뒤 시작하세요.","Start only after your doctor has checked you at the clinic."]]},
+        {태그:"회전근개", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["회전근개 봉합: 수술 4주 뒤","Rotator cuff repair: 4 weeks after surgery"],["광범위파열 또는 약한 뼈: 수술 6주 뒤","Massive tear or weak bone: 6 weeks after surgery"],["외래에서 확인을 받은 뒤 시작하세요.","Start only after your doctor has checked you at the clinic."]]},
         {태그:"오십견", 대상:["스트레칭하는 방법","How to stretch"], 방법:[["약간 아픈 정도까지만 늘이고 10초 유지합니다.","Stretch only until it hurts slightly and hold for 10 seconds."],["오십견인 분은 아픈 팔에 함께 힘을 주어 들어 올리거나 돌려도 괜찮습니다.","With frozen shoulder, you may also use the muscles of the painful arm to lift or turn it."]]},
         {태그:"오십견", 대상:["스트레칭을 시작하는 때","When to start stretching"], 방법:[["수술을 받았으면 2주 뒤, 외래에서 확인을 받은 뒤 시작하세요.","If you had surgery, start 2 weeks later, after your doctor has checked you at the clinic."]]}],
       스트레칭:[
@@ -386,20 +410,20 @@ const 내용 = {
       { 제목: ["수술 직후 운동을 하는 기간", "How long to do the first exercises"], 내용: [
         ["충돌증후군·오십견·석회성건염: 2주까지", "Impingement, frozen shoulder, calcific tendinitis: up to 2 weeks"],
         ["회전근개 봉합: 4주까지", "Rotator cuff repair: up to 4 weeks"],
-        ["광범위파열: 6주까지", "Massive tear: up to 6 weeks"]] },
+        ["광범위파열 또는 약한 뼈: 6주까지", "Massive tear or weak bone: up to 6 weeks"]] },
       { 제목: ["보조기", "Brace"], 내용: [
         ["잘 때도 포함해 24시간 찹니다.", "Wear it 24 hours a day, including while you sleep."],
         ["옷을 갈아입을 때는 보호자의 도움을 받아 짧게 벗고 바로 다시 찹니다.", "When changing clothes, take it off briefly with someone’s help and put it back on at once."],
         ["샤워는 수술 2주째 외래 진료를 받은 뒤부터 합니다.", "Shower only after your 2-week clinic visit."],
-        ["4주(광범위파열 6주) 뒤부터 12일에 걸쳐 조금씩 벗습니다. 푸는 방법은 외래에서 알려 드립니다.", "From week 4 (week 6 for a massive tear), remove it little by little over 12 days. We will show you how at the clinic."]] },
+        ["4주(광범위파열 또는 약한 뼈는 6주) 뒤부터 12일에 걸쳐 조금씩 벗습니다. 푸는 방법은 외래에서 알려 드립니다.", "From week 4 (week 6 for a massive tear or weak bone), remove it little by little over 12 days. We will show you how at the clinic."]] },
       { 제목: ["하지 말아야 할 것", "What to avoid"], 내용: [
         ["3개월까지: 수술한 팔에 힘을 주어 움직이기", "Up to 3 months: moving the operated arm with its own muscles"],
-        ["4주(광범위파열 6주)까지: 운전", "Up to 4 weeks (6 for a massive tear): driving"],
+        ["4주(광범위파열 또는 약한 뼈는 6주)까지: 운전", "Up to 4 weeks (6 for a massive tear or weak bone): driving"],
         ["3~6개월: 물건을 어깨 위로 들어 올리기", "3 to 6 months: lifting things above your shoulder"],
-        ["광범위파열은 1년까지: 스포츠", "Massive tear, up to 1 year: sports"]] },
+        ["광범위파열 또는 약한 뼈는 1년까지: 스포츠", "Massive tear or weak bone, up to 1 year: sports"]] },
       { 제목: ["외래 오시는 때", "Clinic visits"], 내용: [
         ["2주: 실밥 빼기", "2 weeks: stitches out"],
-        ["4주(광범위파열 6주): 스트레칭 시작. 보조기를 차고 오세요.", "4 weeks (6 for a massive tear): start stretching. Come with your brace on."],
+        ["4주(광범위파열 또는 약한 뼈는 6주): 스트레칭 시작. 보조기를 차고 오세요.", "4 weeks (6 for a massive tear or weak bone): start stretching. Come with your brace on."],
         ["3개월: 오십견·석회성건염·충돌증후군은 근력 운동 시작", "3 months: start strengthening after frozen shoulder, calcific tendinitis or impingement surgery"],
         ["6개월: MRI 검사. 회전근개 봉합은 근력 운동 시작", "6 months: MRI. Start strengthening after a rotator cuff repair"],
         ["1년, 그 뒤 해마다 한 번", "1 year, then once every year"]] }
@@ -902,7 +926,10 @@ a.row,summary,.copy{border-color:#e0e8f5;border-radius:16px}
 .floors{border:0;display:grid;gap:12px;margin-top:22px!important}.floors .doc{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:16px;border:1px solid #e0e8f5;border-radius:18px;background:#fff}.floors b{font-size:22px;color:var(--brand);text-align:center}.floors p{text-wrap:pretty;margin:0;color:var(--ink)}
 nav{box-shadow:0 -8px 24px -10px #0b1f4d33}nav a{grid-template-rows:26px auto;gap:1px;padding:6px 12px 5px;min-height:58px;line-height:1.3}nav svg{width:25px;height:25px;stroke-width:1.9}
 nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#fff}
-nav a[href="#home"]{--brand:#0a5cb0;--tint:#e0effc}nav a svg{color:var(--brand)}
+/* 아래 탭: 탭마다 배경을 메뉴 색으로 칠하고 아이콘과 이름은 흰색. 흰 글자가 잘 보이도록 금색·노랑·은색은 조금 진하게 씁니다. 지금 보는 탭은 흰 테와 금색 테를 두릅니다. */
+nav a{--tab:#0a5cb0;background:var(--tab);color:#fff;font-weight:700}nav a svg{color:#fff}
+nav a[href="#doctor"]{--tab:linear-gradient(118deg,#806117,#94732a 48%,#7a5c14)}nav a[href="#visit"]{--tab:#c24e00}nav a[href="#doc"]{--tab:#987000}nav a[href="#video"]{--tab:#17693f}nav a[href="#rehab"]{--tab:#6c2fa0}nav a[href="#paper"]{--tab:linear-gradient(118deg,#626b7a,#717a89 48%,#5c6575)}nav a[href="#faq"]{--tab:linear-gradient(118deg,#33373f,#4f545f 48%,#2f333a)}
+nav a[aria-current]{background:var(--tab);color:#fff;font-weight:800;box-shadow:inset 0 0 0 2.5px #fff,0 0 0 3px var(--gold)}nav a[aria-current] svg{fill:none;stroke-width:2.6}
 .quick .tile{background:#fff}.quick .tile[href^="#"]{background:var(--tint);--edge:var(--rim)}.quick .tile[href="#doctor"]{background:linear-gradient(118deg,#dfc786,#f6ebc8 48%,#d9be78);--edge:#b3934a}
 #k0{background:var(--tint);border:0;padding-bottom:18px}
 /* ===== 재활 기록 ===== */
@@ -922,6 +949,15 @@ div.how{padding:14px 16px;border-radius:18px;background:#fff}.how h3{margin:0 0 
 .sides+.board .prog{margin-top:14px}.pick{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--tint);font-size:20px;font-weight:800;color:var(--brand)}
 .big .sides{margin:20px -12px 0;padding:5px 12px 9px;gap:8px}.big .sides .btn{min-height:50px;font-size:18px;gap:6px}.big .sides .btn b{font-size:20px}
 .settle{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;color:var(--sub)}.settle b{color:var(--ink);text-align:right}.care{margin-top:22px;font-weight:600;color:var(--ink)}
+.calbtn{margin-top:14px;min-height:50px}.cal{margin-top:18px}.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.calhead .btn{width:52px;min-height:46px;font-size:26px;line-height:1}.calhead .btn:disabled{opacity:.35}.calhead b{font-size:20px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:16px;text-align:center}.days i{font-style:normal;font-size:14px;color:var(--sub)}.days span{position:relative;aspect-ratio:1;display:grid;place-content:center;justify-items:center;border-radius:50%;line-height:1.1}.days em{font-style:normal;font-size:15px}.days .some{background:var(--tint)}.days small{font-size:11px;color:var(--brand)}.days .later{color:#9aa4ba}.days .now{box-shadow:inset 0 0 0 2px var(--gold)}
+.days .ok{background:var(--f);color:var(--on);box-shadow:inset 0 0 0 2px var(--f),inset 0 0 0 3.5px #ffffffa6;transform:rotate(-8deg)}.days .ok em{font-size:12px}.days .ok svg{width:18px;height:18px;stroke-width:3.4}.days .ok.now{box-shadow:inset 0 0 0 2px var(--f),inset 0 0 0 3.5px #ffffffa6,0 0 0 2px var(--gold)}.calsay{margin-top:12px;font-size:15px;color:var(--sub)}
+/* ===== 수술 후 며칠째 ===== */
+.op{display:grid;gap:14px;margin-top:16px;padding:20px;border:1px solid #e0e8f5;border-radius:22px;background:#fff;box-shadow:0 8px 20px -10px #0b1f4d38}.op label{display:grid;gap:6px}.op input{width:100%;min-width:0;min-height:56px;padding:8px 14px;border:2px solid var(--brand);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:20px;-webkit-appearance:none;appearance:none}.op small{font-size:15px;color:var(--sub)}
+.opday strong{display:block;font-size:32px;line-height:1.2;letter-spacing:-.03em}.opday span{color:var(--sub);font-size:16px}.next{padding:14px 16px;border-radius:16px;background:var(--tint);font-weight:700}.next small{display:block;font-weight:400;margin-bottom:2px}.next small b{color:var(--brand)}.must{font-weight:600}
+.op ol{list-style:none;margin:16px 0 4px;padding:0}.op li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.op li small{display:block}.op li b{color:var(--brand)}.op .past{color:var(--sub)}.op .past b{color:var(--sub)}
+.myops{display:grid;gap:14px;margin-top:22px}.myop{justify-content:flex-start;padding:12px 44px 12px 18px;text-align:left;border-radius:20px}.myop::after{content:"›";position:absolute;right:20px;top:50%;transform:translateY(-54%);font-size:34px;line-height:1}.myop small{display:block;font-size:15px;font-weight:500;color:var(--sub)}.myop b{display:block;font-size:22px}
+.big .op{padding:14px 12px}.big .opday strong{font-size:25px}.big .op li{grid-template-columns:54px minmax(0,1fr)}.big .days{gap:2px}
 @media(prefers-reduced-motion:reduce){.meter u{transition:none}}
 /* ===== 글자 크게 보기: 글자는 1.5배, 여백은 줄여서 자리를 만듭니다 ===== */
 .big nav a{font-size:21px}
@@ -948,6 +984,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
+ "수술받은 날":"Date of surgery","수술받은 날을 넣으면 며칠째인지, 다음에 무엇을 하는지 보여 드립니다.":"Enter your surgery date to see which day you are on and what comes next.","저장":"Save","날짜 고치기":"Change date","지우기":"Delete","다음":"Next","전체 시기 보기":"See the full timeline","날짜를 골라 주세요.":"Please choose a date.","오늘이나 지난 날짜를 넣어 주세요.":"Please enter today or an earlier date.","시기가 되어도 외래에서 확인을 받은 뒤 시작하세요.":"Even when the time comes, start only after your doctor has checked you.","적힌 시기가 모두 지났습니다. 다음 단계는 외래에서 확인하세요.":"All listed dates have passed. Ask at the clinic about your next step.","수술받은 날을 저장했습니다":"Surgery date saved","수술받은 날을 지웠습니다":"Surgery date deleted","내 재활":"My rehab","오늘입니다":"today","지남":"passed","날짜는 이 휴대폰에만 저장됩니다.":"The date is saved only on this phone.",
+ "연속 달성":"Current streak","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","60분을 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 60 minutes.","도전 성공! 도장을 찍었습니다":"Complete! You earned a stamp",
  "재활 도전":"Rehab Challenge","우측":"Right","좌측":"Left","우측·좌측 고르기":"Choose right or left","재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.":"First choose your side. Right and left are counted separately.","우측·좌측을 먼저 고르세요.":"Choose right or left first.","어제 정산":"Yesterday","도전 성공!":"Complete!","100% 달성한 날":"Days at 100%","매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.":"Each day closes at midnight Korea time, and a new one starts.","어제 도전을 정산했습니다. 오늘 도전을 시작하세요!":"Yesterday is settled. Start today's challenge!","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
  "분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.":"No minutes to log; these do not count toward your percentage. Do them whenever you can, at the right time.","받은 수술이나 병을 고르세요.":"Choose your surgery or condition.","처음 분을 더한 날부터 평균을 셉니다.":"Your average starts from the first day you add minutes.","오늘이 첫날입니다. 내일부터 평균과 비교해 드립니다.":"Today is your first day. From tomorrow you can compare with your average.","하루 24시간을 넘을 수 없습니다.":"A day cannot be longer than 24 hours.","평균과 같습니다.":"Same as your average.","영상으로 보기":"Watch videos","손가락 운동 보기":"Finger exercises",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
@@ -1017,16 +1055,42 @@ const two=id=>id!=="spine", keyOf=id=>!two(id)?id:side[id]?id+"-"+side[id]:"";
 const sideName=id=>two(id)&&side[id]?t(side[id]==="r"?"우측":"좌측")+" ":"";
 const sides=id=>two(id)?`<div class="sides" data-live role="group" aria-label="${t("우측·좌측 고르기")}">${[["r","우측"],["l","좌측"]].map(([k,n])=>`<button type="button" class="btn${side[id]===k?" solid":""}" data-side="${k}" aria-pressed="${side[id]===k}">${t(n)} <b>${pct(total(dayOf(),id+"-"+k))}%</b></button>`).join("")}</div>`:"";
 const board=id=>(keyOf(id)||!two(id)?progress(keyOf(id)):`<p class="pick" data-live>${t("재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.")}</p>`);
-const redraw=id=>{const bar=app.querySelector(".sides"); if(bar)bar.outerHTML=sides(id); app.querySelector(".board").innerHTML=board(id); split(app.querySelector(".board")); const v=did(dayOf(),keyOf(id)); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(+v[x.dataset.mine]||0)); app.querySelectorAll("[data-who]").forEach(x=>x.textContent=sideName(id)+t("오늘"))};
+const redraw=id=>{const bar=app.querySelector(".sides"); if(bar)bar.outerHTML=sides(id); app.querySelector(".board").innerHTML=board(id); split(app.querySelector(".board")); const o=app.querySelector(".opbox"); if(o){const open=o.querySelector("details")?.open; o.innerHTML=opCard(o.dataset.id); split(o); if(open&&o.querySelector("details"))o.querySelector("details").open=true} const v=did(dayOf(),keyOf(id)); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(+v[x.dataset.mine]||0)); app.querySelectorAll("[data-who]").forEach(x=>x.textContent=sideName(id)+t("오늘"))};
 const pickSide=(id,k)=>{load(); side={...side,[id]:k}; let moved=false; // 좌우를 나누기 전에 적은 기록은 처음 고른 쪽으로 옮깁니다.
  for(const d in log)if(log[d]?.[id]){const o=log[d][id], n={...log[d][id+"-"+k]}; for(const x in o)n[x]=(+n[x]||0)+(+o[x]||0); log[d]={...log[d],[id+"-"+k]:n}; delete log[d][id]; moved=true}
  try{localStorage.setItem("side",JSON.stringify(side)); if(moved)localStorage.setItem("mins",JSON.stringify(log))}catch{} redraw(id)};
 // 어제 정산: 한국 시간 밤 12시가 지나면 그 관절에서 어제 한 만큼을 확정해 보여 주고, 오늘은 0분부터 다시 셉니다.
 const settle=id=>{const m=total(dayOf(1),id), won=Object.keys(log).filter(d=>d<dayOf()&&total(d,id)>=R.하루목표분).length;
  return (m?`<div class="settle"><span>${t("어제 정산")}</span><b>${mins(m)} · ${pct(m)}%${m>=R.하루목표분?" "+t("도전 성공!"):""}</b></div>`:"")+(won?`<div class="settle"><span>${t("100% 달성한 날")}</span><b>${lang==="en"?won:won+"일"}</b></div>`:"")};
+// 도장 달력: 하루목표분을 채운 날에 도장을 찍습니다. 연속 달성은 오늘 채웠으면 오늘부터, 아직이면 어제부터 거꾸로 셉니다.
+const full=(d,id)=>total(d,id)>=R.하루목표분, plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const streak=id=>{let d=dayOf(), n=0; if(!full(d,id))d=plus(d,-1); while(full(d,id)){n++; d=plus(d,-1)} return n};
+let calOpen=false, calBack=0; // calBack: 몇 달 전을 보고 있는지
+const calendar=id=>{const en=lang==="en", n=streak(id), now=dayOf(); let out=`<div class="settle"><span>${t("연속 달성")}</span><b>${en?`${n} day${n===1?"":"s"}`:n+"일"}</b></div><button type="button" class="btn calbtn" data-cal="open" aria-expanded="${calOpen}">${t(calOpen?"달성 달력 닫기":"달성 달력 보기")}</button>`;
+ if(!calOpen)return out;
+ const a=new Date(Date.UTC(+now.slice(0,4),+now.slice(5,7)-1-calBack,1)), y=a.getUTCFullYear(), m=a.getUTCMonth(), last=new Date(Date.UTC(y,m+1,0)).getUTCDate(), ym=a.toISOString().slice(0,8);
+ const name=en?a.toLocaleDateString("en",{month:"long",year:"numeric",timeZone:"UTC"}):`${y}년 ${m+1}월`;
+ const cell=k=>{const d=ym+String(k).padStart(2,"0"), v=total(d,id), ok=full(d,id); return `<span class="${ok?"ok":v?"some":""}${d===now?" now":""}${d>now?" later":""}" role="img" aria-label="${k}${en?"":"일"}, ${pct(v)}%"><em>${k}</em>${ok?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':v?`<small>${pct(v)}%</small>`:""}</span>`};
+ return out+`<div class="cal"><div class="calhead"><button type="button" class="btn" data-cal="1" aria-label="${t("이전 달")}">‹</button><b>${name}</b><button type="button" class="btn" data-cal="-1" aria-label="${t("다음 달")}"${calBack?"":" disabled"}>›</button></div><div class="days">${(en?["S","M","T","W","T","F","S"]:[..."일월화수목금토"]).map(x=>`<i>${x}</i>`).join("")}${"<span></span>".repeat(a.getUTCDay())}${Array.from({length:last},(_,i)=>cell(i+1)).join("")}</div><div class="calsay">${t("60분을 채운 날에 도장을 찍어 드립니다.")}</div></div>`};
+// 수술받은 날: "knee-acl-r"처럼 수술과 좌우별로 이 휴대폰에만 저장합니다. 수술 다음날이 1일째입니다.
+let ops={}, opEdit=false;
+const loadOps=()=>{try{const v=JSON.parse(localStorage.getItem("op")); ops={}; if(v&&typeof v==="object")for(const k in v)if(/^\d{4}-\d\d-\d\d$/.test(v[k])&&!isNaN(Date.parse(v[k])))ops[k]=v[k]}catch{}}; loadOps();
+const opKey=id=>c.수술시기[id]&&(!two(joint(id).id)?id:side[joint(id).id]?id+"-"+side[joint(id).id]:"");
+const since=d=>Math.round((Date.parse(dayOf())-Date.parse(d))/864e5);
+const due=(d,w)=>{const n=parseInt(w); if(!w.includes("개월"))return plus(d,w.includes("주")?n*7:n); const [y,m,k]=d.split("-").map(Number), end=new Date(Date.UTC(y,m-1+n+1,0)).getUTCDate(); return new Date(Date.UTC(y,m-1+n,Math.min(k,end))).toISOString().slice(0,10)};
+const span=w=>{const n=parseInt(w); return lang==="en"?`${n} ${w.includes("개월")?"month":w.includes("주")?"week":"day"}${n>1?"s":""}`:w}, longDay=d=>new Date(d).toLocaleDateString(lang==="en"?"en":"ko",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+const nth=d=>{const n=since(d); return lang==="en"?(n?`Day ${n} after surgery`:"Surgery day"):n?`수술 후 ${n}일째`:"수술받은 날"}, left=d=>{const n=-since(d); return !n?t("오늘입니다"):lang==="en"?`in ${n} day${n>1?"s":""}`:`${n}일 남음`};
+const ahead=(id,d)=>c.수술시기[id].map(([w,x])=>[w,x,due(d,w)]).find(x=>x[2]>=dayOf());
+const opCard=id=>{const k=opKey(id); if(!k)return ""; const d=ops[k], form=`<label><b>${t("수술받은 날")}</b><input type="date" id="opday" max="${dayOf()}" value="${d||""}"></label><button type="button" class="btn solid" data-op="save">${t("저장")}</button>`;
+ if(!d||opEdit)return `<div class="op" data-live><div>${t("수술받은 날을 넣으면 며칠째인지, 다음에 무엇을 하는지 보여 드립니다.")}</div>${form}${d?`<button type="button" class="btn" data-op="del">${t("지우기")}</button>`:""}<small>${t("날짜는 이 휴대폰에만 저장됩니다.")}</small></div>`;
+ const n=ahead(id,d);
+ return `<div class="op" data-live><div class="opday"><strong>${nth(d)}</strong><span>${t("수술받은 날")} ${longDay(d)}</span></div>${n?`<div class="next"><small>${t("다음")} · ${span(n[0])} · ${longDay(n[2])} · <b>${left(n[2])}</b></small>${esc(L(n[1]))}</div>`:`<div class="next">${t("적힌 시기가 모두 지났습니다. 다음 단계는 외래에서 확인하세요.")}</div>`}<div class="must">${t("시기가 되어도 외래에서 확인을 받은 뒤 시작하세요.")}</div><details><summary>${t("전체 시기 보기")}</summary><ol>${c.수술시기[id].map(([w,x])=>{const e=due(d,w); return `<li class="${e<dayOf()?"past":""}"><b>${span(w)}</b><span><small>${longDay(e)} · ${e<dayOf()?t("지남"):left(e)}</small>${esc(L(x))}</span></li>`}).join("")}</ol></details><button type="button" class="btn" data-op="edit">${t("날짜 고치기")}</button></div>`};
+// 첫 화면과 재활 도전 첫 페이지에 나오는 내 수술 줄
+const myOps=()=>{const l=Object.keys(ops).map(k=>{const m=k.match(/^(.+)-([rl])$/), id=m&&c.수술시기[m[1]]?m[1]:k; return c.수술시기[id]&&joint(id)?[id,m&&id===m[1]?m[2]:"",ops[k]]:0}).filter(Boolean).sort((a,b)=>a[2]<b[2]?1:-1); if(!l.length)return "";
+ return `<div class="myops" data-live>${l.map(([id,s,d])=>{const n=ahead(id,d), z=partOf(id); return `<a class="myop btn" href="#rehab/${id}" data-go="${s}"><span><small>${s?t(s==="r"?"우측":"좌측")+" ":""}${esc(t(joint(id).이름))}${z?" · "+esc(L(z.이름)):""}</small><b>${nth(d)}</b>${n?`<small>${t("다음")}: ${span(n[0])}, ${left(n[2])}</small>`:""}</span></a>`}).join("")}</div>`};
 const progress=id=>{const m=total(dayOf(),id), avg=weekly(id), gap=avg===null?0:Math.round(m-avg), en=lang==="en";
  const say=avg===null?t(m?"오늘이 첫날입니다. 내일부터 평균과 비교해 드립니다.":"처음 분을 더한 날부터 평균을 셉니다."):gap>0?(en?`${gap} min more than your average.`:`평균보다 ${gap}분 더 했습니다.`):gap<0?(en?`${-gap} min to reach your average.`:`평균까지 ${-gap}분 남았습니다.`):t("평균과 같습니다.");
- return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${meters(id)}<div class="say">${say}</div>${settle(id)}</div>`};
+ return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${meters(id)}<div class="say">${say}</div>${settle(id)}${calendar(id)}</div>`};
 const tell=l=>{const steps=l.filter(x=>x[0][0]!=="!"), one=x=>esc(L(x).replace(/^!/,"")); return `<div class="tell" hidden>${steps.length>1?`<ol class="need">${steps.map(x=>`<li>${one(x)}</li>`).join("")}</ol>`:`<p>${one(steps[0])}</p>`}${l.filter(x=>x[0][0]==="!").map(x=>`<p class="warn">${one(x)}</p>`).join("")}</div>`};
 const ask=(card,on)=>{card.querySelector(".tell").hidden=!on; card.querySelector(".ask").setAttribute("aria-expanded",on)}; // 물음표를 누르면 설명이 열리고 닫힙니다.
 const adder=(g,x)=>`<div class="adds" data-live>${[[-1,"1분 빼기"],[1,"1분 더하기"],[5,"5분 더하기"],[10,"10분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-key="${x.그림}" aria-label="${esc(L(x.이름))} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>`;
@@ -1036,16 +1100,16 @@ const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.�
 
 const pages={
  rehab:id=>{const g=joint(id), z=partOf(id), w=z?.태그;
-  if(!g)return head("재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+`<p style="margin-top:20px">${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p><h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
+  if(!g)return head("재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+`<p style="margin-top:20px">${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p>${myOps()}<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
   if(g.나눔&&!z)return head(g.이름,"받은 수술이나 병을 고르세요.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>`+`<div class="pickup">${g.나눔.map(x=>`<a class="main" href="#rehab/${x.id}"><b>${esc(L(x.이름))}</b>${esc(L(x.소개))}</a>`).join("")}</div><div class="links">${video}${other}</div>`;
   const notes=g.스트레칭설명?.filter(m=>!m.태그||m.태그===w), of=k=>{const a=g[k].filter(x=>see(x.때,w).length); if(!z?.시기별||k!==kinds[1])return a;
    const m=new Map; a.forEach(x=>{const h=see(x.때,w)[0]; m.set(h[0],[...m.get(h[0])||[],{...x,앞:m.has(h[0])?0:h}])}); return [...m.values()].flat()}, l=[kinds[1],kinds[2],kinds[0]].filter(k=>of(k).length); // 기본 운동은 맨 뒤 탭
-  return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>`+`<p class="care">${esc(L(R.주의))}</p>${[...g.설명||[],...z?.설명||[]].map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
+  return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>${c.수술시기[id]?`<div class="opbox" data-id="${id}">${opCard(id)}</div>`:""}`+`<p class="care">${esc(L(R.주의))}</p>${[...g.설명||[],...z?.설명||[]].map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
    +(l.length>1?`<div class="chips" data-live>${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
    +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2&&l.length>1?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
    +`<div class="links">${guideLinks(id)}${video}${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
- home:()=>head(c.병원이름).replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동·질환·수술 설명 영상을 부위별로 안내합니다")}</a>
+ home:()=>head(c.병원이름).replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동·질환·수술 설명 영상을 부위별로 안내합니다")}</a>${myOps()}
   <div class="tiles quick">${[["#doctor","진료시간","time"],["#doc","입원·수술","bed"],["#visit","오시는 길","map"],[tel(),"전화하기","call"],lang==="en"&&c.영어예약?[c.영어예약,"온라인 예약","book"]:[c.네이버예약,"네이버 예약","book"],[c.카카오채널,"카카오톡 채널","chat"]].map(([h,l,i])=>link(h,pic(i)+t(l),"tile")).join("")}</div>
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
   ${c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절수술 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:""}
@@ -1075,7 +1139,7 @@ const saveTicks=()=>{try{localStorage.setItem("ticks",JSON.stringify(ticks))}cat
 app.addEventListener("change",e=>{const k=e.target.dataset.check;if(!k)return;ticks=ticks.filter(x=>x!==k);if(e.target.checked)ticks.push(k);saveTicks()});
 // ===== 검색: 모든 화면을 읽어 찾습니다. 내용을 고치면 검색에도 저절로 반영됩니다. 검색한 말은 어디에도 보내지 않습니다. =====
 let query="", jump=null; const books={};
-const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.parentElement?.closest("li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
+const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.closest("[data-live]")&&!e.parentElement?.closest("li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
 const words=e=>{const w=document.createTreeWalker(e,4), o=[]; while(w.nextNode()){const v=w.currentNode.data.trim(); if(v&&!w.currentNode.parentElement?.closest("[data-live]"))o.push(v)} return o.join(" ")};
 const book=()=>books[lang]||=(()=>{const keep=at, out=[]; at={depth:0};
  for(const r of ["doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
@@ -1131,7 +1195,7 @@ function show(){
  const key=page+"/"+(inner?id:""), moved=last&&last.key!==key; if(moved)from=last.key==="search/"?["search","검색"]:last.depth?0:["home","홈"];
  const up={guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?page==="rehab"?(partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","재활 도전"]):["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
  at={depth:page==="home"?0:page==="rehab"&&partOf(id)?3:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
- const back=moved&&at.depth<last.depth; if(moved)seen[last.key]=y;
+ const back=moved&&at.depth<last.depth; if(moved){seen[last.key]=y; calOpen=opEdit=false; calBack=0}
  app.innerHTML=pages[page](id)+(c.변경안내?`<p class="note">${esc(t(c.변경안내))}</p>`:"");
  app.className="d"+Math.min(2,at.depth);
  if(at.depth){const d=document.createElement("div"); d.className="sheet"; d.append(...[...app.childNodes].slice(1)); app.append(d)}
@@ -1164,13 +1228,21 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
  const h=e.target.closest(".ask"); if(h)ask(h.closest(".move"),h.getAttribute("aria-expanded")!=="true");
  const w=e.target.closest("[data-jump]"); if(w)openTab("k"+w.dataset.jump);
  const sd=e.target.closest("[data-side]"); if(sd)pickSide(joint(location.hash.split("/")[1]).id,sd.dataset.side);
+ const go=e.target.closest("[data-go]"); if(go?.dataset.go){load(); side={...side,[joint(go.hash.split("/")[1]).id]:go.dataset.go}; try{localStorage.setItem("side",JSON.stringify(side))}catch{}}
+ const cb=e.target.closest("[data-cal]"); if(cb&&!cb.disabled){const v=cb.dataset.cal; if(v==="open"){calOpen=!calOpen;calBack=0}else calBack=Math.max(0,calBack+ +v); redraw(joint(location.hash.split("/")[1]).id); app.querySelector(`[data-cal="${v}"]`)?.focus({preventScroll:true})}
+ const ob=e.target.closest("[data-op]"); if(ob){const id=location.hash.split("/")[1], k=opKey(id), v=ob.dataset.op; loadOps();
+  if(v==="edit")opEdit=true;
+  else{const d=v==="save"?$("#opday").value:""; if(v==="save"&&!d){toast(t("날짜를 골라 주세요."));return} if(d>dayOf()){toast(t("오늘이나 지난 날짜를 넣어 주세요."));return}
+   const next={...ops}; if(d)next[k]=d;else delete next[k];
+   try{localStorage.setItem("op",JSON.stringify(next)); ops=next; opEdit=false; toast(t(d?"수술받은 날을 저장했습니다":"수술받은 날을 지웠습니다"))}catch{toast(t("기록하지 못했습니다"))}}
+  redraw(joint(id).id)}
  const n=e.target.closest("[data-add]");
  if(n){load(); const j=joint(location.hash.split("/")[1]).id, id=keyOf(j);
   if(!id){toast(t("우측·좌측을 먼저 고르세요.")); app.querySelector(".sides").scrollIntoView({block:"center",behavior:"smooth"}); return}
   const day=dayOf(), k=n.dataset.key, v={...did(day,id)}, was=+v[k]||0; v[k]=Math.max(0,was+ +n.dataset.add);
   if(total(day,id)-was+v[k]>1440){toast(t("하루 24시간을 넘을 수 없습니다."));return} log={...log,[day]:{...log[day],[id]:v}}; let ok=true;
   try{localStorage.setItem("mins",JSON.stringify(log))}catch{ok=false}
-  redraw(j); toast(ok?`${sideName(j)}${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
+  redraw(j); toast(ok&&total(day,id)>=R.하루목표분&&total(day,id)- +n.dataset.add<R.하루목표분?t("도전 성공! 도장을 찍었습니다"):ok?`${sideName(j)}${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
 // 소리 크기는 .25 숫자로 조절합니다.
 // 누름 소리: 음 하나가 [높이, 길이(초), 크기, 시작(초)] 입니다. 더하는 분이 클수록 음이 많고 길어집니다. 전체 크기는 .14 입니다.
@@ -1200,7 +1272,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not
  e.preventDefault(); if(!a.closest("nav"))a.classList.add("down"); setTimeout(()=>{if(location.hash===a.hash)show();else location.hash=a.hash},120)});
 document.addEventListener("touchstart",()=>{},{passive:true}); // 아이폰에서 누름 효과가 보이게 합니다.
 let today=dayOf(); // 화면을 켜 둔 채 밤 12시가 지나면 바로 정산하고 새 하루로 넘어갑니다.
-const reread=()=>{load(); const j=location.hash.startsWith("#rehab/")&&app.querySelector(".board")&&joint(location.hash.split("/")[1]); if(j)redraw(j.id)}; // 다른 창에서 적은 것, 유튜브에서 뒤로 온 것도 바로 보입니다.
+const reread=()=>{load(); loadOps(); const j=location.hash.startsWith("#rehab/")&&app.querySelector(".board")&&joint(location.hash.split("/")[1]); if(j)redraw(j.id)}; // 다른 창에서 적은 것, 유튜브에서 뒤로 온 것도 바로 보입니다.
 addEventListener("pageshow",e=>{if(e.persisted)reread()}); addEventListener("storage",reread);
 const nextDay=()=>{if(today===dayOf())return; today=dayOf(); if(location.hash.startsWith("#rehab")){show(); toast(t("어제 도전을 정산했습니다. 오늘 도전을 시작하세요!"))}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)nextDay()}); setInterval(nextDay,5000);
