@@ -1135,8 +1135,8 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
 // 버튼 소리: 묵직한 나무를 누르는 듯한 "툭". 낮은 음(210·430Hz)이 무게를, 짧은 1300Hz가 휴대폰 스피커에서도 또렷함을 줍니다.
 // 소리 크기는 .25 숫자로 조절합니다.
-const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.25; out.connect(x.destination);
- for(const [hz,len,v,at] of [[1109,.09,.8,0],[1661,.17,.9,.055],[3322,.07,.18,.055]]){const m=n+at, o=x.createOscillator(), g=x.createGain(); o.type="sine";
+const click=x=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.value=.19; out.connect(x.destination);
+ for(const [hz,len,v,at] of [[988,.09,.8,0],[1480,.17,.9,.055],[2960,.07,.18,.055]]){const m=n+at, o=x.createOscillator(), g=x.createGain(); o.type="sine";
   o.frequency.value=hz;
   g.gain.setValueAtTime(0,m); g.gain.linearRampToValueAtTime(v,m+.003); g.gain.exponentialRampToValueAtTime(.0005,m+len); g.gain.linearRampToValueAtTime(0,m+len+.005);
   o.connect(g).connect(out); o.start(m); o.stop(m+len+.01)}};
