@@ -764,11 +764,14 @@ const 영어 = {
 @font-face{font-family:P;font-weight:400 500;font-display:swap;src:url(font/m.woff2) format("woff2")}
 @font-face{font-family:P;font-weight:600 900;font-display:swap;src:url(font/b.woff2) format("woff2")}
 :root{--ink:#101b36;--sub:#4a5775;--brand:#143d92;--brand2:#2456b8;--deep:#0a2259;--glow:#2f86d2;--tint:#e5edfb;--rim:#afc1e2;--line:#d5deee;--bg:#f4f7fc;--gold:#f2b63d}
-/* 메뉴마다 색 하나: 홈·진료시간 남색, 오시는 길 청록, 입원·수술 보라, 재활 초록, 서류·FAQ 갈색. 재활기록 안에서는 스트레칭 초록, 근력 주황, 기본 파랑 */
-[data-sec=visit]{--brand:#0b6470;--brand2:#117a8a;--deep:#063f47;--glow:#3fb0bf;--tint:#dff1f3;--rim:#a5cbd1}
-[data-sec=doc]{--brand:#66397f;--brand2:#8250a0;--deep:#3f2051;--glow:#b07fcf;--tint:#f0e8f6;--rim:#cbb5da}
-[data-sec=video],[data-sec=rehab]{--brand:#17693f;--brand2:#217e4e;--deep:#0c4226;--glow:#4fae7a;--tint:#e0f1e7;--rim:#a9cfb8}
-[data-sec=paper],[data-sec=faq],#k2,[data-jump="2"]{--brand:#8f4a12;--brand2:#ac5a18;--deep:#5a2c08;--glow:#dd9250;--tint:#fbecd9;--rim:#e2c19c}
+/* 메뉴마다 색 하나: 홈·진료시간 남색, 오시는 길 청록, 입원·수술 보라, 재활영상 자주, 재활 도전 초록, 서류·FAQ 갈색, 빨리 오셔야 할 때 빨강.
+   다른 메뉴로 옮겨 가는 버튼은 갈 곳의 색을 띱니다. 재활 도전 안에서는 스트레칭 초록, 근력 주황, 기본 파랑 */
+[data-sec=visit],a[href="#visit"]{--brand:#0b6470;--brand2:#117a8a;--deep:#063f47;--glow:#3fb0bf;--tint:#dff1f3;--rim:#a5cbd1}
+[data-sec=doc],a[href="#doc"],a[href^="#guide/"],a[href="#check"]{--brand:#66397f;--brand2:#8250a0;--deep:#3f2051;--glow:#b07fcf;--tint:#f0e8f6;--rim:#cbb5da}
+[data-sec=video],a[href^="#video"]{--brand:#a3246b;--brand2:#bf3a83;--deep:#66123f;--glow:#e57fb4;--tint:#fbe6f0;--rim:#e6b3cd}
+[data-sec=warn],a[href="#guide/warn"]{--brand:#a3220c;--brand2:#bf3a22;--deep:#661305;--glow:#e58a75;--tint:#fdeae6;--rim:#e3b4aa}
+[data-sec=rehab],a[href^="#rehab"]{--brand:#17693f;--brand2:#217e4e;--deep:#0c4226;--glow:#4fae7a;--tint:#e0f1e7;--rim:#a9cfb8}
+[data-sec=paper],[data-sec=faq],a[href="#paper"],a[href="#faq"],#k2.warm,[data-jump="2"]{--brand:#8f4a12;--brand2:#ac5a18;--deep:#5a2c08;--glow:#dd9250;--tint:#fbecd9;--rim:#e2c19c}
 #k0,[data-jump="0"]{--brand:#143d92;--brand2:#2456b8;--deep:#0a2259;--tint:#e5edfb;--rim:#afc1e2}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 P,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
@@ -838,6 +841,8 @@ form.bar{margin:22px 0 0}.bar svg,.find svg{width:24px;height:24px;flex:none;col
 .chips{display:flex;flex-wrap:wrap;gap:14px 10px}.chips .btn{width:auto;min-height:48px;padding:6px 18px;border-radius:24px}
 .res small{display:block;font-weight:400;font-size:15px;color:var(--sub)}.res span:first-child{min-width:0;overflow-wrap:anywhere}mark{background:#ffe08a;color:inherit;border-radius:4px;padding:0 1px}
 @keyframes hit{0%,60%{background:#ffe08a}}.hit{animation:hit 2.6s;border-radius:10px}
+.links .btn[href^="#"]{--edge:var(--deep);background:linear-gradient(var(--brand2),var(--brand));color:#fff}
+[data-sec=video] .links .btn[href^="#video"],[data-sec=rehab] .links .btn[href^="#rehab"],[data-sec=doc] .links .btn[href="#doc"],[data-sec=warn] .links .btn[href="#doc"]{--edge:var(--rim);background:linear-gradient(#fff,var(--tint));color:var(--brand)}
 /* ===== 메뉴 묶음 ===== */
 .panel{margin:28px -8px 0;padding:18px 16px 18px;border-radius:20px;background:var(--tint)}.panel h2{margin:0 0 12px}
 .panel.warm{background:#f6ecd6}.panel.warm a.row{--edge:#d6c5a0}
@@ -872,7 +877,7 @@ html[lang=en] .d0>header h1{font-size:33px}
 .d0 .lang{background:#0d2a6bd9;color:#fff;border-color:#ffffff59;--edge:#06163b66}.d0 .find svg{color:#fff}
 .d0>.main{margin-top:-62px;padding:18px 50px 18px 88px;border-radius:22px;background:#fff;color:var(--sub);--edge:#bccae4;font-size:16px;line-height:1.45;box-shadow:0 5px 0 var(--edge),0 18px 34px -8px #0b1f4d52}
 .d0>.main b{color:var(--ink);font-size:22px}.d0>.main::after{color:var(--brand);right:18px}
-.d0>.main::before{content:"";position:absolute;left:18px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:#143d92 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M22 17v20l16-10z' fill='%23f2b63d' stroke='%23f2b63d' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.d0>.main::before{content:"";position:absolute;left:18px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M22 17v20l16-10z' fill='%23fff' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:24px}
 .tile{border-radius:20px;background:#fff;border-color:#e3eaf6}.tile img{display:block;width:104px;height:104px;margin:0 auto 6px;mix-blend-mode:multiply}
 .quick .tile{padding:12px 3px 13px;font-size:16.5px;letter-spacing:-.035em;line-height:1.3}.quick .tile img{width:68px;height:68px}
@@ -887,7 +892,7 @@ a.row,summary,.copy{border-color:#e0e8f5;border-radius:16px}
 .floors{border:0;display:grid;gap:12px;margin-top:22px!important}.floors .doc{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:16px;border:1px solid #e0e8f5;border-radius:18px;background:#fff}.floors b{font-size:22px;color:var(--brand);text-align:center}.floors p{text-wrap:pretty;margin:0;color:var(--ink)}
 nav{box-shadow:0 -8px 24px -10px #0b1f4d33}nav a{grid-template-rows:26px auto;gap:1px;padding:6px 12px 5px;min-height:58px;line-height:1.3}nav svg{width:25px;height:25px;stroke-width:1.9}
 nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#fff}
-nav a svg{color:#143d92}nav a[href="#visit"] svg{color:#0b6470}nav a[href="#doc"] svg{color:#66397f}nav a[href="#video"] svg,nav a[href="#rehab"] svg{color:#17693f}nav a[href="#paper"] svg,nav a[href="#faq"] svg{color:#8f4a12}
+nav a[href="#home"],nav a[href="#doctor"]{--brand:#143d92;--tint:#e5edfb}nav a svg{color:var(--brand)}
 .quick .tile:nth-child(1){background:#e9f0fd}.quick .tile:nth-child(2){background:#f1e9f7}.quick .tile:nth-child(3){background:#e0f2f4}.quick .tile:nth-child(4){background:#fbecdf}.quick .tile:nth-child(5){background:#e2f3e8}.quick .tile:nth-child(6){background:#fff3c4}
 #k0{background:var(--tint);border:0;padding-bottom:18px}
 /* ===== 재활 기록 ===== */
@@ -1009,7 +1014,7 @@ const pages={
    const m=new Map; a.forEach(x=>{const h=see(x.때,w)[0]; m.set(h[0],[...m.get(h[0])||[],{...x,앞:m.has(h[0])?0:h}])}); return [...m.values()].flat()}, l=[kinds[1],kinds[2],kinds[0]].filter(k=>of(k).length); // 기본 운동은 맨 뒤 탭
   return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+progress(g.id)+`<p class="care">${esc(L(R.주의))}</p>${[...g.설명||[],...z?.설명||[]].map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
    +(l.length>1?`<div class="chips" data-live>${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
-   +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
+   +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2&&l.length>1?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
    +`<div class="links">${guideLinks(id)}${video}${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
  home:()=>head(c.병원이름).replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동·질환·수술 설명 영상을 부위별로 안내합니다")}</a>
   <div class="tiles quick">${[["#doctor","진료시간","time"],["#doc","입원·수술","bed"],["#visit","오시는 길","map"],[tel(),"전화하기","call"],lang==="en"&&c.영어예약?[c.영어예약,"온라인 예약","book"]:[c.네이버예약,"네이버 예약","book"],[c.카카오채널,"카카오톡 채널","chat"]].map(([h,l,i])=>link(h,pic(i)+t(l),"tile")).join("")}</div>
@@ -1018,7 +1023,7 @@ const pages={
   <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
  video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
   return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+s.영상.map(([g,l])=>`<h2>${t(g)}</h2><div class="list press">${l.map(v=>item(v,"영상 보기")).join("")}</div>`).join("")+`<div class="links">${joint(id)?`<a class="btn solid" href="#rehab/${id}">${t("그림으로 보고 기록하기")}</a>`:""}${guideLinks(id)}<a class="btn" href="#video">${t("다른 부위 보기")}</a></div>`
-  :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div><h2>${t("그 밖의 영상")}</h2><div class="list press">${c.그밖의영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn" style="margin-top:28px" href="#rehab">${t("재활 도전하기")}</a>`},
+  :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div><h2>${t("그 밖의 영상")}</h2><div class="list press">${c.그밖의영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn solid" style="margin-top:28px" href="#rehab">${t("재활 도전하기")}</a>`},
  doc:()=>head("입원·수술","누르면 안내가 열립니다.")+c.안내문.map((g,i)=>`<section class="panel${i?"":" warm"}"><h2>${esc(t(g.이름))}</h2>${files(g)}</section>`).join(""),
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]), v=g.재활&&c.재활영상.find(x=>x.id===(g.id==="r-wrist"?"wrist":g.재활.split("-")[0])&&x.영상.length);
   return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.내원?`<div style="margin-top:32px">${btn("#visit","오시는 길·진료시간","btn solid")}</div>`:"")+`<div class="links">${g.재활?`<a class="btn solid" href="#rehab/${g.재활}">${t("운동 그림 보고 기록하기")}</a>`:""}${v?`<a class="btn" href="#video/${v.id}">${t("영상으로 보기")}</a>`:""}<a class="btn" href="#doc">${t("다른 안내문 보기")}</a></div>`},
@@ -1089,7 +1094,7 @@ const split=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),
 function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
- const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec={guide:"doc",check:"doc",floor:"visit"}[sec]||sec||"home";
+ const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec=location.hash==="#guide/warn"?"warn":{guide:"doc",check:"doc",floor:"visit"}[sec]||sec||"home";
  nav.innerHTML=[["home","홈"],["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["video","재활영상"],["rehab","재활 도전"],["paper","서류 발급"],["faq","FAQ"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
  const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
  // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
