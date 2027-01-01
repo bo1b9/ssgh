@@ -904,7 +904,7 @@ nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] s
 /* 아래 탭: 탭마다 배경을 메뉴 색으로 칠하고 아이콘과 이름은 흰색. 흰 글자가 잘 보이도록 금색·노랑·은색은 조금 진하게 씁니다. 이 앱의 중심인 수술재활 도전과 수술재활영상은 늘 더 크고 금색 테두리가 있습니다. 지금 보는 탭은 흰 테와 남색 테를 두릅니다. */
 nav a{--tab:#0a5cb0;background:var(--tab);color:#fff;font-weight:700}nav a svg{color:#fff}
 nav a[href="#rehab"]{--tab:#bd2a6c}nav a[href="#care"]{--tab:#6c2fa0}nav a[href="#game"]{--tab:#c24e00}nav a[href="#video"]{--tab:#17693f}nav a[href="#contact"]{--tab:#0b7480}nav a[href="#info"]{--tab:linear-gradient(118deg,#33373f,#4f545f 48%,#2f333a)}
-.party{width:min(92vw,400px);max-height:92dvh;overflow:auto;padding:30px 22px 26px;border:0;border-radius:28px;background:#fff;color:inherit;text-align:center;box-shadow:0 24px 60px #0b1f4d66;animation:party .45s cubic-bezier(.2,1.5,.4,1)}.party::backdrop{background:#0b1f4d99}@keyframes party{from{transform:scale(.7);opacity:0}}
+.party{width:min(92vw,400px);max-height:92dvh;overflow:auto;padding:30px 22px 26px;border:0;border-radius:28px;background:#fff;color:inherit;text-align:center;box-shadow:0 24px 60px #0b1f4d66;animation:party .45s cubic-bezier(.2,1.5,.4,1)}.party::backdrop{background:#0b1f4d99}.ask-exit{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0b1f4d99}@keyframes party{from{transform:scale(.7);opacity:0}}
 .party>*{position:relative}.party strong{display:block;font-size:76px;line-height:1;font-weight:800;color:var(--brand)}.party em{display:block;font-style:normal;font-size:18px;color:var(--sub)}.party h2{margin:16px 0 4px;font-size:25px;line-height:1.3;text-wrap:balance}.party p{margin:0}.party .btn{margin-top:14px}.goalbox{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:12px;border-radius:18px;background:var(--tint);text-align:left;line-height:1.4}.goalbox img{width:104px;height:auto;flex:none;border-radius:12px;background:#dff0fb}.goalbox b,.goalbox small{display:block}.goalbox b{font-size:20px;color:var(--brand)}
 .party .bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bits i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:bit 2.2s ease-in both}@keyframes bit{to{transform:translateY(620px) rotate(560deg);opacity:0}}@media(prefers-reduced-motion:reduce){.party{animation:none}.bits{display:none}}
 .homecard{justify-content:flex-start;gap:14px;text-align:left;margin-top:16px;padding:14px 18px;border-radius:22px}.homecard svg{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}.homecard b{display:block;font-size:20px}.homecard small{display:block;font-size:16px;font-weight:500;color:var(--ink,#1d2433)}
@@ -997,7 +997,7 @@ const UI={
  "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
  "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
- "메뉴":"Menu","홈":"Home","수술재활영상":"Surgery videos","재활게임":"Rehab game","앱을 종료할까요?":"Close the app?","재활 더 할래요":"Keep doing rehab","예, 종료":"Yes, close","뒤로가기를 한 번 더 누르면 종료됩니다":"Press back once more to close",
+ "메뉴":"Menu","홈":"Home","수술재활영상":"Surgery videos","재활게임":"Rehab game","앱을 종료할까요?":"Close the app?","뒤로가기를 한 번 더 눌러도 종료됩니다.":"Pressing back once more also closes it.","재활 더 할래요":"Keep doing rehab","예, 종료":"Yes, close","뒤로가기를 한 번 더 누르면 종료됩니다":"Press back once more to close",
 };
 const has=(o,k)=>Object.hasOwn(o,k)&&o[k];
 const t=k=>lang==="en"?has(영어,k)||has(UI,k)||k:k;
@@ -1441,13 +1441,18 @@ let guarded=false; try{guarded=sessionStorage.getItem("guard")==="1"}catch{}
 const guard=()=>{if(guarded&&!history.state?.exit||document.querySelector(".ask-exit")||navigator.userActivation?.isActive===false)return;
  try{history.replaceState({exit:1},""); history.pushState({in:1},""); guarded=true; sessionStorage.setItem("guard","1")}catch{}};
 for(const n of ["click","pointerup","keydown"])addEventListener(n,guard,true);
-const askExit=()=>{if(document.querySelector(".ask-exit"))return; document.querySelectorAll(".party").forEach(x=>x.remove()); const o=document.createElement("dialog"); let out=false; o.className="party ask-exit"; o.setAttribute("aria-labelledby","exitname");
- o.innerHTML=`<h2 id="exitname">${t("앱을 종료할까요?")}</h2><button type="button" class="btn solid" data-stay>${t("재활 더 할래요")}</button><button type="button" class="btn" data-exit>${t("예, 종료")}</button>`;
- const stay=()=>{if(out||!o.isConnected)return; out=true; o.remove(); if(history.state?.exit)history.forward()};
- const quit=()=>{if(out)return; out=true; o.remove(); window.close(); history.back(); setTimeout(()=>{if(history.state?.exit&&!document.hidden)toast(t("뒤로가기를 한 번 더 누르면 종료됩니다"),5000)},350)}; // 휴대폰은 앱이 스스로 꺼지는 것을 막을 때가 있어, 그때는 한 번 더 누르도록 알립니다.
- document.body.append(o); o.addEventListener("close",stay); o.addEventListener("click",e=>{if(e.target.closest("[data-exit]"))quit(); else if(e.target===o||e.target.closest("[data-stay]"))stay()});
- try{o.showModal()}catch{o.setAttribute("open","")} o.querySelector(".btn").focus({preventScroll:true})};
-addEventListener("popstate",()=>{if(history.state?.exit)askExit()});
+// 팝업이 떠 있을 때 뒤로가기를 한 번 더 누르면 그대로 종료됩니다. <dialog>로 띄우면 갤럭시에서 뒤로가기가 팝업만 닫으므로 일부러 쓰지 않습니다.
+let stayIn=null;
+const askExit=()=>{if(stayIn)return; document.querySelectorAll(".party").forEach(x=>x.remove()); const o=document.createElement("div"), rest=[...document.body.children], was=document.activeElement; o.className="ask-exit";
+ o.innerHTML=`<div class="party" role="alertdialog" aria-modal="true" aria-labelledby="exitname" aria-describedby="exitmore"><h2 id="exitname">${t("앱을 종료할까요?")}</h2><p id="exitmore">${t("뒤로가기를 한 번 더 눌러도 종료됩니다.")}</p><button type="button" class="btn solid" data-stay>${t("재활 더 할래요")}</button><button type="button" class="btn" data-exit>${t("예, 종료")}</button></div>`;
+ const shut=()=>{stayIn=null; o.remove(); rest.forEach(x=>x.inert=false)};
+ stayIn=()=>{shut(); if(history.state?.exit)history.forward(); was?.focus?.({preventScroll:true})};
+ const quit=()=>{shut(); window.close(); history.back(); setTimeout(()=>{if(history.state?.exit&&!document.hidden)toast(t("뒤로가기를 한 번 더 누르면 종료됩니다"),5000)},350)}; // 휴대폰은 앱이 스스로 꺼지는 것을 막을 때가 있어, 그때는 한 번 더 누르도록 알립니다.
+ o.addEventListener("click",e=>{if(e.target.closest("[data-exit]"))quit(); else if(e.target===o||e.target.closest("[data-stay]"))stayIn?.()});
+ rest.forEach(x=>x.inert=true); document.body.append(o); o.querySelector(".btn").focus({preventScroll:true})};
+addEventListener("keydown",e=>{if(e.key==="Escape")stayIn?.()});
+addEventListener("popstate",()=>{if(history.state?.exit)askExit(); else stayIn?.()});
+addEventListener("pageshow",e=>{if(e.persisted)stayIn?.()}); // 나갔다가 다시 돌아왔을 때
 onhashchange=show; show();
 </script>
 </body></html>
