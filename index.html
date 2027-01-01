@@ -39,15 +39,23 @@ const 내용 = {
   골절입원전화: "010-8561-1185", // 야간·휴일 골절수술 입원(24시간, 신세계서울병원 원무팀)
   재활문의전화: "010-5712-1189", // 재활 전화 상담(도수치료실). 글로 하는 상담은 위 카카오채널로 갑니다.
   // 내 집 꾸미기. 한 관절(좌우 따로)을 하루 100% 채우면 포인트를 드립니다. 물건을 모두 사려면 꼭 전체포인트(3,680)가 듭니다. 값을 고쳐 합계가 달라지면 1층집 값이 저절로 맞춰집니다.
+  // 영상포인트는 앱에 있는 유튜브 영상을 열 때마다 드립니다. 같은 영상을 여러 번 열어도 그때마다 드립니다.
   // 첫재활포인트는 재활을 처음 기록했을 때 딱 한 번 드립니다.
   // 물건: [이름표, 묶음, [한국어, 영어], 포인트, 먼저 있어야 하는 것]. 이름표(첫 칸)는 저장에 쓰므로 바꾸지 마세요.
-  꾸미기: {첫재활포인트: 7, 백퍼센트포인트: 5, 전체포인트: 3680, 묶음: [["house","집","House"],["front","앞마당","Front yard"],["back","뒷마당","Back yard"],["park","주차장","Parking"],["view","주변 경관","Scenery"]], 물건: [
+  꾸미기: {첫재활포인트: 7, 백퍼센트포인트: 5, 영상포인트: 5, 전체포인트: 3680, 묶음: [["house","집","House"],["front","앞마당","Front yard"],["back","뒷마당","Back yard"],["park","주차장","Parking"],["view","주변 경관","Scenery"]], 물건: [
     ["f1","house",["1층집","One-storey house"],350], ["f2","house",["2층 올리기","Add a 2nd floor"],270,"f1"], ["f3","house",["3층 올리기","Add a 3rd floor"],270,"f2"], ["f4","house",["4층 올리기","Add a 4th floor"],270,"f3"], ["modern","house",["모던 외관","Modern look"],230,"f4"],
     ["lawn","front",["잔디","Lawn"],60], ["flower","front",["꽃밭","Flower beds"],30], ["tree","front",["나무","Tree"],40], ["path","front",["돌길","Stone path"],50], ["fence","front",["울타리","Picket fence"],70], ["post","front",["편지함","Letterbox"],10], ["dog","front",["강아지","Dog"],40], ["cat","front",["고양이","Cat"],30], ["hen","front",["닭","Chickens"],30], ["sheep","front",["양","Sheep"],50],
     ["slide","back",["미끄럼틀","Slide"],40], ["swing","back",["나무 그네","Tree swing"],20], ["tramp","back",["트램펄린","Trampoline"],30], ["bbq","back",["바비큐 그릴","Barbecue grill"],40], ["oven","back",["피자 화덕","Pizza oven"],60],
     ["drive","park",["주차장","Driveway"],110], ["car","park",["내 차","My car"],160,"drive"], ["guest","park",["손님용 주차 공간","Guest parking"],100,"drive"], ["garage","park",["차고 겸 창고","Garage and storage"],150,"drive"],
     ["sea","view",["바다","Sea"],250], ["hill","view",["뒷산","Hills"],190], ["stream","view",["시냇물","Stream"],130], ["sun","view",["해","Sunshine"],40], ["bird","view",["새","Birds"],30],
     ["cloud","view",["뭉게구름","Fluffy clouds"],30], ["penguin","view",["블루펭귄 가족","Little blue penguins"],500,"sea"]]},
+  // 게임에서 물건을 모두 모으면 폭죽 뒤에 나오는 편지. 한 줄이 한 문단이고, 마지막 줄은 보내는 사람입니다.
+  축하편지: [
+    ["안녕하세요, 신세계서울병원입니다.", "Hello from Shinsegae Seoul Hospital."],
+    ["수술받고 재활하시느라 그동안 많이 힘드셨지요. 아프고 지치는 날에도 포기하지 않고 여기까지 와 주셨습니다.", "Surgery and rehab must have been hard. Even on painful, tiring days, you did not give up, and you made it here."],
+    ["열심히 해 주셔서 정말 고맙습니다.", "Thank you so much for working so hard."],
+    ["하루빨리 회복하셔서 편안한 일상으로 돌아가시기를 진심으로 바랍니다.", "We sincerely hope you recover soon and return to a comfortable daily life."],
+    ["신세계서울병원 일동 올림", "From all of us at Shinsegae Seoul Hospital"]],
   버튼반응: "sound", // 처음 상태: sound 소리, buzz 진동, both 둘 다, none 없음 (환자가 설정에서 바꿀 수 있음)
   방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
   홈페이지: "https://ssghospital.com/",
@@ -256,6 +264,282 @@ const 내용 = {
       ["발목 불안정성 수술 후 운동", "https://youtu.be/TMpBTZzQFyw"]]],
      ["질환 알기", [
       ["통풍과 예방법", "https://youtu.be/2SEPKni8Fr4"]]]] }
+  ],
+  // 비수술 재활영상: 부위 → 허리·목처럼 나눌 곳(없으면 빈칸) → 질환 → 영상. 영상은 ["한글 제목", "영어 제목", "유튜브 주소"] 한 줄입니다.
+  비수술영상: [
+    { id: "spine", 이름: ["척추", "Spine"], 묶음: [
+     { 곳: ["허리", "Low back"], 질환: [
+      [["허리 운동", "Exercises"], [
+       ["허리통증·허리디스크 운동", "Exercises for back pain and disc problems", "https://youtu.be/7nUFa_QPJuI"],
+       ["허리통증 완화 운동 3가지", "3 exercises to ease back pain", "https://youtu.be/Df7ivOM5rio"],
+       ["허리에 좋은 운동과 나쁜 운동", "Good and bad exercises for your back", "https://youtu.be/v5N8dCSVBxs"]]],
+      [["허리디스크", "Herniated disc"], [
+       ["허리디스크로 고생하는 분께", "Living with a herniated disc", "https://youtu.be/Bpzk2OUmvtE"],
+       ["허리디스크 환자가 궁금해하는 10가지", "10 common questions about herniated discs", "https://youtu.be/E1i0rtcMVdE"],
+       ["허리디스크 자가진단과 병원에 가야 할 때", "Self-check, and when to see a doctor", "https://youtu.be/t3u9ylgfywM"],
+       ["디스크·협착증인데 다리가 아픈 이유", "Why a back problem makes your leg hurt", "https://youtu.be/lAdFHtsOyXM"],
+       ["터진 디스크는 흡수될까?", "Can a ruptured disc be absorbed?", "https://youtu.be/kX9GyRsjLW4"],
+       ["허리디스크, 수술이 필요한 2가지 경우", "2 cases in which a disc needs surgery", "https://youtu.be/2XbCG4q3YlU"],
+       ["엑스레이로 디스크를 알 수 있을까?", "Can an X-ray show a disc problem?", "https://youtu.be/OF35Nm3IIX4"],
+       ["허리디스크와 뱃살", "Herniated discs and belly fat", "https://youtu.be/CqrD0D97_Tg"],
+       ["허리디스크가 있는데 골프를 쳐도 될까?", "Can I play golf with a herniated disc?", "https://youtu.be/eH5CSu-tuc8"]]],
+      [["척추관협착증", "Spinal stenosis"], [
+       ["척추협착증을 알리는 신호", "Warning signs of spinal stenosis", "https://youtu.be/07eW4CRrHus"],
+       ["디스크와 협착증의 차이", "Disc or stenosis: how they differ", "https://youtu.be/6dPCmWOOA9w"],
+       ["척추협착증 통증, 먼저 고려할 것", "Stenosis pain: what to consider first", "https://youtu.be/11yudoVYQ-E"],
+       ["척추관협착증, 수술을 꼭 해야 할까?", "Does spinal stenosis always need surgery?", "https://youtu.be/3v9uw3V0Cl8"]]],
+      [["척추전방전위증", "Spondylolisthesis"], [
+       ["척추전방전위증", "Spondylolisthesis explained", "https://youtu.be/Q--ofDG9TZc"],
+       ["전방전위증과 협착증의 증상 차이", "How its symptoms differ from stenosis", "https://youtu.be/eNDF0njQr5U"]]],
+      [["척추압박골절", "Compression fracture"], [
+       ["척추압박골절 핵심 정리", "Compression fractures: the essentials", "https://youtu.be/KN_76b_ZZOs"],
+       ["척추압박골절의 주요 증상", "Main symptoms", "https://youtu.be/rUgplrIZiwI"],
+       ["척추압박골절에서 가장 중요한 것", "What matters most", "https://youtu.be/Fhs95RCpOZo"],
+       ["나이가 많을수록 조심해야 하는 이유", "Why older people need more care", "https://youtu.be/WToqNNi-dSs"],
+       ["척추압박골절, 시술과 수술", "Procedure or surgery?", "https://youtu.be/ffgDad54mDg"]]],
+      [["엉치·이상근·천장관절", "Buttock, piriformis and sacroiliac pain"], [
+       ["이상근증후군", "Piriformis syndrome", "https://youtu.be/UUB7mRIO4iA"],
+       ["이상근증후군과 허리병의 차이", "Piriformis syndrome or a back problem?", "https://youtu.be/s_lYtydK4E4"],
+       ["천장관절증후군: 허리통증과 꼬리뼈통증", "Sacroiliac joint pain", "https://youtu.be/f_DY3mTC0Vg"],
+       ["심부둔근증후군과 흉곽출구증후군", "Deep gluteal and thoracic outlet syndromes", "https://youtu.be/cZVFQ7HvgWE"]]],
+      [["그 밖의 허리 질환", "Other back conditions"], [
+       ["디스크내장증", "Internal disc disruption", "https://youtu.be/D6u0R-c7U40"],
+       ["후관절낭종", "Facet joint cyst", "https://youtu.be/oQho7TNwPh8"],
+       ["추간공 질환", "Foraminal problems", "https://youtu.be/XWPASEsvq3w"],
+       ["일반 허리통증과 유착통의 차이", "Common back pain or adhesion pain?", "https://youtu.be/Ra-ehL_o8Bo"],
+       ["신경유착 치료 사례 3가지", "3 cases of nerve adhesion", "https://youtu.be/6SoBMUlktzU"]]],
+      [["허리통증 원인과 관리", "Causes and daily care"], [
+       ["만성 허리 통증", "Chronic back pain", "https://youtu.be/V_JxtJxblvs"],
+       ["MRI는 깨끗한데 허리가 많이 아플 때", "Severe back pain with a clear MRI", "https://youtu.be/oyPrC2dciMs"],
+       ["통증 없이 다리 힘만 빠질 때", "Leg weakness without pain", "https://youtu.be/7RtwTMoey3Y"],
+       ["갑자기 허리가 아플 때", "When your back suddenly hurts", "https://youtu.be/cp_yM7a_ET0"],
+       ["허리 건강을 망치는 자세", "Postures that harm your back", "https://youtu.be/3ypg0GU-OC0"],
+       ["허리에 좋은 침대 고르기", "Choosing a bed for your back", "https://youtu.be/OV2KukTSxDU"],
+       ["허리통증과 체중", "Back pain and body weight", "https://youtu.be/zvFtII3OPAQ"],
+       ["허리에서 나는 뚝뚝 소리", "Clicking sounds in the back", "https://youtu.be/cTMMKklUjtg"],
+       ["허리에 더 나쁜 것은? 골프 라운딩과 연습장", "Golf course or driving range: which is harder on your back?", "https://youtu.be/wLqVcVe9sbo"],
+       ["척추 질환은 유전이 될까?", "Are spine problems inherited?", "https://youtu.be/OmU1AUzpNiA"],
+       ["척추질환 궁금증: 증상과 진단", "Spine questions: symptoms and diagnosis", "https://youtu.be/qLJf6xuF1kM"]]],
+      [["주사·시술", "Injections and procedures"], [
+       ["척추 주사치료: 신경차단술", "Spinal injections: nerve block", "https://youtu.be/w7dPj9P42aI"],
+       ["신경차단술에 대해 알아야 할 것", "What to know about nerve blocks", "https://youtu.be/YwlWIK-XbxA"],
+       ["신경차단술의 부작용과 주의사항", "Nerve blocks: side effects and cautions", "https://youtu.be/f8SsGEOngfw"],
+       ["척추 시술: 신경성형술", "Spinal procedure: neuroplasty", "https://youtu.be/vUR_BDfVgXI"],
+       ["신경차단술과 신경성형술의 차이", "Nerve block or neuroplasty?", "https://youtu.be/DS7RuKKD2E8"],
+       ["허리 주사 후에도 아픈 이유", "Why it may still hurt after an injection", "https://youtu.be/H1P0LYEZAR4"],
+       ["허리 시술, 몇 번까지 받을 수 있을까?", "How many procedures can I have?", "https://youtu.be/7s8U5b1kMpE"]]]] },
+     { 곳: ["목", "Neck"], 질환: [
+      [["목 운동", "Exercises"], [
+       ["목디스크 운동", "Exercises for a neck disc problem", "https://youtu.be/YrTXs4GW_-w"],
+       ["목 통증 폼롤러 스트레칭 3가지", "3 foam-roller stretches for neck pain", "https://youtu.be/2egrhoNQQCk"],
+       ["목 신전운동, 모두에게 좋지는 않습니다", "Neck extension exercise is not for everyone", "https://youtu.be/mYRT9DuHwbE"]]],
+      [["목디스크", "Neck disc problems"], [
+       ["목디스크일까? 만성통증과 저림", "Is it a neck disc? Lasting pain and tingling", "https://youtu.be/z74E-KGKPUk"],
+       ["목디스크 증상: 두통, 이명, 어지럼증", "Symptoms: headache, ringing ears, dizziness", "https://youtu.be/_WBpFNAmUvo"],
+       ["목디스크와 협착증의 여러 증상", "Other symptoms of neck disc and stenosis", "https://youtu.be/rqU2nyRg0Vg"],
+       ["목디스크와 협착증 치료법 정리", "Treatment options for neck disc and stenosis", "https://youtu.be/1Zi0Zma7fuE"],
+       ["목디스크 응급상황", "Neck disc emergencies", "https://youtu.be/Zo-jpPTd8bE"]]],
+      [["경추협착증·경추척수증", "Neck stenosis and myelopathy"], [
+       ["목디스크와 비슷한 경추협착증", "Neck stenosis: similar to a neck disc", "https://youtu.be/sMu3L-6fZb8"],
+       ["경추척수증의 특징 2가지", "2 typical signs of cervical myelopathy", "https://youtu.be/iaNOMnhQQGQ"],
+       ["방치하면 마비가 오는 경추척수증", "Myelopathy can cause paralysis if ignored", "https://youtu.be/cY-jRv7g1xA"]]],
+      [["거북목·일자목", "Forward head and straight neck"], [
+       ["거북목·일자목", "Forward head and straight neck", "https://youtu.be/5P5OArTZeKc"],
+       ["당신은 거북목인가요?", "Do you have a forward head?", "https://youtu.be/NR9y8uIKnmc"]]],
+      [["목 통증과 어깨 통증 구분", "Neck or shoulder pain?"], [
+       ["목과 어깨 통증을 구분하는 3가지", "3 ways to tell neck from shoulder pain", "https://youtu.be/uQsbC1ByObM"],
+       ["헷갈리는 어깨와 목 통증", "Shoulder or neck: where is the problem?", "https://youtu.be/r1V7x3YfVJI"]]]] },
+     { 곳: ["등", "Upper back"], 질환: [
+      [["등 통증", "Upper back pain"], [
+       ["등이 아픈 이유 7가지", "7 reasons your upper back hurts", "https://youtu.be/Uwew8DM57_w"],
+       ["등 통증, 다른 곳의 문제일 수도", "Upper back pain may come from elsewhere", "https://youtu.be/8SJQhFSnGOw"]]]] }] },
+    { id: "shoulder", 이름: ["어깨", "Shoulder"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["스트레칭", "Stretching"], [
+       ["어깨 스트레칭", "Shoulder stretches", "https://youtu.be/hlE-VLRUbJE"],
+       ["3분 어깨 스트레칭", "3-minute shoulder stretch", "https://youtu.be/n_mQTOSfV8A"],
+       ["막대를 이용한 어깨 스트레칭", "Shoulder stretches with a stick", "https://youtu.be/ndJJn3RcgC8"],
+       ["운전 중 어깨 스트레칭", "Shoulder stretch while in the car", "https://youtu.be/BXRd7Qkxius"],
+       ["스트레칭이 필요한 사람, 하면 안 되는 사람", "Who should and should not stretch", "https://youtu.be/0K_-bh5EeA4"]]],
+      [["날개뼈·근력 운동", "Shoulder blade and strength exercises"], [
+       ["어깨 견갑골 운동", "Shoulder blade exercises", "https://youtu.be/nTI69NOlbYA"],
+       ["어깨 근력 강화 운동", "Shoulder strengthening exercises", "https://youtu.be/k6m7xQCKAT8"],
+       ["어깨 근력 운동을 할 때 주의할 점", "Cautions when strengthening your shoulder", "https://youtu.be/ysxSXaybbfE"],
+       ["어깨 근육 운동, 뼈도 강해질까?", "Does muscle training strengthen bone too?", "https://youtu.be/omJwn7LHkDY"],
+       ["어깨통증의 원인이 되는 운동", "Exercises that can cause shoulder pain", "https://youtu.be/UMOvKf_uKk0"],
+       ["클라이밍은 어깨에 좋을까?", "Is climbing good for your shoulders?", "https://youtu.be/ajuIDjKbfxI"]]],
+      [["오십견", "Frozen shoulder"], [
+       ["어깨 오십견 운동", "Frozen shoulder exercises", "https://youtu.be/1VroDlljHE8"],
+       ["오십견 스트레칭", "Frozen shoulder stretches", "https://youtu.be/iY9E8JWig54"],
+       ["오십견 운동 6가지", "6 exercises for frozen shoulder", "https://youtu.be/2SYKfs9C6yo"],
+       ["오십견 단계별 증상", "Symptoms at each stage", "https://youtu.be/VtXoctqj4RI"],
+       ["오십견 자가진단", "Frozen shoulder self-check", "https://youtu.be/yZF8baVzAbQ"],
+       ["젊은데 오십견일까?", "Frozen shoulder at a young age?", "https://youtu.be/oRmP0ZOG-9s"],
+       ["오십견을 가볍게 보면 안 되는 이유", "Why it should not be taken lightly", "https://youtu.be/rAUXtgrOx0M"],
+       ["오십견은 저절로 나을까?", "Does it heal by itself?", "https://youtu.be/00QuTdYYTCk"],
+       ["오십견, 어떻게 하면 빨리 나을까?", "How to recover sooner", "https://youtu.be/4OPmhysBI08"],
+       ["오십견 주사치료의 목적", "What the injection is for", "https://youtu.be/OPuu2NYREiU"]]],
+      [["회전근개파열(어깨 힘줄)", "Rotator cuff tear"], [
+       ["어깨 회전근개파열 설명", "Rotator cuff tears explained", "https://youtu.be/KjkOsWF0OOE"],
+       ["회전근개 파열(어깨 힘줄 파열)", "Rotator cuff (shoulder tendon) tear", "https://youtu.be/djlzDkKf3n0"],
+       ["회전근개파열과 오십견의 차이", "Rotator cuff tear or frozen shoulder?", "https://youtu.be/G_2OwGpQlsE"],
+       ["부분 파열, 수술을 꼭 해야 할까?", "Does a partial tear need surgery?", "https://youtu.be/yInJk4JWNCk"],
+       ["회전근개파열 수술이 꼭 필요한 경우", "When surgery is really needed", "https://youtu.be/3x1nstbcQ_Q"],
+       ["힘줄 파열을 방치했을 때", "What happens if a tear is left alone", "https://youtu.be/xODel9qFSTc"],
+       ["갑자기 팔이 안 올라갈 때", "When you suddenly cannot lift your arm", "https://youtu.be/cxg9-AHRZ5I"],
+       ["팔이 안 올라갈 때 자가진단", "Self-check when your arm will not lift", "https://youtu.be/xnoU9o1eaZk"]]],
+      [["석회성건염", "Calcific tendinitis"], [
+       ["어깨 석회성건염", "Calcific tendinitis", "https://youtu.be/DGm2sOA97_k"],
+       ["석회성건염이 밤에 더 아픈 이유", "Why it hurts more at night", "https://youtu.be/opVa-5syQhQ"]]],
+      [["어깨 충돌증후군", "Shoulder impingement"], [
+       ["어깨 충돌증후군", "Shoulder impingement", "https://youtu.be/8F9uc2tmyAM"]]],
+      [["어깨 탈구", "Shoulder dislocation"], [
+       ["어깨가 빠졌을 때 응급처치", "First aid for a dislocated shoulder", "https://youtu.be/bJ395QMfyU0"],
+       ["한 번 빠진 어깨가 자꾸 빠지는 이유", "Why a shoulder keeps dislocating", "https://youtu.be/eaBW-MLVxWs"],
+       ["어깨 탈구, 조기 치료의 중요성", "Why early treatment matters", "https://youtu.be/eeRK5Ob1hsM"]]],
+      [["어깨 관절염·골절", "Shoulder arthritis and fractures"], [
+       ["어깨 관절염 치료", "Treating shoulder arthritis", "https://youtu.be/QJudadAKTLg"],
+       ["견봉쇄골 관절염", "AC joint arthritis", "https://youtu.be/_sXBETpCyIU"],
+       ["쇄골·상완골 골절의 치료 기준", "Collarbone and upper arm fractures", "https://youtu.be/Z7fD_NbS3l8"]]],
+      [["어깨통증 원인과 관리", "Causes and daily care"], [
+       ["어깨통증 간단 자가진단", "Simple self-check for shoulder pain", "https://youtu.be/6KRz7dsQLjo"],
+       ["어깨에서 나는 뚝뚝 소리", "Clicking sounds in the shoulder", "https://youtu.be/pBXb14AmW5g"],
+       ["어깨 건강을 망치는 3가지 행동", "3 habits that harm your shoulder", "https://youtu.be/DYf2cDXZpQQ"],
+       ["어깨통증으로 잠 못 잘 때 자세", "Sleeping positions for shoulder pain", "https://youtu.be/t0ol9BdJ5II"],
+       ["직업병으로 생긴 만성 어깨통증", "Chronic shoulder pain from work", "https://youtu.be/xzcH7lxG5aE"],
+       ["골프 후 어깨통증", "Shoulder pain after golf", "https://youtu.be/YKU8rN4Eq8Q"],
+       ["물놀이 때 조심할 어깨 부상", "Shoulder injuries in the water", "https://youtu.be/0rGh1QrO4dE"]]],
+      [["검사·주사", "Tests and injections"], [
+       ["어깨통증, 초음파검사와 MRI검사", "Ultrasound or MRI?", "https://youtu.be/ANLkqMuN23c"],
+       ["회전근개파열, MRI가 꼭 필요할까?", "Is an MRI always needed?", "https://youtu.be/JhRYJzID0ds"],
+       ["어깨 주사, 몇 번까지 맞아도 될까?", "How many injections are OK?", "https://youtu.be/Ioz6zjLMORk"],
+       ["어깨 주사치료의 부작용", "Side effects of shoulder injections", "https://youtu.be/DxaCSsdQK9w"],
+       ["주사·물리치료로 낫지 않는 이유", "Why injections and therapy may not work", "https://youtu.be/AJpzo966fFY"]]]] }] },
+    { id: "elbow", 이름: ["팔꿈치", "Elbow"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["테니스엘보·골프엘보", "Tennis and golfer’s elbow"], [
+       ["테니스엘보·골프엘보 운동", "Exercises for tennis and golfer’s elbow", "https://youtu.be/Cpq05CS2JRA"],
+       ["테니스엘보의 치료법", "Treating tennis elbow", "https://youtu.be/1xSMWdKZ1tc"],
+       ["테니스를 처음 시작한 분께", "Tennis elbow in new players", "https://youtu.be/T5RkDBYebPk"]]],
+      [["테넥스(TENEX) 시술", "TENEX procedure"], [
+       ["테넥스(TENEX) 시술", "The TENEX procedure", "https://youtu.be/pSKVWC-BNag"],
+       ["만성 팔꿈치통증과 테넥스 시술", "TENEX for chronic elbow pain", "https://youtu.be/6Bi8g4G3kHQ"]]]] }] },
+    { id: "wrist", 이름: ["손목·손가락", "Wrist and fingers"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["손목터널증후군", "Carpal tunnel syndrome"], [
+       ["손목터널증후군이란?", "What is carpal tunnel syndrome?", "https://youtu.be/ME_wP74tFrk"],
+       ["손목터널증후군 예방", "Preventing carpal tunnel syndrome", "https://youtu.be/OQzQFxocLLg"]]],
+      [["드퀘르벵(건초염)", "De Quervain’s tendinitis"], [
+       ["드퀘르벵(건초염)", "De Quervain’s tendinitis", "https://youtu.be/Uu2-Gh-LNAw"]]],
+      [["방아쇠수지", "Trigger finger"], [
+       ["방아쇠수지", "Trigger finger", "https://youtu.be/uAf109yMr9M"]]],
+      [["손저림", "Tingling hands"], [
+       ["손저림의 대표 원인 3가지", "3 common causes of tingling hands", "https://youtu.be/n8YYrprtrRs"],
+       ["손과 팔이 저린 여러 원인", "Why hands and arms tingle", "https://youtu.be/O_WePXtJCew"],
+       ["저리고 아픈 손, 어떤 질환일까?", "Tingling, painful hands: what is it?", "https://youtu.be/0oapsnSPN18"]]]] }] },
+    { id: "knee", 이름: ["무릎", "Knee"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["무릎 운동", "Exercises"], [
+       ["무릎 건강을 위한 운동", "Exercises for healthy knees", "https://youtu.be/DwfmZpw2ewI"],
+       ["앞쪽 무릎통증 운동 6가지", "6 exercises for pain at the front of the knee", "https://youtu.be/EPkB7MTCAf8"],
+       ["무릎 앞쪽이 아플 때 운동법", "Exercises when the front of your knee hurts", "https://youtu.be/viPMIQEr5oY"],
+       ["앞무릎 통증 운동(슬개대퇴 통증 증후군)", "Exercises for patellofemoral pain", "https://youtu.be/RIpUARzy0gY"],
+       ["무릎관절염 운동, 해도 될까?", "Should you exercise with knee arthritis?", "https://youtu.be/IzeSjmz3U4Q"],
+       ["걷기 운동은 관절에 좋을까?", "Is walking good for your joints?", "https://youtu.be/F6ig_J3X6Sw"]]],
+      [["퇴행성관절염", "Osteoarthritis"], [
+       ["퇴행성 무릎관절염의 치료", "Treating knee osteoarthritis", "https://youtu.be/IUSNxIWhABw"],
+       ["무릎관절염 초기에 지킬 5가지", "5 things to do in early arthritis", "https://youtu.be/fgkOotezCyM"],
+       ["퇴행성관절염은 막을 수 있을까?", "Can osteoarthritis be prevented?", "https://youtu.be/042FvRvoUbw"],
+       ["무릎 연골, 한 번 손상되면 끝일까?", "Is damaged cartilage gone for good?", "https://youtu.be/u-W9PkWMhzc"],
+       ["연골 재생치료는 효과가 있을까?", "Does cartilage treatment work?", "https://youtu.be/XLcN4HTGik8"],
+       ["무릎관절염이 있어도 골프 즐기기", "Enjoying golf with knee arthritis", "https://youtu.be/glyAaA5Fhpo"]]],
+      [["주사·줄기세포", "Injections and stem cells"], [
+       ["무릎 주사치료의 종류", "Types of knee injections", "https://youtu.be/OYX8MP1jWuo"],
+       ["무릎 주사, 알고 맞으세요", "Know your knee injection", "https://youtu.be/MJTshjK-VHs"],
+       ["무릎관절염 줄기세포주사", "Stem cell injection for knee arthritis", "https://youtu.be/fvKeUSQFTvI"],
+       ["줄기세포주사는 안전할까?", "Are stem cell injections safe?", "https://youtu.be/6SlAKYm8FEU"],
+       ["줄기세포주사와 카티스템의 차이", "Stem cell injection or Cartistem?", "https://youtu.be/l1_B5HMBeBg"]]],
+      [["반월상연골판", "Meniscus"], [
+       ["반월상연골판 파열과 치료법", "Meniscus tears and treatment", "https://youtu.be/L6UpOAWJP7g"],
+       ["연골판 파열, 수술이 필요한 경우", "When a meniscus tear needs surgery", "https://youtu.be/NLo8jMaUd2A"],
+       ["무릎이 안 펴지고 안 굽혀질 때", "When your knee locks", "https://youtu.be/RNzomV_VXLo"]]],
+      [["오다리", "Bow legs"], [
+       ["오다리인데 달리기를 해도 될까?", "Can I run with bow legs?", "https://youtu.be/dDGbVCHJIiE"],
+       ["오다리라면 피해야 할 자세", "Postures to avoid with bow legs", "https://youtu.be/-N8bSgKv5iI"],
+       ["통증 없는 오다리, 관절염이 생길까?", "Do painless bow legs lead to arthritis?", "https://youtu.be/cnyzls4XzAw"]]],
+      [["무릎통증 원인", "Causes of knee pain"], [
+       ["부위별 무릎통증 원인", "Causes by location", "https://youtu.be/4g8siHhDdVU"],
+       ["무릎이 계속 붓고 아픈 이유", "Why your knee keeps swelling", "https://youtu.be/dBHllX0FoDQ"],
+       ["무릎에 물이 찼을 때", "Fluid in the knee", "https://youtu.be/1wNKTlb04dc"],
+       ["무릎 뒤쪽 통증", "Pain at the back of the knee", "https://youtu.be/Fkw7QyAxmPg"],
+       ["초보 러너의 앞쪽 무릎통증", "Front knee pain in new runners", "https://youtu.be/QcNNqwcKFLI"],
+       ["운동 후 무릎이 갑자기 아픈 이유", "Sudden knee pain after exercise", "https://youtu.be/hmBSoCOma-w"],
+       ["엑스레이는 정상인데 무릎이 아픈 이유", "Knee pain with a normal X-ray", "https://youtu.be/-HqRJ5YIwRE"],
+       ["다친 적 없는 스트레스 골절", "Stress fracture without an injury", "https://youtu.be/snu3a9jxOII"],
+       ["무릎에서 나는 뚝뚝 소리", "Clicking sounds in the knee", "https://youtu.be/RGA-q-vgDJI"],
+       ["무릎 궁금증 10가지", "10 questions about the knee", "https://youtu.be/IRzt80t-5Ng"]]]] }] },
+    { id: "ankle", 이름: ["발목", "Ankle"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["발목 염좌·불안정증", "Ankle sprain and instability"], [
+       ["발목을 삐었을 때 응급처치", "First aid for a sprained ankle", "https://youtu.be/xF6trGKp5cM"],
+       ["발목 강화 운동", "Ankle strengthening exercises", "https://youtu.be/3VHOVep8KAk"],
+       ["발목불안정증 증상", "Symptoms of ankle instability", "https://youtu.be/DOflT_RfEX0"],
+       ["만성 발목불안정증", "Chronic ankle instability", "https://youtu.be/fwKkJevQ0tQ"]]],
+      [["아킬레스건", "Achilles tendon"], [
+       ["아킬레스건의 비밀", "About the Achilles tendon", "https://youtu.be/i6arkUg26Pk"],
+       ["아킬레스건 통증과 감염", "Achilles pain and infection", "https://youtu.be/ZBNpbk-6na4"],
+       ["아킬레스건 파열을 조심해야 하는 이유", "Why to guard against an Achilles tear", "https://youtu.be/FqSfYkGdR3g"]]],
+      [["발목 관절염", "Ankle arthritis"], [
+       ["발목 관절염 치료", "Treating ankle arthritis", "https://youtu.be/mqZ-fJJzox0"]]]] }] },
+    { id: "toe", 이름: ["발·발가락", "Foot and toes"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["족저근막염·발바닥 통증", "Plantar fasciitis and sole pain"], [
+       ["하루 5분 족저근막염 스트레칭", "5-minute stretches for plantar fasciitis", "https://youtu.be/-mIg2yIPcIU"],
+       ["족저근막염 제대로 알기 1편", "Plantar fasciitis, part 1", "https://youtu.be/9Br1wfb9MHc"],
+       ["아침에 발바닥이 아프다면", "If your sole hurts in the morning", "https://youtu.be/PMTVSw2UTzQ"],
+       ["족저근막염 PRP 주사", "PRP injection for plantar fasciitis", "https://youtu.be/tz0kkz4oz4Y"],
+       ["족부 PRP 치료", "PRP treatment for the foot", "https://youtu.be/AIiYBnuKrwc"],
+       ["발바닥 앞쪽 통증(중족골통)", "Pain at the ball of the foot", "https://youtu.be/reFg3tCNrO8"]]],
+      [["발등·발가락 통증", "Top of the foot and toe pain"], [
+       ["발등이 붓고 아픈 이유", "Why the top of your foot swells and hurts", "https://youtu.be/OszdrLDD4SE"],
+       ["발가락 저림과 지간신경종", "Toe tingling and Morton’s neuroma", "https://youtu.be/IgWezubxU1E"],
+       ["뮐러바이스증후군", "Mueller-Weiss syndrome", "https://youtu.be/SoJ-DKj6Lpw"]]],
+      [["무지외반증", "Bunion"], [
+       ["무지외반증", "Bunions", "https://youtu.be/_hKkMTDCAhI"],
+       ["무지외반증 증상", "Symptoms of a bunion", "https://youtu.be/dR26fp7UAwQ"]]],
+      [["발톱 질환", "Toenail problems"], [
+       ["발톱 질환: 무좀과 내성발톱", "Fungal and ingrown toenails", "https://youtu.be/3S79KrgklxU"],
+       ["조갑주위염(발톱 주위 염증)", "Infection around the toenail", "https://youtu.be/Xjsz24yZXO8"],
+       ["내성발톱을 계속 파내고 있다면", "If you keep digging out an ingrown nail", "https://youtu.be/2_BzqtQy7TM"]]],
+      [["통풍", "Gout"], [
+       ["통풍과 예방법", "Gout and how to prevent it", "https://youtu.be/2SEPKni8Fr4"]]],
+      [["신발 고르기", "Choosing shoes"], [
+       ["발 건강과 신발 고르기", "Foot health and choosing shoes", "https://youtu.be/9JkaKuM44UI"]]]] }] },
+    { id: "etc", 이름: ["그 밖의 영상", "Other videos"], 묶음: [
+     { 곳: ["", ""], 질환: [
+      [["고관절·사타구니", "Hip and groin"], [
+       ["대퇴골두무혈성괴사", "Avascular necrosis of the hip", "https://youtu.be/_V_ntLz-kWA"],
+       ["계속되는 사타구니 통증", "Lasting groin pain", "https://youtu.be/ntN9WZndD9I"]]],
+      [["다리 혈관", "Leg blood vessels"], [
+       ["하지정맥류", "Varicose veins", "https://youtu.be/2pnn3ZfsREc"],
+       ["다리통증과 저림, 혈관 문제일 수도", "Leg pain may come from blood vessels", "https://youtu.be/OhWlWOsxTLg"],
+       ["못 걷는 이유가 동맥 때문일 때", "When artery disease makes walking hard", "https://youtu.be/K5sYX4rAbyw"]]],
+      [["근감소증·비만·당뇨", "Muscle loss, obesity and diabetes"], [
+       ["근감소증 검사와 진단", "Testing for muscle loss", "https://youtu.be/paG6YCyKaLE"],
+       ["근육이 빠지는 이유", "Why muscles shrink", "https://youtu.be/TLdhM2u7QX8"],
+       ["중장년 비만과 다이어트", "Obesity and dieting in middle age", "https://youtu.be/F4RlKh4pa6U"],
+       ["비만의 관리와 치료", "Managing and treating obesity", "https://youtu.be/cASRVjy-sFE"],
+       ["당뇨에 관한 모든 것", "All about diabetes", "https://youtu.be/ARVx3qN8Cg0"]]],
+      [["낙상·골절", "Falls and fractures"], [
+       ["겨울철 낙상 골절", "Winter falls and fractures", "https://youtu.be/9tqaUpKvAsE"],
+       ["겨울철 대중교통 낙상", "Winter falls on public transport", "https://youtu.be/ITevdN5a5Pg"]]],
+      [["검사·주사·찜질", "Tests, injections, hot and cold packs"], [
+       ["X-ray, CT, 초음파, MRI 비교", "X-ray, CT, ultrasound and MRI compared", "https://youtu.be/dMVrVRYn3ZM"],
+       ["영상검사 때 궁금했던 점", "Common questions about scans", "https://youtu.be/pfp-VtnlIeQ"],
+       ["정형외과 주사치료", "Orthopaedic injections", "https://youtu.be/T1-TggVGSbU"],
+       ["냉찜질과 온찜질", "Cold pack or hot pack?", "https://youtu.be/iBjCdMKxDpY"],
+       ["힘줄과 인대의 차이 (상)", "Tendon or ligament? Part 1", "https://youtu.be/YKi2ApCm8Wc"],
+       ["힘줄과 인대의 차이 (하)", "Tendon or ligament? Part 2", "https://youtu.be/oSMFuXUb080"]]]] }] }
   ],
   그밖의영상: [["하지정맥류", "https://youtu.be/2pnn3ZfsREc", "vein"]],
   // 앱 안에서 바로 읽는 안내문입니다. 모든 문장은 ["한국어", "영어"] 한 쌍입니다.
@@ -620,14 +904,14 @@ const 영어 = {
 @font-face{font-family:P;font-weight:400 500;font-display:swap;src:url(font/m.woff2) format("woff2")}
 @font-face{font-family:P;font-weight:600 900;font-display:swap;src:url(font/b.woff2) format("woff2")}
 :root{--ink:#101b36;--sub:#4a5775;--brand:#0a5cb0;--deep:#084a82;--glow:#6cb8f2;--tint:#e0effc;--rim:#a6cdec;--line:#d5deee;--bg:#f4f7fc;--gold:#f2b63d;--f:#0b66c0;--f2:#1f80da;--on:#fff}
-/* 메뉴 색은 아래 탭 순서대로 홈 파랑, 수술 후 재활영상 초록, 수술재활 도전 분홍, 재활게임 주황, 비수술 재활 보라, FAQ 짙은 회색(펄), 문의·전화 청록. 탭에 없는 화면은 진료시간 금색(펄), 오시는 길 주황, 서류 발급 은색(펄). 파랑은 첫 화면에만, 빨강은 주의 문구와 빨리 오셔야 할 때에만 씀. 다른 메뉴로 옮겨 가는 버튼은 갈 곳의 색을 띱니다.
+/* 메뉴 색은 아래 탭 순서대로 홈 파랑, 수술 후 재활 초록·분홍 반반(그 안의 영상은 초록, 도전은 분홍), 재활게임 주황, 비수술 재활 보라, FAQ 짙은 회색(펄), 문의·전화 청록. 탭에 없는 화면은 진료시간 금색(펄), 오시는 길 주황, 서류 발급 은색(펄). 파랑은 첫 화면에만, 빨강은 주의 문구와 빨리 오셔야 할 때에만 씀. 다른 메뉴로 옮겨 가는 버튼은 갈 곳의 색을 띱니다.
    brand 글자색, f·f2 채움색, deep 버튼 옆면, glow 밝은 빛, tint 연한 바탕, rim 연한 버튼 옆면, on 채움색 위의 글자색 */
 [data-sec=doctor],a[href="#doctor"]{--brand:#6f5210;--f:#c9a24a;--f2:#e0c073;--deep:#8a6a1f;--glow:#fff0c4;--tint:#f1e5c6;--rim:#cdb67c;--on:#241a00}
 [data-sec=warn],a[href="#guide/warn"]{--brand:#b3261e;--f:#b3261e;--f2:#cc3a30;--deep:#7a120d;--glow:#ec8078;--tint:#fde9e7;--rim:#ebb9b4;--on:#fff}
 [data-sec=visit],a[href="#visit"],a[href="#floor"]{--brand:#b34700;--f:#c24e00;--f2:#cf5c0c;--deep:#7d3200;--glow:#f08a3c;--tint:#fdebdc;--rim:#efc3a0;--on:#fff}
 [data-sec=video],a[href^="#video"],a[href^="#guide/"]:not([href="#guide/warn"]){--brand:#17693f;--f:#17693f;--f2:#217e4e;--deep:#0c4226;--glow:#4fae7a;--tint:#e0f1e7;--rim:#a9cfb8;--on:#fff}
-[data-sec=rehab],a[href^="#rehab"]{--brand:#a81e5f;--f:#bd2a6c;--f2:#d2447f;--deep:#741040;--glow:#f59cc0;--tint:#fde8f0;--rim:#efb6cd;--on:#fff}
-[data-sec=care],a[href="#care"]{--brand:#6c2fa0;--f:#6c2fa0;--f2:#8545bd;--deep:#421866;--glow:#bb86e6;--tint:#f1e7fa;--rim:#d0b6e6;--on:#fff}
+[data-sec=rehab],[data-sec=op],a[href="#op"],a[href^="#rehab"]{--brand:#a81e5f;--f:#bd2a6c;--f2:#d2447f;--deep:#741040;--glow:#f59cc0;--tint:#fde8f0;--rim:#efb6cd;--on:#fff}
+[data-sec=care],a[href^="#care"]{--brand:#6c2fa0;--f:#6c2fa0;--f2:#8545bd;--deep:#421866;--glow:#bb86e6;--tint:#f1e7fa;--rim:#d0b6e6;--on:#fff}
 [data-sec=paper],a[href="#paper"]{--brand:#5c6575;--f:#c0c6d0;--f2:#dde1e7;--deep:#8b93a1;--glow:#fff;--tint:#eceef2;--rim:#c9ced7;--on:#1d222b}
 [data-sec=faq],a[href="#faq"]{--brand:#2b2f37;--f:#454a54;--f2:#666c78;--deep:#24272d;--glow:#a7adb9;--tint:#e9ebef;--rim:#c2c7d0;--on:#fff}
 [data-sec=contact],a[href="#contact"]{--brand:#0b6670;--f:#0b7480;--f2:#128b98;--deep:#06464e;--glow:#5fc4cd;--tint:#dcf1f3;--rim:#a5d2d6;--on:#fff}
@@ -709,7 +993,7 @@ form.bar{margin:22px 0 0}.bar svg,.find svg{width:24px;height:24px;flex:none;col
 .res small{display:block;font-weight:400;font-size:15px;color:var(--sub)}.res span:first-child{min-width:0;overflow-wrap:anywhere}mark{background:#ffe08a;color:inherit;border-radius:4px;padding:0 1px}
 @keyframes hit{0%,60%{background:#ffe08a}}.hit{animation:hit 2.6s;border-radius:10px}
 .links .btn[href^="#"]{--edge:var(--deep);background:linear-gradient(var(--f2),var(--f));color:var(--on)}
-[data-sec=video] .links .btn[href^="#video"],[data-sec=rehab] .links .btn[href^="#rehab"]{--edge:var(--rim);background:linear-gradient(#fff,var(--tint));color:var(--brand)}
+[data-sec=video] .links .btn[href^="#video"],[data-sec=rehab] .links .btn[href^="#rehab"],[data-sec=care] .links .btn[href^="#care"]{--edge:var(--rim);background:linear-gradient(#fff,var(--tint));color:var(--brand)}
 /* ===== 메뉴 묶음 ===== */
 .panel{margin:28px -8px 0;padding:18px 16px 18px;border-radius:20px;background:var(--tint)}.panel h2{margin:0 0 12px}
 .panel.warm{background:#f6ecd6}.panel.warm a.row{--edge:#d6c5a0}
@@ -760,9 +1044,9 @@ a.row,summary,.copy{border-color:#e0e8f5;border-radius:16px}
 .floors{border:0;display:grid;gap:12px;margin-top:22px!important}.floors .doc{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:16px;border:1px solid #e0e8f5;border-radius:18px;background:#fff}.floors b{font-size:22px;color:var(--brand);text-align:center}.floors p{text-wrap:pretty;margin:0;color:var(--ink)}
 nav{box-shadow:0 -8px 24px -10px #0b1f4d33}nav a{grid-template-rows:26px auto;gap:1px;padding:6px 12px 5px;min-height:58px;line-height:1.3}nav svg{width:25px;height:25px;stroke-width:1.9}
 nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#fff}
-/* 아래 탭: 탭마다 배경을 메뉴 색으로 칠하고 아이콘과 이름은 흰색. 흰 글자가 잘 보이도록 금색·노랑·은색은 조금 진하게 씁니다. 이 앱의 중심인 수술재활 도전과 수술 후 재활영상은 늘 더 크고 금색 테두리가 있습니다. 지금 보는 탭은 흰 테와 남색 테를 두릅니다. */
+/* 아래 탭: 탭마다 배경을 메뉴 색으로 칠하고 아이콘과 이름은 흰색. 흰 글자가 잘 보이도록 금색·노랑·은색은 조금 진하게 씁니다. 이 앱의 중심인 수술 후 재활은 늘 더 크고 금색 테두리가 있습니다. 지금 보는 탭은 흰 테와 남색 테를 두릅니다. */
 nav a{--tab:#0a5cb0;background:var(--tab);color:#fff;font-weight:700}nav a svg{color:#fff}
-nav a[href="#rehab"]{--tab:#bd2a6c}nav a[href="#care"]{--tab:#6c2fa0}nav a[href="#game"]{--tab:#c24e00}nav a[href="#video"]{--tab:#17693f}nav a[href="#contact"]{--tab:#0b7480}nav a[href="#faq"]{--tab:#454a54}
+nav a[href="#op"]{--tab:#a81e5f}nav a[href="#care"]{--tab:#6c2fa0}nav a[href="#game"]{--tab:#c24e00}nav a[href="#contact"]{--tab:#0b7480}nav a[href="#faq"]{--tab:#454a54}
 .party{width:min(92vw,400px);max-height:92dvh;overflow:auto;padding:30px 22px 26px;border:0;border-radius:28px;background:#fff;color:inherit;text-align:center;box-shadow:0 24px 60px #0b1f4d66;animation:party .45s cubic-bezier(.2,1.5,.4,1)}.party::backdrop{background:#0b1f4d99}.ask-exit{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0b1f4d99}@keyframes party{from{transform:scale(.7);opacity:0}}
 .party>*{position:relative}.party strong{display:block;font-size:76px;line-height:1;font-weight:800;color:var(--brand)}.party em{display:block;font-style:normal;font-size:18px;color:var(--sub)}.party h2{margin:16px 0 4px;font-size:25px;line-height:1.3;text-wrap:balance}.party p{margin:0}.party .btn{margin-top:14px}.goalbox{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:12px;border-radius:18px;background:var(--tint);text-align:left;line-height:1.4}.goalbox img{width:104px;height:auto;flex:none;border-radius:12px;background:#dff0fb}.goalbox b,.goalbox small{display:block}.goalbox b{font-size:20px;color:var(--brand)}
 .party .bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bits i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:bit 2.2s ease-in both}@keyframes bit{to{transform:translateY(620px) rotate(560deg);opacity:0}}@media(prefers-reduced-motion:reduce){.party{animation:none}.bits{display:none}}
@@ -771,15 +1055,18 @@ nav a[href="#rehab"]{--tab:#bd2a6c}nav a[href="#care"]{--tab:#6c2fa0}nav a[href=
 .stage{position:sticky;top:0;z-index:5;margin:10px -20px 0;padding:12px 20px;background:var(--bg);box-shadow:0 10px 12px -12px #0b1f4d4d}.view{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 20px -10px #0b1f4d66}.view>svg{display:block;width:100%;height:auto;stroke:none;stroke-width:1}.room{position:relative;aspect-ratio:7/6;max-height:44vh;width:100%;overflow:hidden;background:#cfe6f3}.room>svg{display:block;width:100%;height:100%;stroke:none;stroke-width:1}.room canvas{display:block;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:-4px}.tools{position:absolute;right:10px;bottom:14px;left:10px;display:flex;gap:8px}.tools .btn{width:46px;min-height:44px;padding:0;border-radius:22px;font-size:20px;background:#ffffffe0}.tools .btn:nth-child(3){margin-left:auto}.big3d{position:fixed;inset:0;z-index:90;background:#cfe6f3}.big3d .room{aspect-ratio:auto;max-height:none;height:100%}.big3d .tools{right:16px;left:16px;bottom:calc(22px + env(safe-area-inset-bottom))}.big3d .tools .btn{width:56px;min-height:54px;border-radius:28px;font-size:24px}
 .view{touch-action:none}.yards,.tools{pointer-events:none}.yards .btn,.tools .btn{pointer-events:auto}
 .yards{position:absolute;left:10px;top:10px;display:flex;gap:8px}.yards .btn{width:auto;min-height:44px;padding:4px 14px;font-size:16px;border-radius:22px}
-.hint b{color:var(--brand);font-size:20px}.hint{margin:12px 0 0;line-height:1.4;min-height:48px;display:grid;align-items:center}
+.hint:has(.btn){grid-template-columns:minmax(0,1fr) auto;gap:12px}.hint .btn small{display:block;color:inherit;font-size:13px;font-weight:600}.big .hint .btn small{font-size:15px}.big .hint:has(.btn){grid-template-columns:minmax(0,1fr)}.big .hint .btn{width:100%}.hint .btn{width:auto;line-height:1.25;min-height:44px;padding:0 14px;font-size:16px;white-space:nowrap}.hint{margin:12px 0 0;line-height:1.4;min-height:48px;display:grid;align-items:center}
 .purse{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;align-items:end;margin-top:18px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 8px 20px -10px #0b1f4d38}.purse small{display:block;font-size:13px;color:var(--sub);white-space:nowrap}.purse strong{font-size:32px;line-height:1.1;color:var(--brand)}.purse b{font-size:19px}.game .chips{margin-top:22px}
 .shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:20px}.shop .tile{display:flex;flex-direction:column;align-items:center;padding:14px 8px;font:inherit;font-weight:700;color:inherit;line-height:1.35}.shop .tile img{width:100%;height:auto;margin:0 0 8px;border-radius:12px;background:#dff0fb;mix-blend-mode:normal}.shop .tile b{color:var(--brand);font-size:18px}.shop .tile small{font-size:14px}.shop .tile .need1{max-width:100%;overflow-wrap:anywhere;margin-top:4px;padding:2px 6px;border-radius:9px;background:#e9edf3;color:#44506a;font-weight:700}.shop .tile span{max-width:100%;overflow-wrap:anywhere}.shop .have{background:#eef1f5;box-shadow:none;transform:none;cursor:default;position:relative}.shop .have>*{opacity:.42}.shop .have>b{opacity:1}.shop .have>span{text-decoration:line-through;text-decoration-thickness:2px}.shop .have::after{content:"";position:absolute;left:8%;right:8%;top:38%;height:4px;border-radius:2px;background:var(--brand)}.ask-buy img{width:min(210px,60%);height:auto;border-radius:18px;background:#dff0fb}.ask-buy p b{color:var(--brand);font-size:20px}
 .backup{display:grid;gap:14px;margin-top:14px}.backup input{width:100%;min-width:0;min-height:56px;padding:8px 14px;border:1px solid #b9c6dc;border-radius:12px;font:inherit;background:#fff}
 .big .stage{position:static}.big .purse{grid-template-columns:1fr 1fr}
+/* 수술 후·비수술 재활에 들어가면 나오는 큰 버튼 두 개 */
+.two{display:grid;gap:18px;margin-top:22px}.two .main{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 18px;padding:26px 50px 26px 22px;border-radius:22px;line-height:1.4}.two svg{grid-row:span 2;width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.two b{display:block;font-size:24px;line-height:1.3}.big .two .main{gap:0 12px;padding:22px 34px 22px 14px}.big .two .main::after{right:12px}.big .two svg{width:40px;height:40px}.big .two b{font-size:25px}
+.care-v{margin-top:6px}.care-v .list{grid-template-columns:minmax(0,1fr)}.big .care-v details>.list{padding-left:0}.care-v summary>span{min-width:0;overflow-wrap:anywhere}.big .care-v summary{padding-inline:14px}.big .care-v summary small{padding:0 6px}.big .care-v a.row{display:block}.big .care-v a.row span{display:block;text-align:left}.care-v details>.list{margin:16px 0 10px;padding-left:12px}.care-v summary small{margin-left:auto;padding:0 10px 0 8px;color:var(--brand);font-size:16px;font-weight:700;white-space:nowrap}.care-v a.row span:last-child{color:var(--brand)}
 /* 탭이 여섯 개라 이름을 두 줄로 씁니다. 밀지 않아도 한 화면에 다 보입니다. */
 nav a{flex:1 1 0;min-width:max-content;padding-inline:2px;letter-spacing:-.04em;line-height:1.15;text-align:center}html:lang(en) nav a{font-size:14px}nav a span{display:grid;place-items:center;min-height:2.3em}
 nav a[aria-current]{background:var(--tab);color:#fff;font-weight:800;box-shadow:inset 0 0 0 2.5px #fff,0 0 0 2.5px #0b1f4d}nav a[aria-current] svg{fill:none;stroke-width:2.6}
-html.big nav a:not(#x){font-size:17px}html:lang(en) nav a:not(#x){font-size:13.5px}@media(max-width:375px){html nav a:not(#x){font-size:14.5px}html.big nav a:not(#x){font-size:15.5px}html:lang(en) nav a:not(#x){font-size:12px}}@media(max-width:345px){html nav a:not(#x){font-size:13px}html.big nav a:not(#x){font-size:13.5px}html:lang(en) nav a:not(#x){font-size:10.5px}}nav{align-items:flex-end;gap:3px;z-index:20}#toast{z-index:30}nav a:is([href="#rehab"],[href="#video"]){flex-grow:1.3;min-height:92px;border:4px solid var(--gold);border-radius:18px;font-weight:800;box-shadow:0 -4px 14px -4px #0b1f4d66}nav a[href="#rehab"]{background:linear-gradient(#d2447f,#a81e5f)}nav a[href="#video"]{background:linear-gradient(#2a8a57,#115233)}nav a:is([href="#rehab"],[href="#video"]) svg{width:31px;height:31px;stroke-width:2.5}nav a:is([href="#rehab"],[href="#video"])[aria-current]{box-shadow:inset 0 0 0 2.5px #fff,0 0 0 2.5px #0b1f4d}
+html.big nav a:not(#x){font-size:17px}html:lang(en) nav a:not(#x){font-size:13.5px}@media(max-width:375px){html nav a:not(#x){font-size:14.5px}html.big nav a:not(#x){font-size:15.5px}html:lang(en) nav a:not(#x){font-size:12px}}@media(max-width:345px){html nav a:not(#x){font-size:13px}html.big nav a:not(#x){font-size:13.5px}html:lang(en) nav a:not(#x){font-size:10.5px}}nav{align-items:flex-end;gap:3px;z-index:20}#toast{z-index:30}nav a[href="#op"]{flex-grow:1.5;min-height:92px;border:4px solid var(--gold);border-radius:18px;font-weight:800;box-shadow:0 -4px 14px -4px #0b1f4d66}nav a[href="#op"]{background:linear-gradient(105deg,#17693f 49.5%,#b5255f 50.5%)}nav a[href="#op"] svg{width:31px;height:31px;stroke-width:2.5}nav a[href="#op"][aria-current]{box-shadow:inset 0 0 0 2.5px #fff,0 0 0 2.5px #0b1f4d}
 .quick .tile{background:#fff}.quick .tile[href^="#"]{background:var(--tint);--edge:var(--rim)}.quick .tile[href="#doctor"]{background:linear-gradient(118deg,#dfc786,#f6ebc8 48%,#d9be78);--edge:#b3934a}
 #k0{background:var(--tint);border:0;padding-bottom:18px}
 /* ===== 재활 기록 ===== */
@@ -829,6 +1116,14 @@ div.how{padding:14px 16px;border-radius:18px;background:#fff}.how h3{margin:0 0 
 /* 옆으로 누인 일반 휴대폰: 집 그림이 화면 위에 붙어 있으면 상점이 안 보이므로 함께 밀려 올라가게 합니다. */
 @media(max-height:479px) and (orientation:landscape){.game>.stage{position:static}}
 /* 재활게임에서만: 아래 탭을 쓸어내리면 살짝만 남고, 쓸어올리거나 누르면 돌아옵니다. */
+/* 물건을 모두 모았을 때: 밤하늘 폭죽과 축하 편지 */
+.ending{background:#0a1233;color:#fff;overflow:hidden}.ending>*{position:absolute;inset:0}.ending .room{width:100%;height:100%;max-height:none;aspect-ratio:auto;background:none}.ending .room canvas{pointer-events:none}
+.ending .dusk{background:linear-gradient(#081030e0,#0a143880 45%,#0a14386b 65%,#081030cc);transition:background-color 1.2s}.ending.rolling .dusk{background-color:#08103099}.ending p{color:#fff}.ending .fire{width:100%;height:100%;pointer-events:none}
+.ending .won{display:grid;place-content:center;padding:24px;text-align:center;transition:opacity .8s;animation:party .7s cubic-bezier(.2,1.5,.4,1)}.ending .won b{font-size:clamp(34px,10vw,60px);line-height:1.2;color:#ffd76a;word-break:keep-all;text-shadow:0 3px 18px #000c}.ending .won span{margin-top:12px;font-size:22px;font-weight:700;text-shadow:0 2px 10px #000c}.ending.rolling .won{opacity:0}
+.ending .mail{display:flex;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transform:translateY(60px);transition:opacity .9s,transform .9s ease-out}.ending.rolling .mail{visibility:visible;opacity:1;transform:none}
+.ending .mail>div{width:min(100%,520px);margin:auto}.ending .paper{padding:30px 24px 26px;outline:0;border-radius:14px;background:#fffaf0;box-shadow:0 20px 50px #000a}.ending .paper p{margin:0 0 18px;color:#2b2a33;font-size:20px;line-height:1.75;word-break:keep-all}.ending .paper p:last-child{margin:26px 0 0;text-align:right;font-weight:700}.ending .mail .btn{margin-top:14px}.ending .paper{cursor:pointer}.ending .redo{display:none;place-items:center;padding:20px;overflow:auto}.ending.asking .redo{display:grid}.ending.asking .mail{display:none}.ending .redo .party{max-height:none;box-sizing:border-box;width:min(100%,400px);color:#1b2338}.ending .redo .btn{margin-top:12px}.ending .redo .btn b,.ending .redo .btn small{display:block;color:inherit}.ending .redo .btn b{font-size:20px}.ending .redo .btn small{font-size:16px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.ending .mail,.ending .won{transition:none;animation:none}}
+.ending>.shut{width:auto;inset:calc(14px + env(safe-area-inset-top)) 14px auto auto;z-index:2;min-height:44px;padding:0 18px;border-radius:22px}.ending.rolling>.shut{display:none}.again{margin-top:16px}
 #tuck{display:none}
 [data-sec="game"] #tuck{display:grid;place-items:center;position:fixed;z-index:20;left:50%;bottom:calc(var(--navh,110px) - 1px);width:92px;height:30px;margin:0 0 0 -46px;padding:0;border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0;background:#fff;color:#c24e00;box-shadow:0 -6px 12px -8px #0b1f4d55;touch-action:none}
 #tuck::before{content:"";position:absolute;inset:-12px -14px 0}#tuck svg{width:26px;height:26px;stroke-width:3;transition:transform .28s}
@@ -849,8 +1144,9 @@ let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
  "내 집 꾸미기":"Build my home","재활 100%를 채우면 포인트를 받아 집을 꾸밉니다.":"Reach 100% in rehab, earn points and build your home.","남은 포인트":"Points left","모은 포인트":"Earned","쓴 포인트":"Spent","꾸민 정도":"Home built","앞마당":"Front","뒷마당":"Back","왼쪽으로 돌리기":"Turn left","오른쪽으로 돌리기":"Turn right","작게":"Zoom out","크게":"Zoom in","화면 가득 보기":"Full screen","닫기":"Close","한 손가락으로 밀면 돌아갑니다. 보고 싶은 곳을 두 번 두드리거나 두 손가락으로 벌리면 커지고, 두 손가락으로 끌면 옮겨집니다.":"Slide with one finger to turn. Double-tap a spot or spread two fingers to zoom in on it. Drag with two fingers to move.","앞뒤 고르기":"Front or back view","취소":"Cancel","물건을 사면 자리를 찾아 저절로 놓입니다.":"Items you buy find their own spot.","이 창에서는 저장되지 않습니다":"This window can’t save","저장하지 못했습니다":"Could not save","포인트가 모자랍니다":"Not enough points","완료!":"is yours!",
- "포인트를 받았습니다":"points earned","아래 탭 내리기":"Lower the tabs","아래 탭 올리기":"Raise the tabs","아래 탭은 쓸어내리면 내려가고, 쓸어올리거나 누르면 돌아옵니다.":"Swipe the bottom tabs down to lower them. Swipe up or tap to bring them back.","첫 재활을 시작했습니다!":"You’ve started rehab!","그동안 한 재활의 포인트입니다!":"Points for the rehab you’ve done!","오늘 목표를 다 했습니다. 잘하셨습니다!":"Today’s goal is done. Well done!","지금 살 수 있습니다!":"You can buy it now!","집을 모두 완성했습니다!":"Your home is complete!","내 집 꾸미러 가기":"Build my home now","재활 계속하기":"Back to rehab","샀음":"Bought","확인":"OK","사면 되돌릴 수 없습니다.":"This can’t be undone.","사면 옛날 집으로 되돌릴 수 없습니다.":"You can’t go back to the old style.","한번 산 물건은 늘 집에 남고, 되돌리거나 치울 수 없습니다.":"Items you buy stay for good. They can’t be returned or removed.","포인트 규칙":"How points work","하루 60분보다 더 해도 포인트는 같습니다. 무리하지 마세요.":"Going over 60 minutes earns no extra points. Do not overdo it.","한번 받은 포인트는 날짜가 바뀌거나 분을 빼도 없어지지 않습니다.":"Points you have earned stay, even when the day changes or you take minutes off.","어깨, 무릎 등 모든 관절의 포인트를 합쳐서 씁니다.":"Points from every joint go into one total.",
+ "포인트를 받았습니다":"points earned","아래 탭 내리기":"Lower the tabs","아래 탭 올리기":"Raise the tabs","아래 탭은 쓸어내리면 내려가고, 쓸어올리거나 누르면 돌아옵니다.":"Swipe the bottom tabs down to lower them. Swipe up or tap to bring them back.","첫 재활을 시작했습니다!":"You’ve started rehab!","그동안 한 재활의 포인트입니다!":"Points for the rehab you’ve done!","오늘 목표를 다 했습니다. 잘하셨습니다!":"Today’s goal is done. Well done!","지금 살 수 있습니다!":"You can buy it now!","집을 모두 완성했습니다!":"Your home is complete!","내 집 꾸미러 가기":"Build my home now","재활 계속하기":"Back to rehab","샀음":"Bought","확인":"OK","게임을 초기화하기 전에는 되돌릴 수 없습니다.":"You can’t undo this unless you reset the game.","게임을 초기화하기 전에는 옛날 집으로 되돌릴 수 없습니다.":"You can’t go back to the old house unless you reset the game.","산 물건은 하나씩 되돌리거나 치울 수 없습니다. ‘게임 초기화’를 누르면 산 물건이 모두 없어지고 쓴 포인트가 모두 돌아옵니다.":"Items can’t be returned or removed one by one. “Reset game” clears everything you bought and gives back all the points you spent.","포인트 규칙":"How points work","하루 60분보다 더 해도 포인트는 같습니다. 무리하지 마세요.":"Going over 60 minutes earns no extra points. Do not overdo it.","한번 받은 포인트는 날짜가 바뀌거나 분을 빼도 없어지지 않습니다.":"Points you have earned stay, even when the day changes or you take minutes off.","어깨, 무릎 등 모든 관절의 포인트를 합쳐서 씁니다.":"Points from every joint go into one total.",
  "포인트 지키기":"Keep your points safe","포인트와 집은 이 휴대폰에만 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우기 전에 백업 코드를 복사해 두세요.":"Points and your home are saved only on this phone. Copy a backup code before you change phones or clear browsing data.","백업 코드 복사":"Copy backup code","백업 코드를 복사했습니다":"Backup code copied","백업 코드 붙여넣기":"Paste your backup code","불러오기":"Restore","불러왔습니다":"Restored","코드가 맞지 않습니다":"That code is not valid",
+ "수술 후 재활":"Post-op rehab","영상과 도전 중에서 골라 주세요.":"Choose videos or the challenge.","재활영상":"Rehab videos","재활 도전":"Rehab Challenge","운동 영상과 재활 안내문":"Exercise videos and rehab guides","오늘 한 운동을 기록하고 포인트를 받으세요":"Record today’s exercise and earn points","비수술 재활영상":"No-surgery videos","비수술 재활 도전":"No-surgery challenge","부위와 병에 따라 골라 보세요":"Sorted by body part and condition","병을 누르면 영상 목록이 나옵니다.":"Tap a condition to see its videos.",
  "비수술 재활":"No surgery","수술하지 않은 부위의 재활입니다.":"Rehab for joints that have not had surgery.","준비하고 있습니다. 나중에 엽니다.":"Coming later.","여기가 열리면 이곳에서 한 재활도 포인트로 모입니다.":"Once open, rehab you do here will also earn points.",
  "수술 후 재활, 매일 함께합니다":"Your rehab after surgery, day by day","부위를 고르고 오늘 운동을 기록하세요":"Choose a body part and log today’s exercises","어디를 재활하세요?":"What are you rehabbing?",
  "문의·전화":"Contact","재활에 대해 궁금한 점은 카카오톡이나 전화로 문의 주세요.":"For questions about your rehab, message us on KakaoTalk or call.","신세계서울병원 원무팀이 받습니다.":"Answered by the Shinsegae Seoul Hospital administration team.","도수치료실이 받습니다.":"Answered by the manual therapy room.","도수치료실":"Manual therapy room","전화 상담":"Call","전화로 문의하기":"Call about rehab","카카오톡 문의":"KakaoTalk","문의 남기기":"Leave a question","성함, 수술 날짜, 궁금한 점을 적어 주세요.":"Please write your name, surgery date and question.","대표전화":"Main number","진료 예약":"Appointments","카카오톡으로 문의하기":"Ask on KakaoTalk",
@@ -972,10 +1268,10 @@ const night=()=>c.골절입원전화?`<section class="night"><h2>${t("야간·�
 // 받은 날은 "knee-r": ["2026-12-20", …]로 따로 적습니다. 한번 적으면 지우지 않으므로 운동 기록을 빼거나 지워도 포인트는 남습니다.
 const G=c.꾸미기, things=G.물건.map(([id,set,name,cost,need])=>({id,set,name,cost,need})), thing=id=>things.find(x=>x.id===id); thing("f1").cost+=G.전체포인트-things.reduce((a,x)=>a+x.cost,0);
 let game={won:{},own:{},off:[],first:""}, yard="front", shelf="house";
-const cleanGame=v=>{const o={won:{},own:{},off:[],first:""}; if(!v||typeof v!=="object")return o; if(/^\d{4}-\d\d-\d\d$/.test(v.first))o.first=v.first;
+const cleanGame=v=>{const o={won:{},own:{},off:[],first:""}; if(!v||typeof v!=="object")return o; if(/^\d{4}-\d\d-\d\d$/.test(v.first))o.first=v.first; if(v.vid>0)o.vid=Math.min(1e6,Math.floor(v.vid)); // vid: 영상을 연 횟수
  for(const k in v.won||{})if(/^[a-z]+(-[rl])?$/.test(k)&&joint(k)&&Array.isArray(v.won[k]))o.won[k]=[...new Set(v.won[k].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)))].sort();
  for(const k in v.own||{})if(thing(k)&&+v.own[k]>=0)o.own[k]=+v.own[k];
- return o}; // 산 물건은 되돌리거나 치울 수 없습니다. off는 예전 저장 모양을 맞추려고 남겨 둔 빈 칸입니다.
+ return o}; // 산 물건은 하나씩 되돌릴 수 없고, 게임 초기화로 한꺼번에만 비웁니다. off는 예전 저장 모양을 맞추려고 남겨 둔 빈 칸입니다.
 // 저장이 막힌 창(사생활 보호 창 등)에서는 이 화면을 닫을 때까지 기억만 합니다. 산 물건이 도중에 사라지지 않습니다.
 let memOnly=false;
 const loadGame=()=>{if(memOnly)return; try{const v=localStorage.getItem("game"); if(v)game=cleanGame(JSON.parse(v))}catch{}};
@@ -984,18 +1280,18 @@ const saveGame=()=>{try{localStorage.setItem("game",JSON.stringify(game));memOnl
 const collect=()=>{loadGame(); const got=[]; let first=false; for(const d in log)for(const k in log[d]||{}){const j=joint(k); if(!j||d>dayOf()||!total(d,k))continue; if(!game.first){game.first=dayOf();first=true}
   if((two(j.id)?!/-[rl]$/.test(k):k!==j.id)||total(d,k)<R.하루목표분||game.won[k]?.includes(d))continue; (game.won[k]||=[]).push(d); got.push([k,d])}
  if(!first&&!got.length)return 0; saveGame(); try{navigator.storage?.persist?.()}catch{} setTimeout(()=>party(first,got),350); return 1};
-const earned=()=>Object.values(game.won).reduce((a,x)=>a+x.length,0)*G.백퍼센트포인트+(game.first?G.첫재활포인트:0), spent=()=>Object.values(game.own).reduce((a,x)=>a+x,0), purse=()=>Math.max(0,earned()-spent());
+const earned=()=>Object.values(game.won).reduce((a,x)=>a+x.length,0)*G.백퍼센트포인트+(game.first?G.첫재활포인트:0)+(game.vid||0)*G.영상포인트, spent=()=>Object.values(game.own).reduce((a,x)=>a+x,0), purse=()=>Math.max(0,earned()-spent());
 const P=n=>lang==="en"?`${n.toLocaleString("en")} pt${n===1?"":"s"}`:`${n.toLocaleString("en")}포인트`;
 // 백업 코드: 날짜를 세 글자로 줄여 담습니다.
-const pack=()=>"SSGH1."+btoa(JSON.stringify({w:Object.fromEntries(Object.entries(game.won).map(([k,l])=>[k,l.map(d=>(Date.parse(d)/864e5).toString(36).padStart(4,"0").slice(-4)).join("")])),o:game.own,f:game.off,b:game.first}));
-const unpack=x=>{x=x.replace(/\s/g,""); if(!x.startsWith("SSGH1."))throw 0; const v=JSON.parse(atob(x.slice(6))); return cleanGame({won:Object.fromEntries(Object.entries(v.w).map(([k,l])=>[k,(l.match(/.{4}/g)||[]).map(n=>new Date(parseInt(n,36)*864e5).toISOString().slice(0,10)).filter(d=>d<=dayOf())])),own:v.o,off:v.f,first:v.b})};
+const pack=()=>"SSGH1."+btoa(JSON.stringify({w:Object.fromEntries(Object.entries(game.won).map(([k,l])=>[k,l.map(d=>(Date.parse(d)/864e5).toString(36).padStart(4,"0").slice(-4)).join("")])),o:game.own,f:game.off,b:game.first,n:game.vid||0}));
+const unpack=x=>{x=x.replace(/\s/g,""); if(!x.startsWith("SSGH1."))throw 0; const v=JSON.parse(atob(x.slice(6))); return cleanGame({won:Object.fromEntries(Object.entries(v.w).map(([k,l])=>[k,(l.match(/.{4}/g)||[]).map(n=>new Date(parseInt(n,36)*864e5).toISOString().slice(0,10)).filter(d=>d<=dayOf())])),own:v.o,off:v.f,first:v.b,vid:v.n})};
 // 축하 팝업: 얼마를 왜 받았는지, 지금 무엇을 살 수 있는지 보여 줍니다.
 const party=(first,got)=>{document.querySelector(".party:not(.ask-buy)")?.remove(); const en=lang==="en", now=got.filter(x=>x[1]===dayOf()), old=got.length-now.length, sum=got.length*G.백퍼센트포인트+(first?G.첫재활포인트:0), today=Object.values(game.won).filter(l=>l.includes(dayOf())).length;
  const name=k=>(/-[rl]$/.test(k)?t(k.endsWith("r")?"우측":"좌측")+" ":"")+t(joint(k).이름), free=things.filter(x=>game.own[x.id]===undefined&&(!x.need||game.own[x.need]!==undefined)).sort((a,b)=>a.cost-b.cost), can=free.filter(x=>x.cost<=purse()).pop(), goal=can||free[0];
  const title=now.length?now.map(x=>name(x[0])).join(", ")+" 100%!":first&&!old?t("첫 재활을 시작했습니다!"):t("그동안 한 재활의 포인트입니다!");
  const say=now.length?(today>1?(en?`${today} joints at 100% today!`:`오늘 100%를 채운 관절이 ${today}곳입니다!`):t("오늘 목표를 다 했습니다. 잘하셨습니다!")):first&&!old?(en?`Reach 60 minutes to earn ${G.백퍼센트포인트} more.`:`60분을 채우면 ${G.백퍼센트포인트}포인트를 더 드립니다.`):en?`${old} day${old>1?"s":""} at 100% so far.`:`100% 채운 기록이 ${old}번 있습니다.`;
  const o=document.createElement("dialog"); o.className="party"; o.dataset.sec="game"; o.setAttribute("aria-labelledby","partyname");
- o.innerHTML=`<div class="bits" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${["#f2bd3e","#e8484f","#3fa35a","#3b8fd4","#a25bd0"][i%5]};animation-delay:${(i*.09%.9).toFixed(2)}s"></i>`).join("")}</div><strong>+${sum}</strong><em>${en&&sum===1?"point earned":t("포인트를 받았습니다")}</em><h2 id="partyname">${esc(title)}</h2><p>${say}</p>${goal?`<div class="goalbox"><img src="img/game/${goal.id}.webp" alt="" width="210" height="140"><span><small>${t("남은 포인트")} ${purse().toLocaleString("en")}</small><b>${esc(L(goal.name))}</b>${can?t("지금 살 수 있습니다!"):en?`${P(goal.cost-purse())} to go`:`${P(goal.cost-purse())}만 더 모으면 됩니다.`}</span></div>`:`<p><b>${t("집을 모두 완성했습니다!")}</b></p>`}<a class="btn solid" href="#game">${t("내 집 꾸미러 가기")}</a><button type="button" class="btn" data-shut>${t("재활 계속하기")}</button>`;
+ o.innerHTML=`<div class="bits" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${["#f2bd3e","#e8484f","#3fa35a","#3b8fd4","#a25bd0"][i%5]};animation-delay:${(i*.09%.9).toFixed(2)}s"></i>`).join("")}</div><strong>+${sum}</strong><em>${en&&sum===1?"point earned":t("포인트를 받았습니다")}</em><h2 id="partyname">${esc(title)}</h2><p>${say}</p>${goal?`<div class="goalbox"><img src="img/game/${goal.id}.webp" alt="" width="210" height="140"><span><b>${esc(L(goal.name))}</b>${can?t("지금 살 수 있습니다!"):en?`${P(goal.cost-purse())} to go`:`${P(goal.cost-purse())}만 더 모으면 됩니다.`}</span></div>`:`<p><b>${t("집을 모두 완성했습니다!")}</b></p>`}<a class="btn solid" href="#game">${t("내 집 꾸미러 가기")}</a><button type="button" class="btn" data-shut>${t("재활 계속하기")}</button>`;
  $("#toast").hidden=true; document.body.append(o); const shut=()=>{o.remove()}; o.addEventListener("close",shut); o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-shut]"))shut(); else if(e.target.closest("a"))setTimeout(shut,130)});
  try{o.showModal()}catch{o.setAttribute("open","")} o.querySelector("a").focus({preventScroll:true});
  if(feels("sound")&&audio?.state==="running")click(audio,"축하"); if(feels("buzz"))try{navigator.vibrate?.([60,60,60,60,140])}catch{}};
@@ -1056,7 +1352,7 @@ const scene=()=>{const back=yard==="back", has=id=>game.own[id]!==undefined, dra
 const mini=x=>`<img src="img/game/${x.id==="garage"&&game.own.modern!==undefined?"garage-modern":x.id}.webp" alt="" width="210" height="140" loading="lazy">`;
 // 물건을 누르면 살지 물어봅니다. 산 것만 집에 놓이므로, 다른 물건을 눌러도 집은 그대로입니다.
 const askBuy=x=>{document.querySelector(".ask-buy")?.remove(); const en=lang==="en", gap=x.cost-purse(), lack=x.need&&game.own[x.need]===undefined&&thing(x.need), days=Math.ceil(gap/G.백퍼센트포인트), can=!lack&&gap<=0;
- const say=lack?(en?`You need “${esc(L(lack.name))}” first.`:`‘${esc(L(lack.name))}’ 먼저 있어야 합니다.`):gap>0?(en?`${P(gap)} short. ${days.toLocaleString("en")} more time${days>1?"s":""} at 100%.`:`${P(gap)} 모자랍니다. 100% ${days.toLocaleString("en")}번이면 살 수 있습니다.`):t(x.id==="modern"?"사면 옛날 집으로 되돌릴 수 없습니다.":"사면 되돌릴 수 없습니다.")+(x.id==="modern"&&game.own.garage!==undefined?" "+t("차고도 공짜로 함께 모던하게 바뀝니다."):"");
+ const say=lack?(en?`You need “${esc(L(lack.name))}” first.`:`‘${esc(L(lack.name))}’ 먼저 있어야 합니다.`):gap>0?(en?`${P(gap)} short. ${days.toLocaleString("en")} more time${days>1?"s":""} at 100%.`:`${P(gap)} 모자랍니다. 100% ${days.toLocaleString("en")}번이면 살 수 있습니다.`):t(x.id==="modern"?"게임을 초기화하기 전에는 옛날 집으로 되돌릴 수 없습니다.":"게임을 초기화하기 전에는 되돌릴 수 없습니다.")+(x.id==="modern"&&game.own.garage!==undefined?" "+t("차고도 공짜로 함께 모던하게 바뀝니다."):"");
  const o=document.createElement("dialog"); o.className="party ask-buy"; o.dataset.sec="game"; o.setAttribute("aria-labelledby","buyname");
  o.innerHTML=`${mini(x)}<h2 id="buyname">${can?(en?`Buy ${esc(L(x.name))}?`:`${esc(L(x.name))}, 살까요?`):esc(L(x.name))}</h2><p>${t("남은 포인트")} <b>${purse().toLocaleString("en")}</b></p><p>${say}</p>${can?`<button type="button" class="btn solid" data-buy="${x.id}">${en?`Buy for ${P(x.cost)}`:`${P(x.cost)}로 사기`}</button>`:""}<button type="button" class="btn" data-shut>${t(can?"취소":"확인")}</button>`;
  document.body.append(o); o.addEventListener("close",()=>o.remove()); o.addEventListener("click",e=>{const b=e.target.closest("[data-buy]"); if(b){o.remove();buy(x)}else if(e.target===o||e.target.closest("[data-shut]")){o.remove();app.querySelector(`[data-pick="${x.id}"]`)?.focus({preventScroll:true})}});
@@ -1064,11 +1360,13 @@ const askBuy=x=>{document.querySelector(".ask-buy")?.remove(); const en=lang==="
 const buy=x=>{collect(); if(game.own[x.id]!==undefined)return; if(x.need&&game.own[x.need]===undefined||purse()<x.cost){toast(t("포인트가 모자랍니다"));return}
  game.own[x.id]=x.cost; const ok=saveGame(), was=yard; fresh=x.id; if(x.set==="back")yard="back"; else if(x.set!=="view")yard="front";
  if(feels("sound"))wake().then(()=>placed(audio,x.cost)).catch(()=>{}); if(feels("buzz"))try{navigator.vibrate?.(x.cost<100?[0,LAND,45,90,25]:[0,LAND,110,80,40,60,25])}catch{}
+ if(things.every(i=>game.own[i.id]!==undefined))setTimeout(ending,2600); // 마지막 물건이 놓이는 모습을 보고 나서 축하 장면을 엽니다.
  toast(ok?`${L(x.name)} ${t("완료!")}`:t("이 창에서는 저장되지 않습니다")); drawGame(); if(in3d==="on"&&yard!==was)Home3D.turn(yard);
  const st=app.querySelector(".stage"), top=st.getBoundingClientRect(); if(top.bottom<120||top.top>innerHeight*.5)st.scrollIntoView({block:"start"}); app.querySelector(`[data-shelf="${shelf}"]`)?.focus({preventScroll:true})};
 const gameBody=()=>{const all=things.reduce((a,x)=>a+x.cost,0), got=things.reduce((a,x)=>a+(game.own[x.id]!==undefined?x.cost:0),0), done=Math.floor(got/all*100);
- return `<div class="stage"><div class="view"><div class="room">${in3d==="on"?"":scene()}</div>${in3d==="on"?tools():""}<div class="yards" role="group" aria-label="${t("앞뒤 고르기")}">${[["front","앞마당"],["back","뒷마당"]].map(([k,n])=>`<button type="button" class="btn${yard===k?" solid":""}" data-yard="${k}" aria-pressed="${yard===k}">${t(n)}</button>`).join("")}</div></div><p class="hint"><span>${t("남은 포인트")} <b>${purse().toLocaleString("en")}</b><br>${t("물건을 사면 자리를 찾아 저절로 놓입니다.")}</span></p></div>
+ return `<div class="stage"><div class="view"><div class="room">${in3d==="on"?"":scene()}</div>${in3d==="on"?tools():""}<div class="yards" role="group" aria-label="${t("앞뒤 고르기")}">${[["front","앞마당"],["back","뒷마당"]].map(([k,n])=>`<button type="button" class="btn${yard===k?" solid":""}" data-yard="${k}" aria-pressed="${yard===k}">${t(n)}</button>`).join("")}</div></div><p class="hint"><span>${t("물건을 사면 자리를 찾아 저절로 놓입니다.")}</span><button type="button" class="btn" data-restart><span>${lang==="en"?"Reset game<small>Points returned</small>":"게임 초기화<small>포인트 모두 반환</small>"}</span></button></p></div>
  <div class="purse"><div><small>${t("남은 포인트")}</small><strong>${purse().toLocaleString("en")}</strong></div><div><small>${t("모은 포인트")}</small><b>${earned().toLocaleString("en")}</b></div><div><small>${t("쓴 포인트")}</small><b>${spent().toLocaleString("en")}</b></div><div><small>${t("꾸민 정도")}</small><b>${done}%</b></div></div>
+ ${things.every(x=>game.own[x.id]!==undefined)?`<button type="button" class="btn solid again" data-view="ending">${lang==="en"?"Read the letter again":"축하 편지 다시 보기"}</button>`:""}
  <div class="chips">${G.묶음.map(([k,a,b])=>`<button type="button" class="btn${shelf===k?" solid":""}" data-shelf="${k}" aria-pressed="${shelf===k}">${esc(L([a,b]))}</button>`).join("")}</div>
  <div class="shop">${things.filter(x=>x.set===shelf).map(x=>{const have=game.own[x.id]!==undefined, lack=!have&&x.need&&game.own[x.need]===undefined&&L(thing(x.need).name); return `<button type="button" class="tile${have?" have":""}" ${have?"disabled":`data-pick="${x.id}"`}>${mini(x)}<span>${esc(L(x.name))}</span><b>${have?"✓ "+t("샀음"):P(x.cost)}</b>${lack?`<small class="need1">${lang==="en"?`After “${esc(lack)}”`:`‘${esc(lack)}’ 먼저`}</small>`:""}</button>`}).join("")}</div>`};
 // 3D: 이 화면을 처음 열 때만 그림 도구를 불러옵니다. 안 되는 휴대폰은 평면 그림으로 나옵니다.
@@ -1092,23 +1390,67 @@ addEventListener("keydown",e=>{if(e.key==="Escape")leaveBig()}); addEventListene
 document.addEventListener("click",e=>{const v=e.target.closest("[data-view]")?.dataset.view; if(!v)return;
  if(v==="big"){if(bigView||leaving)return; try{history.pushState({big:1},"")}catch{} bigView=document.createElement("div"); bigView.className="big3d"; bigView.dataset.sec="game"; bigView.setAttribute("role","dialog"); bigView.setAttribute("aria-label",t("내 집 꾸미기")); bigView.innerHTML=`<div class="room"></div>${tools()}`; document.body.append(bigView); document.documentElement.style.overflow="hidden"; show3d(); bigView.querySelector('[data-view="close"]').focus(); return}
  if(v==="close"){leaveBig(); return}
+ if(v==="ending"){if(bigView?.classList.contains("ending"))runEnding(bigView);else ending(); return}
  if(v.startsWith("spin"))Home3D.spin(v==="spin+"?-.5:.5); else Home3D.zoom(v==="zoom+"?1.25:.8)});
-const gameCard=()=>`<a class="homecard btn" data-live href="#game">${sign("game")}<span><b>${t("내 집 꾸미기")} <span${lang==="ko"?' style="white-space:nowrap"':""}>(${t("재활 게임")})</span></b><small>${t("남은 포인트")} ${purse().toLocaleString("en")}</small></span></a>`;
+// ===== 게임 초기화: 산 물건을 모두 비우고 쓴 포인트를 모두 돌려줍니다. 모은 포인트와 재활 기록은 그대로입니다. =====
+const resetGame=()=>{loadGame(); const back=spent(); game.own={}; fresh=""; yard="front"; shelf="house"; const ok=saveGame(); drawGame(); if(in3d==="on")Home3D.turn(yard); toast(!ok?t("이 창에서는 저장되지 않습니다"):lang==="en"?`Reset. ${P(back)} returned.`:`초기화했습니다. ${P(back)}를 돌려드렸습니다.`,3500)};
+app.addEventListener("click",e=>{if(!e.target.closest("[data-restart]"))return; loadGame(); const en=lang==="en", back=spent(); if(!Object.keys(game.own).length){toast(en?"You haven’t bought anything yet.":"아직 산 물건이 없습니다."); return}
+ document.querySelector(".ask-buy")?.remove(); const o=document.createElement("dialog"); o.className="party ask-buy"; o.dataset.sec="game"; o.setAttribute("aria-labelledby","againname");
+ o.innerHTML=`<h2 id="againname">${en?"Reset the game?":"게임을 초기화할까요?"}</h2><p>${en?`Everything you bought is cleared and all ${P(back)} you spent come back.`:`산 물건이 모두 없어지고, 쓴 ${P(back)}를 모두 돌려드립니다.`}</p><button type="button" class="btn" data-yes>${en?"Yes, reset":"예, 초기화"}</button><button type="button" class="btn solid" data-no>${en?"No":"아니오"}</button>`;
+ document.body.append(o); o.addEventListener("close",()=>o.remove()); o.addEventListener("click",e=>{const yes=e.target.closest("[data-yes]"); if(yes||e.target===o||e.target.closest("[data-no]"))o.remove(); if(yes){resetGame();scrollTo(0,0)}});
+ try{o.showModal()}catch{o.setAttribute("open","")} o.querySelector("[data-no]").focus({preventScroll:true})});
+// ===== 물건을 모두 모았을 때: 폭죽과 축하 편지 =====
+// 큰 화면과 같은 방식으로 열어서 뒤로가기를 누르면 게임으로 돌아옵니다.
+const ending=()=>{if(bigView||leaving||!app.querySelector(".game")||things.some(x=>game.own[x.id]===undefined))return; const en=lang==="en";
+ try{history.pushState({big:1},"")}catch{} const o=bigView=document.createElement("div"); o.className="big3d ending"; o.dataset.sec="game"; o.setAttribute("role","dialog"); o.setAttribute("aria-label",en?"Congratulations":"축하");
+ o.innerHTML=`<div class="room">${in3d==="on"?"":scene()}</div><div class="dusk"></div><canvas class="fire" aria-hidden="true"></canvas><div class="won"><b>${en?"Your home is complete!":"집을 모두 완성했습니다!"}</b><span>${en?"Congratulations!":"축하드립니다!"}</span></div>
+ <div class="mail"><div><div class="paper" tabindex="-1">${c.축하편지.map(x=>`<p>${esc(L(x))}</p>`).join("")}</div><button type="button" class="btn solid" data-next>${en?"Next":"다음"}</button></div></div>
+ <div class="redo"><div class="party" role="group" aria-labelledby="redoname"><h2 id="redoname">${en?"Start the game over?":"게임을 처음부터 시작할까요?"}</h2><button type="button" class="btn" data-yes><span><b>${en?"Yes":"예"}</b><small>${en?`The game is reset.<br>All ${P(spent())} you spent come back.`:`초기화됩니다<br>쓴 ${P(spent())}를 모두 돌려받습니다`}</small></span></button><button type="button" class="btn solid" data-view="close"><span><b>${en?"No":"아니오"}</b><small>${en?"Keep enjoying my home.":"나의 집을 더 감상합니다"}</small></span></button></div></div><button type="button" class="btn shut" data-view="close">${en?"Skip":"건너뛰기"}</button>`;
+ // 편지를 누르면 편지가 사라지고 처음부터 시작할지 묻습니다.
+ o.addEventListener("click",e=>{if(e.target.closest(".paper,[data-next]")&&!o.classList.contains("asking")){o.classList.add("asking"); o.querySelector(".redo .solid").focus({preventScroll:true})} else if(e.target.closest("[data-yes]")){resetGame(); leaveBig(); scrollTo(0,0)}});
+ document.body.append(o); document.documentElement.style.overflow="hidden"; if(in3d==="on")show3d(); o.querySelector(".shut").focus({preventScroll:true}); runEnding(o)};
+const runEnding=o=>{const calm=matchMedia("(prefers-reduced-motion:reduce)").matches, cv=o.querySelector(".fire"), g=cv.getContext("2d"), mail=o.querySelector(".mail"), run=o.run=(o.run||0)+1, colors=["#ffd35c","#ff6b6b","#6fe08a","#6cc4ff","#d68cff","#ffffff"];
+ o.classList.remove("rolling","asking"); mail.scrollTop=0; let W=0,H=0, rockets=[], dots=[], t0=0, last=0, next=0;
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1); W=o.clientWidth; H=o.clientHeight; if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d); cv.height=Math.round(H*d)} g.setTransform(d,0,0,d,0,0)};
+ const burst=(x,y,c,big)=>{const n=big?90:56, v=(big?1.25:.9)*Math.min(330,120+W*.28); for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.1, k=v*(i%3?1:.55)*(.85+Math.random()*.25); dots.push({x,y,px:x,py:y,vx:Math.cos(a)*k,vy:Math.sin(a)*k,c:i%3?c:"#fff3c4",l:1,d:.55+Math.random()*.25})}
+  if(feels("sound"))wake().then(()=>{if(o.isConnected)boom(audio,big)}).catch(()=>{})};
+ const step=now=>{if(!o.isConnected||o.run!==run)return; requestAnimationFrame(step); if(document.hidden){last=now;return} const gap=(now-(last||now))/1000, dt=Math.min(.05,gap); last=now; t0+=Math.min(.3,gap); size();
+  if(in3d==="on"&&!calm)Home3D.spin(-dt*.16);
+  const rolling=t0>(calm?3:6.5); if(rolling&&!o.classList.contains("rolling")){o.classList.add("rolling"); mail.querySelector(".paper").focus({preventScroll:true})}
+  if(calm){return}
+  if(t0>next&&dots.length<700&&t0<60){const lots=!rolling; rockets.push({x:W*(.14+Math.random()*.72),y:H,to:H*(.12+Math.random()*(lots?.36:.3)),c:colors[Math.random()*colors.length|0],big:lots&&Math.random()<.5}); next=t0+(lots?.32+Math.random()*.3:1.5+Math.random()*1.4)}
+  g.globalCompositeOperation="destination-out"; g.fillStyle=`rgba(0,0,0,${Math.min(1,dt*6)})`; g.fillRect(0,0,W,H); g.globalCompositeOperation="lighter"; g.lineCap="round";
+  rockets=rockets.filter(r=>{const y=r.y; r.y-=Math.max(160,(r.y-r.to)*2.6)*dt; g.globalAlpha=.9; g.strokeStyle="#ffe2a0"; g.lineWidth=3; g.beginPath(); g.moveTo(r.x,y); g.lineTo(r.x,r.y); g.stroke(); if(r.y>r.to)return true; burst(r.x,r.y,r.c,r.big); return false});
+  dots=dots.filter(p=>{p.l-=p.d*dt; if(p.l<=0)return false; const k=Math.exp(-dt*1.5); p.vx*=k; p.vy=p.vy*k+70*dt; p.px=p.x; p.py=p.y; p.x+=p.vx*dt; p.y+=p.vy*dt; g.globalAlpha=Math.min(1,p.l*1.6)*(rolling?.7:1); g.strokeStyle=p.c; g.lineWidth=2.6; g.beginPath(); g.moveTo(p.px,p.py); g.lineTo(p.x,p.y); g.stroke(); return true}); g.globalAlpha=1};
+ requestAnimationFrame(step)};
+// 영상을 열 때마다 포인트를 드립니다. 유튜브에서 돌아오면 받은 포인트를 한 번 더 알려 줍니다.
+let vidGot=0; const vidSay=n=>toast(`+${P(n)}!`,3500);
+const vidNote=()=>`<p class="care" data-live>${lang==="en"?`You earn ${P(G.영상포인트)} each time you open a video.`:`영상을 열 때마다 ${P(G.영상포인트)}를 드립니다.`}</p>`;
+document.addEventListener("click",e=>{if(!e.target.closest('a[href^="https://youtu.be/"]'))return; loadGame(); game.vid=(game.vid||0)+1; saveGame(); vidGot+=G.영상포인트; vidSay(G.영상포인트);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&vidGot){vidSay(vidGot);vidGot=0}});
+const gameCard=()=>`<a class="homecard btn" data-live href="#game">${sign("game")}<span><b>${t("내 집 꾸미기")} <span${lang==="ko"?' style="white-space:nowrap"':""}>(${t("재활 게임")})</span></b></span></a>`;
 app.addEventListener("click",e=>{const b=e.target.closest("[data-pick],[data-yard],[data-shelf],[data-pack],[data-unpack]"); if(!b)return; const d=b.dataset, was=d.yard?"":yard;
  if("pack" in d){copyText(pack()).then(ok=>toast(t(ok?"백업 코드를 복사했습니다":"복사하지 못했습니다")));return}
- if("unpack" in d){try{const v=unpack($("#code").value); loadGame(); for(const k in v.won)game.won[k]=[...new Set([...game.won[k]||[],...v.won[k]])].sort(); game.own={...v.own,...game.own}; game.first||=v.first; toast(t(saveGame()?"불러왔습니다":"저장하지 못했습니다")); $("#code").value=""}catch{toast(t("코드가 맞지 않습니다"))} drawGame();return}
+ if("unpack" in d){try{const v=unpack($("#code").value); loadGame(); for(const k in v.won)game.won[k]=[...new Set([...game.won[k]||[],...v.won[k]])].sort(); game.own={...v.own,...game.own}; game.first||=v.first; game.vid=Math.max(game.vid||0,v.vid||0); toast(t(saveGame()?"불러왔습니다":"저장하지 못했습니다")); $("#code").value=""}catch{toast(t("코드가 맞지 않습니다"))} drawGame();return}
  if(d.pick){const x=thing(d.pick); collect(); if(x&&game.own[x.id]===undefined)askBuy(x); return}
  if(d.yard)yard=d.yard;
  if(d.shelf){shelf=d.shelf; if(shelf==="back")yard="back";else if(shelf!=="view")yard="front"}
  drawGame(); if(in3d==="on"&&(d.yard||d.shelf)&&yard!==was)Home3D.turn(yard); const q=d.yard?`[data-yard="${d.yard}"]`:d.shelf?`[data-shelf="${d.shelf}"]`:""; if(q)app.querySelector(".game "+q)?.focus({preventScroll:true})});
 collect();
 
+const big2=(u,k,b,x)=>`<a class="main" href="${u}">${sign(k)}<b>${t(b)}</b><span>${t(x)}</span></a>`; // 재활 탭의 큰 버튼
+const carePart=id=>c.비수술영상.find(x=>"video/"+x.id===id);
 const pages={
  game:()=>{collect(); return head("내 집 꾸미기","재활 100%를 채우면 포인트를 받아 집을 꾸밉니다.")+`<div class="game" data-live>${gameBody()}</div><div class="links" data-live><a class="btn solid" href="#rehab">${t("수술재활 도전하기")}</a></div>
-  <p class="care">${t("한 손가락으로 밀면 돌아갑니다. 보고 싶은 곳을 두 번 두드리거나 두 손가락으로 벌리면 커지고, 두 손가락으로 끌면 옮겨집니다.")} ${t("아래 탭은 쓸어내리면 내려가고, 쓸어올리거나 누르면 돌아옵니다.")}</p><h2>${t("포인트 규칙")}</h2><ul class="need"><li>${lang==="en"?`Your very first rehab entry earns ${G.첫재활포인트} points, once.`:`재활을 처음 기록하면 ${G.첫재활포인트}포인트를 한 번 드립니다.`}</li><li>${lang==="en"?`Each joint that reaches 100% in a day earns ${G.백퍼센트포인트} point${G.백퍼센트포인트===1?"":"s"}. Right and left count separately.`:`한 관절을 하루 100% 채우면 ${G.백퍼센트포인트}포인트를 드립니다. 여러 관절을 채우면 채운 수만큼 드립니다. 우측과 좌측은 따로 셉니다.`}</li>${["어깨, 무릎 등 모든 관절의 포인트를 합쳐서 씁니다.","한번 받은 포인트는 날짜가 바뀌거나 분을 빼도 없어지지 않습니다.","하루 60분보다 더 해도 포인트는 같습니다. 무리하지 마세요.","한번 산 물건은 늘 집에 남고, 되돌리거나 치울 수 없습니다."].map(x=>`<li>${t(x)}</li>`).join("")}</ul>
+  <p class="care">${t("한 손가락으로 밀면 돌아갑니다. 보고 싶은 곳을 두 번 두드리거나 두 손가락으로 벌리면 커지고, 두 손가락으로 끌면 옮겨집니다.")} ${t("아래 탭은 쓸어내리면 내려가고, 쓸어올리거나 누르면 돌아옵니다.")}</p><h2>${t("포인트 규칙")}</h2><ul class="need"><li>${lang==="en"?`Your very first rehab entry earns ${G.첫재활포인트} points, once.`:`재활을 처음 기록하면 ${G.첫재활포인트}포인트를 한 번 드립니다.`}</li><li>${lang==="en"?`Each joint that reaches 100% in a day earns ${G.백퍼센트포인트} point${G.백퍼센트포인트===1?"":"s"}. Right and left count separately.`:`한 관절을 하루 100% 채우면 ${G.백퍼센트포인트}포인트를 드립니다. 여러 관절을 채우면 채운 수만큼 드립니다. 우측과 좌측은 따로 셉니다.`}</li><li>${lang==="en"?`Each time you open a rehab video earns ${P(G.영상포인트)}.`:`재활영상을 누를 때마다 ${P(G.영상포인트)}를 드립니다.`}</li>${["어깨, 무릎 등 모든 관절의 포인트를 합쳐서 씁니다.","한번 받은 포인트는 날짜가 바뀌거나 분을 빼도 없어지지 않습니다.","하루 60분보다 더 해도 포인트는 같습니다. 무리하지 마세요.","산 물건은 하나씩 되돌리거나 치울 수 없습니다. ‘게임 초기화’를 누르면 산 물건이 모두 없어지고 쓴 포인트가 모두 돌아옵니다."].map(x=>`<li>${t(x)}</li>`).join("")}</ul>
   <p class="care"><small>${lang==="en"?"Some 3D models (animals, cars, grill, tree fern)":"3D 모형 일부(동물, 자동차, 바비큐, 나무고사리)"}: <a href="https://polyfork.dev" target="_blank" rel="noopener">Polyfork</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>${lang==="en"?", resized and recoloured":", 크기와 색을 바꿈"}</small></p>
   <h2>${t("포인트 지키기")}</h2><p>${t("포인트와 집은 이 휴대폰에만 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우기 전에 백업 코드를 복사해 두세요.")}</p><div class="backup" data-live><button type="button" class="btn" data-pack>${t("백업 코드 복사")}</button><input id="code" autocomplete="off" aria-label="${t("백업 코드 붙여넣기")}" placeholder="${t("백업 코드 붙여넣기")}"><button type="button" class="btn" data-unpack>${t("불러오기")}</button></div>`},
- care:()=>head("비수술 재활","수술하지 않은 부위의 재활입니다.")+`<div class="soonbox" style="margin-top:14px"><b>${t("준비하고 있습니다. 나중에 엽니다.")}</b><p>${t("여기가 열리면 이곳에서 한 재활도 포인트로 모입니다.")}</p></div><div class="tiles" data-live>${R.관절.map(x=>`<div class="tile soon">${pic(x.id)}${esc(t(x.이름))}</div>`).join("")}</div>`,
+ op:()=>head("수술 후 재활","영상과 도전 중에서 골라 주세요.")+`<div class="two">${big2("#video","video","재활영상","운동 영상과 재활 안내문")}${big2("#rehab","rehab","재활 도전","오늘 한 운동을 기록하고 포인트를 받으세요")}</div>`,
+ care:id=>{const s=carePart(id);
+  if(s)return head(s.이름[lang==="en"?1:0],"병을 누르면 영상 목록이 나옵니다.")+vidNote()+`<div class="care-v">${s.묶음.map(m=>`${m.곳[0]?`<h2>${esc(L(m.곳))}</h2>`:`<div style="height:20px"></div>`}<div class="list press">${m.질환.map(([g,l])=>`<details><summary><span>${esc(L(g))}</span><small data-live>${lang==="en"?l.length:l.length+"개"}</small></summary><div class="list press">${l.map(([ko,en,u])=>link(u,`<span>${esc(L([ko,en]))}</span><span>${t("영상 보기")}${lang==="en"?" (Korean)":""}</span>`,"row")).join("")}</div></details>`).join("")}</div>`).join("")}</div><div class="links"><a class="btn" href="#care/video">${t("다른 부위 보기")}</a></div>`;
+  if(id==="video")return head("비수술 재활영상","부위를 골라주세요.")+vidNote()+`<div class="tiles">${c.비수술영상.map(x=>`<a class="tile" href="#care/video/${x.id}">${x.id==="etc"?sign("video"):pic(x.id)}${esc(L(x.이름))}</a>`).join("")}</div>`;
+  if(id!=="rehab")return head("비수술 재활","수술하지 않은 부위의 재활입니다.")+`<div class="two">${big2("#care/video","video","재활영상","부위와 병에 따라 골라 보세요")}${big2("#care/rehab","rehab","재활 도전","준비하고 있습니다. 나중에 엽니다.")}</div>`;
+  return head("비수술 재활 도전","수술하지 않은 부위의 재활입니다.")+`<div class="soonbox" style="margin-top:14px"><b>${t("준비하고 있습니다. 나중에 엽니다.")}</b><p>${t("여기가 열리면 이곳에서 한 재활도 포인트로 모입니다.")}</p></div><div class="tiles" data-live>${R.관절.map(x=>`<div class="tile soon">${pic(x.id)}${esc(t(x.이름))}</div>`).join("")}</div>`},
  rehab:id=>{const g=joint(id), z=partOf(id), w=z?.태그;
   if(!g)return head("수술재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+`<p>${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p>${gameCard()}${myOps()}<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
@@ -1129,8 +1471,8 @@ const pages={
   ${night()}<a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
   <h2>${t("대표전화")}</h2>${call("전화하기",lang==="en"&&c.영어전화번호||c.전화번호,"btn")}<h2>${t("진료 예약")}</h2>${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}`},
  video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
-  return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+s.영상.map(([g,l])=>`<h2>${t(g)}</h2><div class="list press">${l.map(v=>item(v,"영상 보기")).join("")}</div>`).join("")+`<div class="links">${joint(id)?`<a class="btn solid" href="#rehab/${id}">${t("수술재활 도전하기")}</a>`:""}${guideLinks(id)}<a class="btn" href="#video">${t("다른 부위 보기")}</a></div>`
-  :head("수술 후 재활영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}${c.그밖의영상.map(([l,u,i])=>link(u,icon(i)+esc(t(l)),"tile")).join("")}</div><h2 id="guides" class="title">${t("수술 후 재활 안내문")}</h2><div class="list press">${c.안내글.filter(g=>g.재활).map(g=>item([g.제목[lang==="en"?1:0],"#guide/"+g.id,"#guide/"+g.id],"열기")).join("")}</div><a class="btn solid" style="margin-top:28px" href="#rehab">${t("수술재활 도전하기")}</a>`},
+  return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+vidNote()+s.영상.map(([g,l])=>`<h2>${t(g)}</h2><div class="list press">${l.map(v=>item(v,"영상 보기")).join("")}</div>`).join("")+`<div class="links">${joint(id)?`<a class="btn solid" href="#rehab/${id}">${t("수술재활 도전하기")}</a>`:""}${guideLinks(id)}<a class="btn" href="#video">${t("다른 부위 보기")}</a></div>`
+  :head("수술 후 재활영상","부위를 골라주세요.")+vidNote()+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}${c.그밖의영상.map(([l,u,i])=>link(u,icon(i)+esc(t(l)),"tile")).join("")}</div><h2 id="guides" class="title">${t("수술 후 재활 안내문")}</h2><div class="list press">${c.안내글.filter(g=>g.재활).map(g=>item([g.제목[lang==="en"?1:0],"#guide/"+g.id,"#guide/"+g.id],"열기")).join("")}</div><a class="btn solid" style="margin-top:28px" href="#rehab">${t("수술재활 도전하기")}</a>`},
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.video(); const L=p=>esc(lang==="en"&&p[1]||p[0]), v=g.재활&&c.재활영상.find(x=>x.id===(g.id==="r-wrist"?"wrist":g.재활.split("-")[0])&&x.영상.length);
   return head(g.제목[lang==="en"?1:0])+(g.재활?`<p class="care">${t("재활 시기는 환자마다 다를 수 있습니다.")}</p>`:"")+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.재활?`<div class="links"><a class="btn solid" href="#rehab/${g.재활}">${t("수술재활 도전하기")}</a>${v?`<a class="btn" href="#video/${v.id}">${t("영상으로 보기")}</a>`:""}<a class="btn" href="#video" data-guides>${t("다른 안내문 보기")}</a></div>`:"")},
  faq:()=>head("FAQ","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`${g.이름?`<h2>${esc(t(g.이름))}</h2>`:""}<div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
@@ -1148,12 +1490,12 @@ const pages={
 };
 // ===== 검색: 모든 화면을 읽어 찾습니다. 내용을 고치면 검색에도 저절로 반영됩니다. 검색한 말은 어디에도 보내지 않습니다. =====
 let query="", jump=null, toGuides=false; const books={};
-const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.closest("[data-live]")&&!e.parentElement?.closest("li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
+const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.closest("[data-live]")&&!e.parentElement?.closest(e.matches(".care-v .row")?".doc":"li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
 const words=e=>{const w=document.createTreeWalker(e,4), o=[]; while(w.nextNode()){const v=w.currentNode.data.trim(); if(v&&!w.currentNode.parentElement?.closest("[data-live]"))o.push(v)} return o.join(" ")};
 const book=()=>books[lang]||=(()=>{const keep=at, out=[]; at={depth:0};
- for(const r of ["contact","doctor","visit","floor",...c.안내글.map(g=>"guide/"+g.id),"video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab","care","game",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
-  const [p,id]=r.split("/"), d=document.createElement("template"); d.innerHTML=pages[p](id); let title="", part="";
-  unitsOf(d.content).forEach((e,n)=>{const text=words(e), h=e.getAttribute("href")||"", tag=e.tagName; if(tag==="H1"){title=text;part=""} if(/H[23]/.test(tag))part=text;
+ for(const r of ["contact","doctor","visit","floor",...c.안내글.map(g=>"guide/"+g.id),"video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab","op","care","care/video",...c.비수술영상.map(x=>"care/video/"+x.id),"care/rehab","game",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
+  const [p,...rest]=r.split("/"), id=rest.join("/"), d=document.createElement("template"); d.innerHTML=pages[p](id); let title="", part="";
+  unitsOf(d.content).forEach((e,n)=>{const text=words(e.matches(".care-v details")?e.firstElementChild:e), h=e.getAttribute("href")||"", tag=e.tagName; if(tag==="H1"){title=text;part=""} if(/H[23]/.test(tag))part=text;
    if("empty" in e.dataset||"add" in e.dataset||"jump" in e.dataset||(e.matches(".btn")&&h[0]==="#")||(r==="home"&&tag==="H1"))return;
    out.push(h[0]==="#"?{r:h.slice(1),n:0,title:text,part:"",text,w:2}:{r,n,title,part:/H[123]/.test(tag)?"":part,text,w:tag==="H1"?3:/H[23]/.test(tag)?2:1})})}
  at=keep; return out})();
@@ -1190,7 +1532,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href="#search"
  query="";delete seen["search/"]},true);
 document.addEventListener("click",e=>{if(e.target.closest("[data-guides]"))toGuides=true},true);
 let first=true, last=null, from=0; const seen={}; let y=0; addEventListener("scroll",()=>{y=scrollY},{passive:true});
-const tabs={play:"M7.500 7.500h9a5 5 0 0 1 4.900 5.900l-.6 3a2.400 2.400 0 0 1-4.200 1.200L14.800 15.500H9.200l-1.800 2.100a2.400 2.400 0 0 1-4.200-1.200l-.6-3a5 5 0 0 1 4.900-5.900M8 9.800v3.400M6.300 11.500h3.400M15.200 12.700h.01M17.300 10.500h.01",care:"M8.500 12h7M5.500 6.500v11M8.500 5v14M15.500 5v14M18.500 6.500v11M3 10v4M21 10v4",game:"M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M12 17.500s-3.200-1.900-3.200-4a1.700 1.700 0 0 1 3.200-.8 1.700 1.700 0 0 1 3.200.8c0 2.100-3.200 4-3.200 4",contact:"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2",floor:"M12 3.500 21 8l-9 4.500L3 8zM3 12l9 4.500 9-4.500M3 16l9 4.500 9-4.500",rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
+const tabs={play:"M7.500 7.500h9a5 5 0 0 1 4.900 5.900l-.6 3a2.400 2.400 0 0 1-4.200 1.200L14.800 15.500H9.200l-1.800 2.100a2.400 2.400 0 0 1-4.200-1.200l-.6-3a5 5 0 0 1 4.900-5.900M8 9.800v3.400M6.300 11.500h3.400M15.200 12.700h.01M17.300 10.500h.01",care:"M8.500 12h7M5.500 6.500v11M8.500 5v14M15.500 5v14M18.500 6.500v11M3 10v4M21 10v4",game:"M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M12 17.500s-3.200-1.900-3.200-4a1.700 1.700 0 0 1 3.200-.8 1.700 1.700 0 0 1 3.200.8c0 2.100-3.200 4-3.200 4",contact:"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2",floor:"M12 3.500 21 8l-9 4.500L3 8zM3 12l9 4.500 9-4.500M3 16l9 4.500 9-4.500",rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",op:"M3 20h18M6 16v-4M12 16V5M18 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
 // 한 칸에 문장이 여러 개면 문장마다 줄을 바꿉니다. 글을 고칠 때는 평소처럼 이어서 쓰면 됩니다.
 const split=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), all=[]; while(w.nextNode())all.push(w.currentNode);
  for(const n of all){const p=n.data.replace(/((?:[가-힣a-z0-9%)]{2}|[A-Z]{2}|\S \d| [ap]\.m)\.|[가-힣A-Za-z0-9%)][!?]) +(?=[가-힣A-Z0-9'"“‘(])/g,"$1\u0001").split("\u0001").flatMap((x,i)=>i?[document.createElement("br"),x]:[x]); if(p.length>1)n.replaceWith(...p)}};
@@ -1198,13 +1540,15 @@ function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
  const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec=location.hash==="#guide/warn"?"warn":{guide:"video",floor:"visit",info:"home"}[sec]||sec||"home";
- nav.innerHTML=[["home","홈","홈"],["video","수술 후 재활영상","수술 후<br>재활영상"],["rehab","수술재활 도전","수술재활<br>도전"],["game","재활게임","재활<br>게임"],["care","비수술 재활","비수술<br>재활"],["faq","FAQ","FAQ"],["contact","문의·전화","문의•<br>전화"]].map(([h,l,two])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h==="game"?"play":h]}"/></svg><span><span style="display:block;min-height:0">${lang==="en"?t(l).replace(" ","<br>"):two}</span></span></a>`).join(""); nav.scrollLeft=nx;
- const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
- // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
- const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="rehab"?!!joint(id)&&(joint(id).id===id||!!partOf(id)):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
+ nav.innerHTML=[["home","홈","홈"],["op","수술 후 재활","수술 후<br>재활"],["game","재활게임","재활<br>게임"],["care","비수술 재활","비수술<br>재활"],["faq","FAQ","FAQ"],["contact","문의·전화","문의•<br>전화"]].map(([h,l,two])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h==="game"?"play":h]}"/></svg><span><span style="display:block;min-height:0">${lang==="en"?t(l).replace(" ","<br>"):two}</span></span></a>`).join(""); nav.scrollLeft=nx;
+ const [p,...rest]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home", id=page==="care"?rest.join("/"):rest[0];
+ // 단계: 홈 0 → 탭 1 → 영상·도전 2 → 부위 3 → 수술별 4
+ const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="rehab"?!!joint(id)&&(joint(id).id===id||!!partOf(id)):page==="care"?id==="rehab"||id==="video"||!!carePart(id):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
  const key=page+"/"+(inner?id:""), moved=last&&last.key!==key; if(moved)from=last.key==="search/"?["search","검색"]:last.depth?0:["home","홈"];
- const up={guide:id!=="warn"&&["video","수술 후 재활영상"],floor:["visit","오시는 길"]}[page]||(inner&&page!=="guide"?page==="rehab"?(partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","수술재활 도전"]):["video","수술 후 재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
- at={depth:page==="home"?0:page==="rehab"&&partOf(id)||page==="floor"?3:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
+ const vid=["video","수술 후 재활영상"], op=["op","수술 후 재활"];
+ const up=page==="guide"?inner&&id!=="warn"&&vid:page==="floor"?["visit","오시는 길"]:page==="video"?inner?vid:op:page==="rehab"?!inner?op:partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","수술재활 도전"]:page==="care"&&inner&&(carePart(id)?["care/video","비수술 재활영상"]:["care","비수술 재활"]);
+ const par=page==="search"?["home","홈"]:from||up||["home","홈"];
+ at={depth:page==="home"?0:!up?1:page==="rehab"&&partOf(id)?4:page==="floor"||page==="guide"||inner&&(page!=="care"||carePart(id))?3:2,up:par[0],upName:par[1]};
  const back=moved&&at.depth<last.depth; if(moved){seen[last.key]=y; calOpen=opEdit=false; calBack=0}
  app.innerHTML=pages[page](id)+(c.변경안내?`<p class="note">${esc(t(c.변경안내))}</p>`:"");
  app.className="d"+Math.min(2,at.depth);
@@ -1213,11 +1557,11 @@ function show(){
  if(page!=="search")split(app); closeBig(); sink(low&&page==="game"); if(page==="game")start3d(); else window.Home3D?.stop();
  last={key,depth:at.depth}; y=(back||page==="search")&&seen[key]||0; scrollTo(0,y);
  fit();
- const tab={settings:"home",search:"home",game:page,care:page,rehab:page,video:page,contact:page,faq:page,guide:id==="warn"?"home":"video",home:page}[page]||"home";
+ const tab={settings:"home",search:"home",game:page,care:page,op:page,rehab:"op",video:"op",contact:page,faq:page,guide:id==="warn"?"home":"op",home:page}[page]||"home";
  nav.querySelectorAll("a").forEach(a=>{if(a.hash!=="#"+tab)return; a.setAttribute("aria-current","page"); nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:first?"auto":"smooth"})}); edge();
  if(!first)$("h1").focus({preventScroll:true}); first=false;
  if(page==="search"&&!query)$("#q").focus({preventScroll:true});
- if(jump&&jump.r===location.hash.slice(1)&&jump.n){const e=unitsOf(app)[jump.n]; if(e){if(e.tagName==="DETAILS")e.open=true; const tab=e.closest(".panel[id]"); if(tab?.hidden)openTab(tab.id); if(e.matches(".move"))ask(e,true); e.scrollIntoView({block:"center"}); y=scrollY; e.classList.add("hit")}} jump=null;
+ if(jump&&jump.r===location.hash.slice(1)&&jump.n){const e=unitsOf(app)[jump.n]; if(e){const box=e.closest("details"); if(box)box.open=true; const tab=e.closest(".panel[id]"); if(tab?.hidden)openTab(tab.id); if(e.matches(".move"))ask(e,true); e.scrollIntoView({block:"center"}); y=scrollY; e.classList.add("hit")}} jump=null;
  if(toGuides){$("#guides")?.scrollIntoView(); y=scrollY; toGuides=false}
 }
 // 아래 탭은 좌우로 밀 수 있습니다. 더 있는 쪽 끝을 흐리게 보여줍니다.
@@ -1290,6 +1634,10 @@ const placed=(x,cost)=>{const n=x.currentTime+.02, hit=n+LAND/1000, big=Math.min
  [523.25,659.25,783.99,1046.5,1318.5,1568].forEach((hz,i)=>{const at=hit+.11+i*.062; tone("sine",hz,0,at,.9,.3,1); tone("sine",hz*2.76,0,at,.22,.05,1)}); // 또로롱
  const top=hit+.11+6*.062; for(const hz of [261.63,523.25,659.25,783.99,1046.5,2093])tone("sine",hz,0,top,1.5+.9*big,hz>2000?.1:.24,1,.012); // 활짝
  for(let i=0;i<7+Math.round(7*big);i++)tone("sine",[2093,2637,3136,3951,4186][i*3%5],0,top+.08+i*.075,.4,.06,1)}; // 반짝반짝
+// 폭죽 소리: 펑 하고 낮게 울린 뒤 잔불이 타닥거립니다.
+const boom=(x,big)=>{const n=x.currentTime+.01, sec=1.1, b=x.createBuffer(1,x.sampleRate*sec,x.sampleRate), a=b.getChannelData(0); for(let i=0;i<a.length;i++){const u=i/a.length; a[i]=(Math.random()*2-1)*(Math.pow(1-u,9)+(Math.random()<.004*(1-u)?.9:0)*(u>.18?1:0))}
+ const s=x.createBufferSource(), f=x.createBiquadFilter(), g=x.createGain(), o=x.createOscillator(), h=x.createGain(); s.buffer=b; f.type="lowpass"; f.frequency.setValueAtTime(1500,n); f.frequency.linearRampToValueAtTime(5200,n+.35); g.gain.value=big?.34:.2; s.connect(f).connect(g).connect(x.destination); s.start(n);
+ o.frequency.setValueAtTime(big?120:150,n); o.frequency.exponentialRampToValueAtTime(38,n+.3); h.gain.setValueAtTime(big?.4:.24,n); h.gain.exponentialRampToValueAtTime(.0005,n+.4); o.connect(h).connect(x.destination); o.start(n); o.stop(n+.42)};
 let audio;
 const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
  return audio.state==="running"?Promise.resolve():audio.resume()}catch{return Promise.reject()}};
