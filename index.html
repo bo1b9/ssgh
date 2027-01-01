@@ -36,7 +36,7 @@ const 내용 = {
   병원이름: "신세계서울병원",
   전화번호: "1544-1180",
   변경안내: "내용은 변경될 수 있습니다.", // 모든 화면 맨 아래에 작게 나옵니다.
-  골절입원전화: "010-8561-1185", // 야간·휴일 골절수술 입원(24시간)
+  골절입원전화: "010-8561-1185", // 야간·휴일 골절수술 입원(24시간, 신세계서울병원 원무팀)
   재활문의전화: "010-5712-1189", // 재활 전화 상담(도수치료실). 글로 하는 상담은 위 카카오채널로 갑니다.
   // 내 집 꾸미기. 한 관절(좌우 따로)을 하루 100% 채우면 포인트를 드립니다. 물건을 모두 사려면 꼭 전체포인트(3,680)가 듭니다. 값을 고쳐 합계가 달라지면 1층집 값이 저절로 맞춰집니다.
   // 첫재활포인트는 재활을 처음 기록했을 때 딱 한 번 드립니다.
@@ -593,10 +593,22 @@ const 내용 = {
   층별안내: [["11층", "중앙수술·시술센터"], ["10층", "10병동 (1001–1012호)"], ["9층", "9병동 (901–912호)"], ["7층", "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터 (1.5T MRI), 유방촬영실, 골밀도검사실, 초음파실"], ["6층", "내과, 종합건강검진센터, 진단검사·영상의학센터 (3T MRI), 적외선 체열검사 (DITI), 심장초음파"], ["2층", "스포츠재활물리치료센터, 족저압검사"]],
   // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
   자주묻는질문: [
-    { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
-    { 이름: "입원·면회", 질문: [["밤이나 휴일에도 골절수술로 입원할 수 있나요?", "네, 365일 24시간 입원할 수 있습니다. 010-8561-1185로 전화해 주세요."], ["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
-    { 이름: "퇴원 후", 질문: [["수술 후 샤워는 언제 할 수 있나요?", "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다."]] },
-    { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. '서류 발급' 메뉴를 확인해 주세요."]] }
+    { 이름: "공통", 질문: [
+      ["수술 후 샤워는 언제 할 수 있나요?", "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다."],
+      ["냉찜질을 해야 하나요, 온찜질을 해야 하나요?", "운동 전에는 관절을 부드럽게 하기 위해 온찜질을, 운동 후에는 관절 붓기를 가라앉히기 위해 냉찜질을 하세요.\n단, 수술 상처가 아직 있다면 물이 들어가지 않도록 주변만 찜질하세요."],
+      ["어떤 증상이 있으면 빨리 병원에 와야 하나요?", "수술 부위의 통증·열감·붉은 기가 점점 심해지거나, 진물이 많아지거나 고름이 나거나, 38도가 넘는 열이 나면 빨리 오세요.\n더 자세한 내용은 '빨리 오셔야 할 때'에 있습니다."]] },
+    { 이름: "어깨", 질문: [
+      ["회전근개 봉합 수술 후 보조기는 잘 때도 차나요?", "네, 잘 때도 포함해 24시간 찹니다. 4주(광범위파열 또는 약한 뼈는 6주) 뒤부터 12일에 걸쳐 조금씩 벗습니다."],
+      ["회전근개 봉합 수술 후 운전은 언제부터 하나요?", "4주(광범위파열 또는 약한 뼈는 6주)까지는 운전하지 마세요."],
+      ["회전근개 봉합 수술 후 언제쯤 덜 아프고 편하게 자나요?", "수술 후 3~4개월 무렵은 꿰맨 힘줄과 관절이 굳는 시기라서, 사람에 따라 통증이 잘 줄지 않거나 한동안 더 아플 수 있습니다. 이후 점점 좋아져서 수술 후 6~12개월까지 나아지는 분이 많습니다.\n단, 감염이면 통증이 심해지면서 아픈 부위가 뜨겁거나 붉어지거나 붓는 경우가 있습니다. 감염이 의심되는 경우 피검사로 알아볼 수 있습니다."],
+      ["회전근개 봉합 수술 후 담배를 피워도 되나요?", "담배를 피우는 분은 꿰맨 힘줄이 다시 찢어질 위험이 약 2배였습니다. 금연이 회복에 도움이 됩니다."]] },
+    { 이름: "무릎·발목", 질문: [
+      ["무릎 인공관절 수술 후 지팡이는 어느 손에 드나요?", "수술하지 않은 쪽 손에 듭니다. 양쪽을 수술했으면 먼저 수술한 쪽 손에 듭니다."],
+      ["무릎 인공관절 수술 후 붓기는 언제 빠지나요?", "조금씩 빠지지만, 석 달이 지나도 조금 남아 있을 수 있습니다."],
+      ["십자인대나 발목 인대 수술 후 더 할 수 있을 것 같은데, 더 해도 되나요?", "더 할 수 있어도 정해진 시기와 목표까지만 하세요."]] },
+    { 이름: "허리", 질문: [
+      ["척추 수술 후 얼마나 걸어야 하나요?", "보조기를 차고 허리를 편 채, 20분씩 하루 3번 걷습니다."],
+      ["척추 수술 후 운동하고 나서 아픈데 괜찮나요?", "운동하고 2시간 넘게 아프면 너무 많이 한 것입니다. 진통제를 먹어야 할 만큼 운동하지 마세요."]] }
   ]
 };
 // 영어 번역: "한국어": "영어". 위에서 한국어 문구를 바꾸면 여기도 똑같이 바꿔주세요.
@@ -661,9 +673,6 @@ const 영어 = {
   "화장하지 않기": "Do not wear makeup",
   "렌즈·안경·틀니·보청기 빼기": "Take out contact lenses, glasses, dentures and hearing aids",
   "밤 12시부터 금식 (물도 안 됨)": "Fast from midnight (no water)",
-  "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요.": "If you have test CDs or documents from another hospital, bring them and submit them to the administration department on the 7th floor before seeing the doctor.",
-  "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다.": "Until 8 p.m. After that, visiting is restricted so patients can rest.",
-  "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다.": "Yes. Surgical patients must be accompanied. Please bring a separate blanket for your caregiver. If no one can stay, you can use the shared nursing room (4-person room, 24-hour care, an additional 60,000 won per day).",
   "신세계서울병원": "Shinsegae Seoul Hospital",
   "영등포동4가 우체국 7층": "7F, post office building, Yeongdeungpo-dong 4-ga, Seoul",
   "평일": "Weekdays",
@@ -729,29 +738,36 @@ const 영어 = {
   "내과, 종합건강검진센터, 진단검사·영상의학센터 (3T MRI), 적외선 체열검사 (DITI), 심장초음파": "Internal Medicine, Health Check-up Center, Laboratory & Imaging (3T MRI), Infrared thermal imaging (DITI), Heart ultrasound (echocardiography)",
   
   "스포츠재활물리치료센터, 족저압검사": "Sports Rehab & Physical Therapy Center, Foot pressure test",
-  "진료·예약": "Appointments",
-  "예약은 어떻게 하나요?": "How do I make an appointment?",
-  "주말에도 진료하나요?": "Are you open on weekends?",
-  "처음 갈 때 무엇을 가져가야 하나요?": "What should I bring to my first visit?",
-  "입원·면회": "Admission & visiting",
   "수술 후": "After surgery",
   "빨리 오셔야 할 때": "When to come to the hospital quickly",
   "퇴원 후": "After discharge",
+  "공통": "General",
+  "냉찜질을 해야 하나요, 온찜질을 해야 하나요?": "Should I use a cold pack or a warm pack?",
+  "운동 전에는 관절을 부드럽게 하기 위해 온찜질을, 운동 후에는 관절 붓기를 가라앉히기 위해 냉찜질을 하세요.\n단, 수술 상처가 아직 있다면 물이 들어가지 않도록 주변만 찜질하세요.": "Before exercise, use a warm pack to loosen the joint. After exercise, use a cold pack to bring down the swelling.\nIf you still have a surgical wound, apply the pack only around it so that no water gets in.",
+  "어떤 증상이 있으면 빨리 병원에 와야 하나요?": "Which symptoms mean I should come in quickly?",
+  "수술 부위의 통증·열감·붉은 기가 점점 심해지거나, 진물이 많아지거나 고름이 나거나, 38도가 넘는 열이 나면 빨리 오세요.\n더 자세한 내용은 '빨리 오셔야 할 때'에 있습니다.": "Come quickly if pain, heat or redness at the wound keeps getting worse, if more fluid or pus comes out, or if you have a fever above 38°C.\nSee 'When to come to the hospital quickly' for more.",
+  "회전근개 봉합 수술 후 보조기는 잘 때도 차나요?": "After a rotator cuff repair, do I wear the brace while sleeping?",
+  "네, 잘 때도 포함해 24시간 찹니다. 4주(광범위파열 또는 약한 뼈는 6주) 뒤부터 12일에 걸쳐 조금씩 벗습니다.": "Yes, wear it 24 hours a day, including while you sleep. From week 4 (week 6 for a massive tear or weak bone), remove it little by little over 12 days.",
+  "회전근개 봉합 수술 후 운전은 언제부터 하나요?": "When can I drive after a rotator cuff repair?",
+  "4주(광범위파열 또는 약한 뼈는 6주)까지는 운전하지 마세요.": "Do not drive for the first 4 weeks (6 for a massive tear or weak bone).",
+  "회전근개 봉합 수술 후 언제쯤 덜 아프고 편하게 자나요?": "When will I have less pain and sleep comfortably after a rotator cuff repair?",
+  "수술 후 3~4개월 무렵은 꿰맨 힘줄과 관절이 굳는 시기라서, 사람에 따라 통증이 잘 줄지 않거나 한동안 더 아플 수 있습니다. 이후 점점 좋아져서 수술 후 6~12개월까지 나아지는 분이 많습니다.\n단, 감염이면 통증이 심해지면서 아픈 부위가 뜨겁거나 붉어지거나 붓는 경우가 있습니다. 감염이 의심되는 경우 피검사로 알아볼 수 있습니다.": "Around 3–4 months after surgery, the repaired tendon and the joint stiffen, so for some people the pain may be slow to ease or may be worse for a while. After that it gradually gets better, and many people keep improving until 6–12 months after surgery.\nHowever, with an infection, the pain may get worse and the sore area may become hot, red or swollen. If an infection is suspected, a blood test can help check for it.",
+  "회전근개 봉합 수술 후 담배를 피워도 되나요?": "Can I smoke after a rotator cuff repair?",
+  "담배를 피우는 분은 꿰맨 힘줄이 다시 찢어질 위험이 약 2배였습니다. 금연이 회복에 도움이 됩니다.": "In studies, smokers had about twice the risk of the repaired tendon tearing again. Quitting helps your recovery.",
+  "무릎·발목": "Knee and ankle",
+  "무릎 인공관절 수술 후 지팡이는 어느 손에 드나요?": "Which hand holds the cane after a knee replacement?",
+  "수술하지 않은 쪽 손에 듭니다. 양쪽을 수술했으면 먼저 수술한 쪽 손에 듭니다.": "The hand on the side not operated on. If both knees were operated on, the side operated on first.",
+  "무릎 인공관절 수술 후 붓기는 언제 빠지나요?": "When does the swelling go down after a knee replacement?",
+  "조금씩 빠지지만, 석 달이 지나도 조금 남아 있을 수 있습니다.": "It goes down little by little, but some swelling can remain even after three months.",
+  "십자인대나 발목 인대 수술 후 더 할 수 있을 것 같은데, 더 해도 되나요?": "After ACL or ankle ligament surgery, can I do more if I feel able to?",
+  "더 할 수 있어도 정해진 시기와 목표까지만 하세요.": "Even if you can do more, stay within the schedule and goal you were given.",
+  "허리": "Back",
+  "척추 수술 후 얼마나 걸어야 하나요?": "How much should I walk after spine surgery?",
+  "보조기를 차고 허리를 편 채, 20분씩 하루 3번 걷습니다.": "Wear your brace, keep your back straight, and walk 20 minutes, 3 times a day.",
+  "척추 수술 후 운동하고 나서 아픈데 괜찮나요?": "Is it okay to hurt after exercise following spine surgery?",
+  "운동하고 2시간 넘게 아프면 너무 많이 한 것입니다. 진통제를 먹어야 할 만큼 운동하지 마세요.": "If it hurts for more than 2 hours after exercise, you did too much. Do not exercise so hard that you need painkillers.",
   "수술 후 샤워는 언제 할 수 있나요?": "When can I shower after surgery?",
   "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다.": "From 1–2 days after your stitches or external pins are removed. It may be later depending on your condition.",
-  "밤이나 휴일에도 골절수술로 입원할 수 있나요?": "Can I be admitted for fracture surgery at night or on a holiday?",
-  "네, 365일 24시간 입원할 수 있습니다. 010-8561-1185로 전화해 주세요.": "Yes, 24 hours a day, 365 days a year. Please call 010-8561-1185.",
-  "퇴원은 어떻게 하나요?": "How does discharge work?",
-  "면회는 언제 할 수 있나요?": "When are visiting hours?",
-  "보호자가 함께 있을 수 있나요?": "Can a family member or caregiver stay with me?",
-  "서류": "Documents",
-  "진단서나 보험 서류는 어떻게 발급받나요?": "How do I get a medical certificate or insurance documents?",
-  "가족이 대신 서류를 받을 수 있나요?": "Can a family member collect documents for me?",
-  "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다.": "Tap ‘Book online’ on the home screen, or call +82-10-5011-1185. If you use KakaoTalk, you can also book, change or cancel on the hospital’s channel.",
-  "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 오시기 전에 전화로 확인해 주세요.": "Yes, every weekend: Saturday 09:00–13:00 and 17:00–21:00, and Sunday 14:00–19:00. Please call before you come.",
-  "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다.": "We call your room when the bill is ready. Pay at the admission & discharge desk, then give the discharge slip to the nurses’ station. They will give you your medicines and next appointment date.",
-  "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다.": "You can request receipts, itemized bills, visit and admission confirmations, and reissued certificates online. You need a mobile phone registered in your own name. First-time medical certificates are issued by the department that treated you.",
-  "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. '서류 발급' 메뉴를 확인해 주세요.": "Yes. They need a consent form signed by you, proof of relationship and other documents. See ‘Documents’ in the menu."
 };
 /* ===== 여기까지 ===== */
 </script>
@@ -995,7 +1011,7 @@ const UI={
  "포인트 지키기":"Keep your points safe","포인트와 집은 이 휴대폰에만 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우기 전에 백업 코드를 복사해 두세요.":"Points and your home are saved only on this phone. Copy a backup code before you change phones or clear browsing data.","백업 코드 복사":"Copy backup code","백업 코드를 복사했습니다":"Backup code copied","백업 코드 붙여넣기":"Paste your backup code","불러오기":"Restore","불러왔습니다":"Restored","코드가 맞지 않습니다":"That code is not valid",
  "비수술 재활":"No surgery","수술하지 않은 부위의 재활입니다.":"Rehab for joints that have not had surgery.","준비하고 있습니다. 나중에 엽니다.":"Coming later.","여기가 열리면 이곳에서 한 재활도 포인트로 모입니다.":"Once open, rehab you do here will also earn points.",
  "수술 후 재활, 매일 함께합니다":"Your rehab after surgery, day by day","부위를 고르고 오늘 운동을 기록하세요":"Choose a body part and log today’s exercises","어디를 재활하세요?":"What are you rehabbing?",
- "문의·전화":"Contact","병원 안내":"Hospital","급한 증상은 글로 남기지 말고 전화하거나 바로 오세요.":"For urgent symptoms, do not send a message. Call us or come in.","전화 상담":"Call","전화로 문의하기":"Call about rehab","카카오톡 문의":"KakaoTalk","문의 남기기":"Leave a question","수술 이름, 수술받은 날, 궁금한 점을 함께 적어 주세요.":"Please include your surgery, its date and your question.","대표전화":"Main number","진료 예약":"Appointments","카카오톡으로 문의하기":"Ask on KakaoTalk",
+ "문의·전화":"Contact","병원 안내":"Hospital","재활에 대해 궁금한 점은 카카오톡이나 전화로 문의 주세요.":"For questions about your rehab, message us on KakaoTalk or call.","신세계서울병원 원무팀이 받습니다.":"Answered by the Shinsegae Seoul Hospital administration team.","도수치료실이 받습니다.":"Answered by the manual therapy room.","도수치료실":"Manual therapy room","전화 상담":"Call","전화로 문의하기":"Call about rehab","카카오톡 문의":"KakaoTalk","문의 남기기":"Leave a question","성함, 수술 날짜, 궁금한 점을 적어 주세요.":"Please write your name, surgery date and question.","대표전화":"Main number","진료 예약":"Appointments","카카오톡으로 문의하기":"Ask on KakaoTalk",
  "수술받은 날":"Date of surgery","수술받은 날을 넣으면 며칠째인지, 다음에 무엇을 하는지 보여 드립니다.":"Enter your surgery date to see which day you are on and what comes next.","저장":"Save","날짜 고치기":"Change date","지우기":"Delete","다음":"Next","전체 시기 보기":"See the full timeline","날짜를 골라 주세요.":"Please choose a date.","오늘이나 지난 날짜를 넣어 주세요.":"Please enter today or an earlier date.","시기가 되어도 외래에서 확인을 받은 뒤 시작하세요.":"Even when the time comes, start only after your doctor has checked you.","적힌 시기가 모두 지났습니다. 다음 단계는 외래에서 확인하세요.":"All listed dates have passed. Ask at the clinic about your next step.","수술받은 날을 저장했습니다":"Surgery date saved","수술받은 날을 지웠습니다":"Surgery date deleted","내 재활":"My rehab","오늘입니다":"today","지남":"passed","날짜는 이 휴대폰에만 저장됩니다.":"The date is saved only on this phone.",
  "연속 달성":"Current streak","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","60분을 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 60 minutes.","도전 성공! 도장과 포인트를 받았습니다":"Complete! You earned a stamp and points",
  "수술재활 도전":"Surgery rehab","우측":"Right","좌측":"Left","우측·좌측 고르기":"Choose right or left","재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.":"First choose your side. Right and left are counted separately.","우측·좌측을 먼저 고르세요.":"Choose right or left first.","어제 정산":"Yesterday","도전 성공!":"Complete!","100% 달성한 날":"Days at 100%","매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.":"Each day closes at midnight Korea time, and a new one starts.","어제 도전을 정산했습니다. 오늘 도전을 시작하세요!":"Yesterday is settled. Start today's challenge!","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","수술재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
@@ -1109,7 +1125,7 @@ const card=(g,k,x,w)=>`${x.앞&&(!x.앞[2]||x.앞[2]===w)?`<h3>${esc(L(x.앞))}<
 const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.안내||joint(id)?.안내||[]).includes(x.id)).map(x=>`<a class="btn" href="#guide/${x.id}">${esc(x.제목[lang==="en"?1:0])}</a>`).join("");
 
 const sign=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[k]}"/></svg>`;
-const night=()=>c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절수술 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:"";
+const night=()=>c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절수술 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}<br>${t("신세계서울병원 원무팀이 받습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:"";
 
 // ===== 포인트와 내 집 꾸미기 =====
 // 받은 날은 "knee-r": ["2026-12-20", …]로 따로 적습니다. 한번 적으면 지우지 않으므로 운동 기록을 빼거나 지워도 포인트는 남습니다.
@@ -1261,14 +1277,14 @@ const pages={
   return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>${c.수술시기[id]?`<div class="opbox" data-id="${id}">${opCard(id)}</div>`:""}`+`<p class="care">${esc(L(R.주의))}</p>${[...g.설명||[],...z?.설명||[]].map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
    +(l.length>1?`<div class="chips" data-live>${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
    +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2&&l.length>1?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
-   +`<div class="links">${guideLinks(id)}${video}<div class="pair" style="margin:0" data-live>${btn(c.카카오채널,"카카오톡 문의","btn kakao")}<a class="btn" href="tel:${c.재활문의전화.replace(/[^0-9+]/g,"")}">${t("전화 상담")}</a></div>${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
+   +`<div class="links">${guideLinks(id)}${video}<div class="pair" style="margin:0" data-live>${btn(c.카카오채널,"카카오톡 문의","btn kakao")}<a class="btn" href="tel:${c.재활문의전화.replace(/[^0-9+]/g,"")}"><span>${t("전화 상담")}<small style="display:block;font-weight:500">${t("도수치료실")}</small></span></a></div>${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
  home:()=>head(c.병원이름,"수술 후 재활, 매일 함께합니다").replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#rehab"><b>${t("수술재활 도전하기")}</b>${t("부위를 고르고 오늘 운동을 기록하세요")}</a>${gameCard()}${myOps()}
   <h2>${t("어디를 재활하세요?")}</h2><div class="tiles quick">${R.관절.map(x=>link("#rehab/"+x.id,pic(x.id)+esc(t(x.이름)),"tile")).join("")}${link("#video",sign("video")+t("수술재활영상").replace("재활영상","재활<wbr>영상"),"tile")}</div>
   ${night()}
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
   <div class="pair" style="margin-top:26px"><a class="btn" href="#contact">${t("문의·전화")}</a><a class="btn" href="#info">${t("병원 안내")}</a></div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
  contact:()=>{const call=(n,v,cls="btn solid")=>v?`<a class="${cls}" href="tel:${v.replace(/[^0-9+]/g,"")}"><span>${t(n)} <b class="num">${esc(v)}</b></span></a>`:"";
-  return head("문의·전화","급한 증상은 글로 남기지 말고 전화하거나 바로 오세요.")+`<h2>${t("문의 남기기")}</h2><p style="margin-bottom:12px">${t("수술 이름, 수술받은 날, 궁금한 점을 함께 적어 주세요.")}</p>${btn(c.카카오채널,"카카오톡으로 문의하기","btn kakao")}<h2>${t("전화로 문의하기")}</h2>${call("전화 상담",c.재활문의전화)}
+  return head("문의·전화","재활에 대해 궁금한 점은 카카오톡이나 전화로 문의 주세요.")+`<h2>${t("문의 남기기")}</h2><p style="margin-bottom:12px">${t("성함, 수술 날짜, 궁금한 점을 적어 주세요.")}</p>${btn(c.카카오채널,"카카오톡으로 문의하기","btn kakao")}<h2>${t("전화로 문의하기")}</h2><p style="margin-bottom:12px">${t("도수치료실이 받습니다.")}</p>${call("전화 상담",c.재활문의전화)}
   ${night()}<a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
   <h2>${t("대표전화")}</h2>${call("전화하기",lang==="en"&&c.영어전화번호||c.전화번호,"btn")}<h2>${t("진료 예약")}</h2>${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}`},
  info:()=>head("병원 안내")+`<div class="tiles">${[["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["paper","서류 발급"],["faq","FAQ"],["floor","층별 안내"]].map(([h,l])=>link("#"+h,sign(h)+t(l),"tile")).join("")}</div><div style="margin-top:28px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>`,
@@ -1278,7 +1294,7 @@ const pages={
  doc:()=>head("입원·수술","누르면 안내가 열립니다.")+c.안내문.map((g,i)=>`<section class="panel${i?"":" warm"}"><h2>${esc(t(g.이름))}</h2>${files(g)}</section>`).join(""),
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]), v=g.재활&&c.재활영상.find(x=>x.id===(g.id==="r-wrist"?"wrist":g.재활.split("-")[0])&&x.영상.length);
   return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.내원?`<div style="margin-top:32px">${btn("#visit","오시는 길·진료시간","btn solid")}</div>`:"")+`<div class="links">${g.재활?`<a class="btn solid" href="#rehab/${g.재활}">${t("수술재활 도전하기")}</a>`:""}${v?`<a class="btn" href="#video/${v.id}">${t("영상으로 보기")}</a>`:""}<a class="btn" href="#doc">${t("다른 안내문 보기")}</a></div>`},
- faq:()=>head("FAQ","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
+ faq:()=>head("FAQ","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`${g.이름?`<h2>${esc(t(g.이름))}</h2>`:""}<div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
  doctor:()=>head("진료시간")+hours()+`<p style="margin-top:16px">${t("진료과에 따라 쉬는 날이 있을 수 있습니다. 오시기 전에 전화로 확인해 주세요.")}</p><div style="margin-top:20px">${btn(tel(),"전화하기","btn solid")}</div>`,
  check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
  paper:()=>{const ul=(l,tag="ul")=>`<${tag} class="need">${l.map(x=>`<li>${esc(t(x))}</li>`).join("")}</${tag}>`;
