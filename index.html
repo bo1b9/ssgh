@@ -38,14 +38,14 @@ const 내용 = {
   변경안내: "내용은 변경될 수 있습니다.", // 모든 화면 맨 아래에 작게 나옵니다.
   골절입원전화: "010-8561-1185", // 야간·휴일 골절수술 입원(24시간)
   재활문의전화: "010-5712-1189", // 재활 전화 상담(도수치료실). 글로 하는 상담은 위 카카오채널로 갑니다.
-  // 내 집 꾸미기. 한 관절(좌우 따로)을 하루 100% 채우면 포인트를 드립니다. 물건을 모두 사려면 꼭 전체포인트(3,000)가 듭니다. 값을 고쳐 합계가 달라지면 1층집 값이 저절로 맞춰집니다.
+  // 내 집 꾸미기. 한 관절(좌우 따로)을 하루 100% 채우면 포인트를 드립니다. 물건을 모두 사려면 꼭 전체포인트(3,150)가 듭니다. 값을 고쳐 합계가 달라지면 1층집 값이 저절로 맞춰집니다.
   // 첫재활포인트는 재활을 처음 기록했을 때 딱 한 번 드립니다.
   // 물건: [이름표, 묶음, [한국어, 영어], 포인트, 실제 대강 가격(만 원, 직접 어림한 값), 먼저 있어야 하는 것]. 이름표(첫 칸)는 저장에 쓰므로 바꾸지 마세요.
-  꾸미기: {첫재활포인트: 7, 백퍼센트포인트: 1, 전체포인트: 3000, 묶음: [["house","집","House"],["front","앞마당","Front yard"],["back","뒷마당","Back yard"],["park","주차장","Parking"],["view","주변 경관","Scenery"]], 물건: [
+  꾸미기: {첫재활포인트: 7, 백퍼센트포인트: 1, 전체포인트: 3150, 묶음: [["house","집","House"],["front","앞마당","Front yard"],["back","뒷마당","Back yard"],["park","주차장","Parking"],["view","주변 경관","Scenery"]], 물건: [
     ["f1","house",["1층집","One-storey house"],350,25000], ["f2","house",["2층 올리기","Add a 2nd floor"],270,12000,"f1"], ["f3","house",["3층 올리기","Add a 3rd floor"],270,12000,"f2"], ["f4","house",["4층 올리기","Add a 4th floor"],270,12000,"f3"], ["modern","house",["모던 외관","Modern look"],230,8000,"f1"],
     ["lawn","front",["잔디","Lawn"],60,300], ["flower","front",["꽃밭","Flower beds"],30,50], ["tree","front",["나무","Tree"],40,100], ["path","front",["돌길","Stone path"],50,200], ["fence","front",["울타리","Picket fence"],70,400], ["post","front",["편지함","Letterbox"],10,15], ["dog","front",["강아지","Dog"],40,100], ["cat","front",["고양이","Cat"],30,50], ["hen","front",["닭","Chickens"],30,60], ["sheep","front",["양","Sheep"],50,150],
     ["slide","back",["미끄럼틀","Slide"],40,80], ["swing","back",["나무 그네","Tree swing"],20,30], ["tramp","back",["트램펄린","Trampoline"],30,50], ["bbq","back",["바비큐 그릴","Barbecue grill"],40,100], ["oven","back",["피자 화덕","Pizza oven"],60,300],
-    ["drive","park",["주차장","Driveway"],110,1500], ["car","park",["내 차","My car"],160,3500,"drive"], ["guest","park",["손님용 주차 공간","Guest parking"],100,1000,"drive"],
+    ["drive","park",["주차장","Driveway"],110,1500], ["car","park",["내 차","My car"],160,3500,"drive"], ["guest","park",["손님용 주차 공간","Guest parking"],100,1000,"drive"], ["garage","park",["차고 겸 창고","Garage and storage"],150,3000,"drive"],
     ["sea","view",["바다","Sea"],250,10000], ["hill","view",["뒷산","Hills"],190,5000], ["stream","view",["시냇물","Stream"],130,2000], ["sun","view",["해","Sunshine"],40,0], ["bird","view",["새","Birds"],30,0]]},
   버튼반응: "sound", // 처음 상태: sound 소리, buzz 진동, both 둘 다, none 없음 (환자가 설정에서 바꿀 수 있음)
   방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
@@ -997,7 +997,7 @@ const UI={
  "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
  "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
- "메뉴":"Menu","홈":"Home","수술재활영상":"Surgery videos","재활게임":"Rehab game",
+ "메뉴":"Menu","홈":"Home","수술재활영상":"Surgery videos","재활게임":"Rehab game","앱을 종료할까요?":"Close the app?","재활 더 할래요":"Keep doing rehab","예, 종료":"Yes, close","뒤로가기를 한 번 더 누르면 종료됩니다":"Press back once more to close",
 };
 const has=(o,k)=>Object.hasOwn(o,k)&&o[k];
 const t=k=>lang==="en"?has(영어,k)||has(UI,k)||k:k;
@@ -1166,6 +1166,7 @@ const art={
  cat:["244 244 46 38",()=>mv(264,274,ln("M-11-3q-9-3-5-13","#6b7076",3.500)+el("M-12 0q-1-14 10-14t10 14z","#868c93")+ci(8,-15,6.500,"#868c93")+el("M2-18l1-7 5 4zM9-21l5-4 1 7z","#868c93")+ci(6,-15,1,"#222")+ci(11,-15,1,"#222")),0],
  hen:["46 264 56 30",()=>hen(60,284,"#fffaf0")+hen(84,278,"#b5622e"),0],
  sheep:["298 172 74 34",()=>woolly(316,196,1.1)+woolly(350,190,.9),()=>woolly(230,182,.8)+woolly(262,180,.7)],
+ garage:["276 184 74 58",()=>bx(284,206,54,33,"#fbf4e2")+el("M279 207l32-19 32 19z","#b0443a")+bx(288,214,31,25,"#fff",1)+ln("M288 220h31M288 226h31M288 232h31","#c9d0d4",1.500)+bx(323,215,11,24,"#4f7d5a",1)+ci(332,228,1,"#f2c14e"),0],
  drive:["278 232 122 108",()=>el("M284 237h54l6 103h-58z","#a7adb2")+ln("M284 237l2 103","#d8dcdf",2),0],
  car:["280 226 64 62",()=>mv(313,288,car(0,0,"#2c6fb7","#215a97"),1.02),0],
  guest:["338 200 62 140",()=>el("M340 237h60v103h-54z","#b9bec2")+ln("M341 240l5 100","#fff",2.500,'stroke-dasharray="12 8"')+bx(384,212,3,34,"#6b7076")+bx(374,200,22,20,"#1f6fd0",3)+ln("M382 216v-12h4q4 0 4 3.500t-4 3.500h-4","#fff",2.500)+mv(374,300,car(0,0,"#c9cfd3","#aab1b6"),.9),0],
@@ -1178,7 +1179,7 @@ const art={
 const floors=has=>!has("f1")?0:!has("f2")?1:!has("f3")?2:!has("f4")?3:4;
 const scene=()=>{const back=yard==="back", has=id=>game.own[id]!==undefined, draw=id=>{if(!has(id))return ""; const f=art[id][back?2:1]; if(back&&f===0&&["lawn","hill","sea","sun","bird"].includes(id))return `<g>${art[id][1]()}</g>`; return f?`<g>${f()}</g>`:""};
  const n=floors(has), sun=has("sun"), h=n?`<g>${back?house(14,112,244,n,has("modern"),1):house(118,150,238,n,has("modern"))}</g>`:back?"":bx(188,212,4,30,"#7a5636")+bx(160,196,60,24,"#fff",3)+`<text x="190" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#5b4a33">${lang==="en"?"My land":"우리 집터"}</text>`;
- return `<svg viewBox="0 0 400 340" role="img" aria-label="${t("내 집 꾸미기")}"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sun?"#6fc0f0":"#aebdc8"}"/><stop offset="1" stop-color="${sun?"#e3f5fd":"#dfe6ea"}"/></linearGradient></defs>${bx(0,0,400,176,"url(#sky)")}${draw("sun")}${draw("hill")}${draw("sea")}${el("M0 170H400V340H0z","#cdb88f")}${el("M40 210l30 4M210 300l26 3M120 320l22-3M320 280l24 3","none",'stroke="#b9a277" stroke-width="2"')}${draw("lawn")}${draw("bird")}${draw("sheep")}${draw("stream")}${back?draw("fence"):draw("drive")+draw("guest")+draw("path")}${back?"":draw("tree")}${h}${back?["oven","bbq","swing","tramp","slide"].map(draw).join(""):["flower","cat","hen","dog","car","post","fence"].map(draw).join("")}</svg>`};
+ return `<svg viewBox="0 0 400 340" role="img" aria-label="${t("내 집 꾸미기")}"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sun?"#6fc0f0":"#aebdc8"}"/><stop offset="1" stop-color="${sun?"#e3f5fd":"#dfe6ea"}"/></linearGradient></defs>${bx(0,0,400,176,"url(#sky)")}${draw("sun")}${draw("hill")}${draw("sea")}${el("M0 170H400V340H0z","#cdb88f")}${el("M40 210l30 4M210 300l26 3M120 320l22-3M320 280l24 3","none",'stroke="#b9a277" stroke-width="2"')}${draw("lawn")}${draw("bird")}${draw("sheep")}${draw("stream")}${back?draw("fence"):draw("garage")+draw("drive")+draw("guest")+draw("path")}${back?"":draw("tree")}${h}${back?["oven","bbq","swing","tramp","slide"].map(draw).join(""):["flower","cat","hen","dog","car","post","fence"].map(draw).join("")}</svg>`};
 const mini=x=>`<img src="img/game/${x.id}.webp" alt="" width="210" height="140" loading="lazy">`;
 // 물건을 누르면 살지 물어봅니다. 산 것만 집에 놓이므로, 다른 물건을 눌러도 집은 그대로입니다.
 const askBuy=x=>{document.querySelector(".ask-buy")?.remove(); const en=lang==="en", gap=x.cost-purse(), lack=x.need&&game.own[x.need]===undefined&&thing(x.need), days=Math.ceil(gap/G.백퍼센트포인트), can=!lack&&gap<=0;
@@ -1207,12 +1208,17 @@ const start3d=async()=>{if(in3d==="on")return show3d(); if(in3d)return; in3d="lo
  try{if(!window.THREE)await script("lib/three.js"); if(!window.Home3D)await script("lib/home3d.js"); Home3D.start(); Home3D.side(s=>{yard=s; document.querySelectorAll("[data-yard]").forEach(b=>{const on=b.dataset.yard===s; b.classList.toggle("solid",on); b.setAttribute("aria-pressed",on)})}); in3d="on"; drawGame()}catch{in3d="fail"}};
 const drawGame=()=>{const o=app.querySelector(".game"); if(o){o.innerHTML=gameBody(); if(in3d==="on")show3d()}};
 const closeBig=()=>{if(!bigView)return; bigView.remove(); bigView=null; document.documentElement.style.overflow=""; drawGame()};
-document.addEventListener("lost3d",()=>{closeBig(); in3d="fail"; drawGame()});
+// 큰 화면은 기록을 한 칸 쌓고 엽니다. 휴대폰 뒤로가기를 누르면 앱이 꺼지지 않고 작은 화면으로 돌아옵니다.
+let leaving=false;
+const leaveBig=()=>{if(!bigView||leaving)return; if(history.state?.big){leaving=true;history.back()}else closeBig()};
+addEventListener("popstate",()=>{leaving=false; if(bigView&&!history.state?.big){closeBig(); app.querySelector('[data-view="big"]')?.focus({preventScroll:true})}});
+if(history.state?.big)history.back(); // 큰 화면에서 새로고침했을 때 남은 한 칸을 치웁니다.
+document.addEventListener("lost3d",()=>{leaveBig(); closeBig(); in3d="fail"; drawGame()});
 document.addEventListener("turned",()=>{try{localStorage.setItem("turned","1")}catch{} document.querySelector(".turnhint")?.remove()});
-addEventListener("keydown",e=>{if(e.key==="Escape")closeBig()}); addEventListener("resize",()=>window.Home3D?.redraw()); document.addEventListener("visibilitychange",()=>window.Home3D?.redraw());
+addEventListener("keydown",e=>{if(e.key==="Escape")leaveBig()}); addEventListener("resize",()=>window.Home3D?.redraw()); document.addEventListener("visibilitychange",()=>window.Home3D?.redraw());
 document.addEventListener("click",e=>{const v=e.target.closest("[data-view]")?.dataset.view; if(!v)return;
- if(v==="big"){bigView=document.createElement("div"); bigView.className="big3d"; bigView.dataset.sec="game"; bigView.setAttribute("role","dialog"); bigView.setAttribute("aria-label",t("내 집 꾸미기")); bigView.innerHTML=`<div class="room"></div>${tools()}`; document.body.append(bigView); document.documentElement.style.overflow="hidden"; show3d(); bigView.querySelector('[data-view="close"]').focus(); return}
- if(v==="close"){closeBig(); app.querySelector('[data-view="big"]')?.focus({preventScroll:true}); return}
+ if(v==="big"){if(bigView||leaving)return; try{history.pushState({big:1},"")}catch{} bigView=document.createElement("div"); bigView.className="big3d"; bigView.dataset.sec="game"; bigView.setAttribute("role","dialog"); bigView.setAttribute("aria-label",t("내 집 꾸미기")); bigView.innerHTML=`<div class="room"></div>${tools()}`; document.body.append(bigView); document.documentElement.style.overflow="hidden"; show3d(); bigView.querySelector('[data-view="close"]').focus(); return}
+ if(v==="close"){leaveBig(); return}
  if(v.startsWith("spin"))Home3D.spin(v==="spin+"?-.5:.5); else Home3D.zoom(v==="zoom+"?1.25:.8)});
 const gameCard=()=>`<a class="homecard btn" data-live href="#game">${sign("game")}<span><b>${t("내 집 꾸미기")}</b><small>${t("남은 포인트")} ${purse().toLocaleString("en")}</small></span></a>`;
 app.addEventListener("click",e=>{const b=e.target.closest("[data-pick],[data-yard],[data-shelf],[data-pack],[data-unpack]"); if(!b)return; const d=b.dataset, was=d.yard?"":yard;
@@ -1352,7 +1358,7 @@ function edge(){const n=$("nav"); n.classList.toggle("l",n.scrollLeft>4); n.clas
 document.fonts?.ready.then(()=>{fit();edge()}); // 글꼴이 늦게 오면 폭이 달라지므로 다시 잽니다
 document.fonts?.addEventListener?.("loadingdone",()=>{fit();edge()});
 $("nav").addEventListener("scroll",edge,{passive:true}); addEventListener("resize",edge);
-let timer; const toast=m=>{$("#toast").textContent=m;$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)};
+let timer; const toast=(m,ms=2000)=>{$("#toast").textContent=m;$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,ms)};
 const copyText=async v=>{try{await navigator.clipboard.writeText(v);return true}catch{} // 카카오톡 안에서처럼 막힌 곳은 아래 방법으로 복사합니다.
  const x=document.createElement("textarea"); x.value=v; x.readOnly=true; x.style.cssText="position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(x); x.select(); x.setSelectionRange(0,v.length); let ok=false; try{ok=document.execCommand("copy")}catch{} x.remove(); return ok};
 document.addEventListener("click",e=>{const k=e.target.closest("[data-lang],[data-big]"); if(!k)return; const isBig="big" in k.dataset;
@@ -1428,6 +1434,20 @@ const reread=()=>{load(); loadOps(); collect(); drawGame(); const j=location.has
 addEventListener("pageshow",e=>{if(e.persisted)reread()}); addEventListener("storage",reread);
 const nextDay=()=>{if(today===dayOf())return; today=dayOf(); if(location.hash.startsWith("#rehab")){show(); toast(t("어제 도전을 정산했습니다. 오늘 도전을 시작하세요!"))}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)nextDay()}); setInterval(nextDay,5000);
+// ===== 앱 종료 확인 =====
+// 처음 화면 아래에 기록을 한 칸(exit) 깔아 둡니다. 휴대폰 뒤로가기로 그 칸까지 내려오면 앱이 꺼지기 직전이므로 종료할지 묻습니다.
+// 크롬은 손님이 화면을 한 번이라도 누르기 전에 쌓은 기록을 무시하므로, 처음 눌렀을 때 깝니다.
+let guarded=false; try{guarded=sessionStorage.getItem("guard")==="1"}catch{}
+const guard=()=>{if(guarded&&!history.state?.exit||document.querySelector(".ask-exit")||navigator.userActivation?.isActive===false)return;
+ try{history.replaceState({exit:1},""); history.pushState({in:1},""); guarded=true; sessionStorage.setItem("guard","1")}catch{}};
+for(const n of ["click","pointerup","keydown"])addEventListener(n,guard,true);
+const askExit=()=>{if(document.querySelector(".ask-exit"))return; document.querySelectorAll(".party").forEach(x=>x.remove()); const o=document.createElement("dialog"); let out=false; o.className="party ask-exit"; o.setAttribute("aria-labelledby","exitname");
+ o.innerHTML=`<h2 id="exitname">${t("앱을 종료할까요?")}</h2><button type="button" class="btn solid" data-stay>${t("재활 더 할래요")}</button><button type="button" class="btn" data-exit>${t("예, 종료")}</button>`;
+ const stay=()=>{if(out||!o.isConnected)return; out=true; o.remove(); if(history.state?.exit)history.forward()};
+ const quit=()=>{if(out)return; out=true; o.remove(); window.close(); history.back(); setTimeout(()=>{if(history.state?.exit&&!document.hidden)toast(t("뒤로가기를 한 번 더 누르면 종료됩니다"),5000)},350)}; // 휴대폰은 앱이 스스로 꺼지는 것을 막을 때가 있어, 그때는 한 번 더 누르도록 알립니다.
+ document.body.append(o); o.addEventListener("close",stay); o.addEventListener("click",e=>{if(e.target.closest("[data-exit]"))quit(); else if(e.target===o||e.target.closest("[data-stay]"))stay()});
+ try{o.showModal()}catch{o.setAttribute("open","")} o.querySelector(".btn").focus({preventScroll:true})};
+addEventListener("popstate",()=>{if(history.state?.exit)askExit()});
 onhashchange=show; show();
 </script>
 </body></html>
