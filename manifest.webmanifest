@@ -1,0 +1,17 @@
+{
+  "name": "신세계서울병원 재활",
+  "short_name": "신세계서울병원",
+  "description": "수술 후 재활 운동을 그림과 영상으로 보고, 매일 기록하세요.",
+  "lang": "ko",
+  "id": "/ssgh/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b51ab",
+  "icons": [
+    { "src": "img/icon/logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon/logo-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon/logo-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
