@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#0b51ab">
 <title>신세계서울병원</title>
 <!-- 카카오톡·문자로 주소를 보낼 때 나오는 미리보기. 그림은 img/share.jpg (1200×630) -->
-<meta name="description" content="재활 운동, 입원·수술 안내, 진료시간, 오시는 길을 한곳에서 보세요.">
+<meta name="description" content="수술 후 재활 운동을 그림과 영상으로 보고, 매일 기록하세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://bo1b9.github.io/ssgh/">
-<meta property="og:title" content="신세계서울병원 환자 안내">
-<meta property="og:description" content="재활 운동, 입원·수술 안내, 진료시간, 오시는 길을 한곳에서 보세요.">
+<meta property="og:title" content="신세계서울병원 재활">
+<meta property="og:description" content="수술 후 재활 운동을 그림과 영상으로 보고, 매일 기록하세요.">
 <meta property="og:image" content="https://bo1b9.github.io/ssgh/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +30,8 @@ const 내용 = {
   전화번호: "1544-1180",
   변경안내: "내용은 변경될 수 있습니다.", // 모든 화면 맨 아래에 작게 나옵니다.
   골절입원전화: "010-8561-1185", // 야간·휴일 골절수술 입원(24시간)
+  // 문의 화면에 나오는 재활 전화: [이름, 번호]. 번호가 비어 있으면("") 화면에 나오지 않습니다.
+  재활문의: [["물리치료실", ""], ["도수치료 상담", "010-5712-1189"]],
   버튼반응: "sound", // 처음 상태: sound 소리, buzz 진동, both 둘 다, none 없음 (환자가 설정에서 바꿀 수 있음)
   방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
   홈페이지: "https://ssghospital.com/",
@@ -43,7 +45,6 @@ const 내용 = {
   주소: "영등포동4가 우체국 7층",
   상세주소: [["도로명", "서울 영등포구 경인로 841"], ["지번", "서울 영등포구 영등포동4가 425-2"]],
   진료시간: [["평일", "09:00–18:00"], ["점심시간", "13:00–14:00"], ["토요일", "09:00–13:00, 17:00–21:00"], ["일요일", "14:00–19:00"], ["공휴일", "14:00–19:00"], ["설·추석 연휴", "전화 문의"], ["내과·검진센터", "평일 08:30–17:30, 토요일 08:30–12:30"]],
-  의료진휴진안내: "의료진별로 휴가, 토요일 휴무, 설·추석 연휴에 휴진일 수 있습니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.",
   주차: [["이용 방법", "건물 주차장에 주차하세요."], ["외래 진료·퇴원 당일", "최대 4시간"], ["입원 당일", "당일 하루"], ["병문안·면회", "최대 1시간"]],
   지하철: [["1호선 영등포역", "5번 출구 앞, 영등포동4가 우체국 7층"]],
   버스: [["경방타임스퀘어·신세계백화점역 정류장", "605, 660, 661, 761, 5625, 5714, 6628, 6630, 6631, 6637, 6640A, 6640B, 9408, 영등포03, 영등포04, 영등포05"], ["영등포역 정류장", "10, 11-1, 11-2, 83, 88, 530, 160, 503, 600, 662, 5615, 5618, 6512, 6513, 6515, 301, 320"]],
@@ -550,21 +551,6 @@ const 내용 = {
     { 이름: "검사", 파일: [["검사 받으시는 분", "#guide/exam", "#guide/exam"]] },
     { 이름: "수술 후 재활", 파일: [["회전근개·오십견 수술 후 재활", "#guide/r-shoulder", "#guide/r-shoulder"], ["어깨 불안정성(방카트) 수술 후 재활", "#guide/r-bankart", "#guide/r-bankart"], ["팔꿈치 상과염 수술 후 재활", "#guide/r-elbow", "#guide/r-elbow"], ["손목 골절 수술 후 재활", "#guide/r-wrist", "#guide/r-wrist"], ["무릎 인공관절 수술 후 재활", "#guide/r-knee", "#guide/r-knee"], ["전방십자인대 수술 후 재활", "#guide/r-acl", "#guide/r-acl"], ["발목 불안정성(인대) 수술 후 재활", "#guide/r-ankle", "#guide/r-ankle"], ["척추 수술 후 퇴원 안내", "#guide/r-spine", "#guide/r-spine"], ["척추 수술 후 생활 자세", "#guide/r-spine2", "#guide/r-spine2"]] }
   ],
-  // 의료진 한 명이 한 줄입니다. 오전·오후에는 외래 진료 요일만 적습니다(수술 요일 제외).
-  의료진: [
-    { 이름: "박동철", 진료과: "관절센터 · 정형외과", 직책: "무릎로봇인공관절센터장, 무릎줄기세포연구센터장", 전문분야: "무릎·고관절·발/발목", 오전: "수목금토", 오후: "월화목" },
-    { 이름: "왕배위", 진료과: "관절센터 · 정형외과", 직책: "어깨고난도내시경센터장, 어깨줄기세포연구센터장", 전문분야: "어깨·팔꿈치·손 질환, 관절내시경, 인공관절, 골절·스포츠외상", 오전: "화수금토", 오후: "월수목" },
-    { 이름: "서보경", 진료과: "관절센터 · 정형외과", 직책: "", 전문분야: "어깨·팔꿈치·손/손목", 오전: "화수토", 오후: "월목금", 알림: "2027년 1월 11일부터 진료합니다." },
-    { 이름: "이재민", 진료과: "관절센터 · 정형외과", 직책: "", 전문분야: "어깨·팔꿈치·손/손목", 오전: "월수목토", 오후: "화금" },
-    { 이름: "정진화", 진료과: "관절센터 · 정형외과", 직책: "", 전문분야: "무릎·고관절·발/발목", 오전: "월화토", 오후: "수목금" },
-    { 이름: "문정현", 진료과: "척추센터 · 신경외과", 직책: "", 전문분야: "척추내시경 수술, 허리·목 디스크와 협착증, 척추종양·척추외상", 오전: "월수목토", 오후: "월화금" },
-    { 이름: "김동욱", 진료과: "척추센터 · 정형외과", 직책: "척추내시경센터장", 전문분야: "목·허리 디스크 및 협착증", 오전: "화목금토", 오후: "화수금" },
-    { 이름: "김연호", 진료과: "척추센터 · 정형외과", 직책: "", 전문분야: "목·허리 디스크 및 협착증", 오전: "화금토", 오후: "월수목" },
-    { 이름: "권오진", 진료과: "족부센터 · 정형외과", 직책: "족부센터장", 전문분야: "발·발목, 무릎 관절염, 골절·스포츠손상, 인공관절(로봇), 관절내시경", 오전: "월화목토", 오후: "화수금" },
-    { 이름: "황인건", 진료과: "신경과", 직책: "", 전문분야: "두통, 어지럼증, 뇌혈관 질환, 치매, 파킨슨병, 손발저림", 오전: "월화수목금토", 오후: "월화수목금" },
-    { 이름: "양진선", 진료과: "내과/검진센터", 직책: "", 전문분야: "위·대장 내시경, 건강검진, 내과 진료", 오전: "월화수목금토", 오후: "월화수목금" },
-    { 이름: "유지한", 진료과: "내과/검진센터", 직책: "", 전문분야: "위·대장 내시경, 건강검진, 내과 진료", 오전: "월화수목금토", 오후: "월화수목금" }
-  ],
   // 병원 "수술환자 입원안내문" 기준
   준비물: [
     { 이름: "입원할 때", 목록: ["신분증", "복용 중인 약과 처방전", "세면도구", "물컵", "슬리퍼", "휴지", "개인 속옷", "AUX 이어폰", "보호자 이불", "척추 수술: 보존치료 진료기록지"] },
@@ -586,12 +572,12 @@ const 내용 = {
   인터넷증명서: "https://clinic.mycerti.com/?hospitalCode=HOS00396",
   // [층, 안내]
   // 검색: 처음에 보여줄 추천 단어 ["한국어","영어"] 와, 비슷한 말: 맨 앞이 앱에 있는 단어, 뒤는 환자가 대신 적을 만한 단어
-  검색추천: [["주차","Parking"],["면회","Visiting"],["MRI","MRI"],["샤워","Shower"],["진단서","Certificate"],["식사","Meal"],["실밥","Stitches"]],
-  비슷한말: [["서류 발급","서류떼기","서류안내"], ["MRI","엠알아이"], ["CT","시티","씨티"], ["X-ray","엑스레이","엑스선"], ["오시는 길","위치","약도","지도"], ["의료진","의사","원장","선생님"], ["휴진","휴무"], ["수수료","비용","돈","가격","요금"], ["식사","밥","음식"], ["샤워","목욕","씻기","머리감기"], ["면회","문병","방문"], ["주차","주차장","차","자동차","파킹"], ["간병","간병인"], ["혈액·소변","피검사","채혈"], ["실밥","봉합사","스티치"], ["깁스","기브스","석고"], ["지하철","전철","역"], ["물리치료","재활치료"], ["근력","근력운동"], ["균형","밸런스"], ["영상","비디오","유튜브"], ["와이파이","인터넷","wifi"], ["금식","공복"], ["무통","진통제"], ["진단서","보험서류","증명서"], ["담배","흡연"], ["불안정성","탈구","탈골","습관성탈구"]],
+  검색추천: [["무릎","Knee"],["어깨","Shoulder"],["스트레칭","Stretch"],["보조기","Brace"],["샤워","Shower"],["실밥","Stitches"],["주차","Parking"]],
+  비슷한말: [["서류 발급","서류떼기","서류안내"], ["MRI","엠알아이"], ["CT","시티","씨티"], ["X-ray","엑스레이","엑스선"], ["오시는 길","위치","약도","지도"], ["문의","상담","연락처","질문","전화번호"], ["수수료","비용","돈","가격","요금"], ["식사","밥","음식"], ["샤워","목욕","씻기","머리감기"], ["면회","문병","방문"], ["주차","주차장","차","자동차","파킹"], ["간병","간병인"], ["혈액·소변","피검사","채혈"], ["실밥","봉합사","스티치"], ["깁스","기브스","석고"], ["지하철","전철","역"], ["물리치료","재활치료","물리치료실","물치실"], ["근력","근력운동"], ["균형","밸런스"], ["영상","비디오","유튜브"], ["와이파이","인터넷","wifi"], ["금식","공복"], ["무통","진통제"], ["진단서","보험서류","증명서"], ["담배","흡연"], ["불안정성","탈구","탈골","습관성탈구"]],
   층별안내: [["11층", "중앙수술·시술센터"], ["10층", "10병동 (1001–1012호)"], ["9층", "9병동 (901–912호)"], ["7층", "접수·수납, 관절센터, 척추센터, 신경과, 내과, 영상의학센터 (1.5T MRI), 유방촬영실, 골밀도검사실, 초음파실"], ["6층", "내과, 종합건강검진센터, 진단검사·영상의학센터 (3T MRI), 적외선 체열검사 (DITI), 심장초음파"], ["2층", "스포츠재활물리치료센터, 족저압검사"]],
   // [질문, 답변] 답변이 비어 있으면 "답변 준비 중"으로 표시됩니다.
   자주묻는질문: [
-    { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
+    { 이름: "진료·예약", 질문: [["예약은 어떻게 하나요?", "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다."], ["주말에도 진료하나요?", "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 오시기 전에 전화로 확인해 주세요."], ["처음 갈 때 무엇을 가져가야 하나요?", "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요."]] },
     { 이름: "입원·면회", 질문: [["밤이나 휴일에도 골절수술로 입원할 수 있나요?", "네, 365일 24시간 입원할 수 있습니다. 010-8561-1185로 전화해 주세요."], ["퇴원은 어떻게 하나요?", "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다."], ["면회는 언제 할 수 있나요?", "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다."], ["보호자가 함께 있을 수 있나요?", "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다."]] },
     { 이름: "퇴원 후", 질문: [["수술 후 샤워는 언제 할 수 있나요?", "실밥을 뽑거나 밖으로 나온 핀을 제거하고 1~2일 뒤부터 할 수 있습니다. 상태에 따라 더 늦어질 수 있습니다."]] },
     { 이름: "서류", 질문: [["진단서나 보험 서류는 어떻게 발급받나요?", "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다."], ["가족이 대신 서류를 받을 수 있나요?", "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. '서류 발급' 메뉴를 확인해 주세요."]] }
@@ -662,25 +648,13 @@ const 영어 = {
   "다른 병원에서 받은 검사 CD나 서류가 있으면 가져오셔서 진료 전에 7층 원무과에 내 주세요.": "If you have test CDs or documents from another hospital, bring them and submit them to the administration department on the 7th floor before seeing the doctor.",
   "저녁 8시까지 할 수 있습니다. 환자의 안정을 위해 그 이후에는 제한합니다.": "Until 8 p.m. After that, visiting is restricted so patients can rest.",
   "네. 수술 환자는 보호자가 함께 오셔야 하며, 보호자 이불은 따로 준비해 주세요. 어려우면 공동간병실(4인실 24시간 간병, 하루 6만 원 추가)을 이용할 수 있습니다.": "Yes. Surgical patients must be accompanied. Please bring a separate blanket for your caregiver. If no one can stay, you can use the shared nursing room (4-person room, 24-hour care, an additional 60,000 won per day).",
-  "박동철": "Dr. Park Dong-cheol",
-  "왕배위": "Dr. Wang Bae-wi",
-  "서보경": "Dr. Suh Bo-kyung",
-  "이재민": "Dr. Lee Jae-min",
-  "정진화": "Dr. Jeong Jin-hwa",
-  "문정현": "Dr. Moon Jeong-hyun",
-  "김동욱": "Dr. Kim Dong-wook",
-  "김연호": "Dr. Kim Yeon-ho",
-  "권오진": "Dr. Kwon Oh-jin",
-  "황인건": "Dr. Hwang In-geon",
-  "양진선": "Dr. Yang Jin-seon",
-  "유지한": "Dr. Yoo Ji-han",
   "신세계서울병원": "Shinsegae Seoul Hospital",
   "영등포동4가 우체국 7층": "7F, post office building, Yeongdeungpo-dong 4-ga, Seoul",
   "평일": "Weekdays",
   "점심시간": "Lunch break",
   "토요일": "Saturday",
   "일요일": "Sunday",
-  "의료진별로 휴가, 토요일 휴무, 설·추석 연휴에 휴진일 수 있습니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.": "Individual doctors may be away on leave, on some Saturdays, or during Seollal and Chuseok. To see a specific doctor, please call before you come.",
+  "진료과에 따라 쉬는 날이 있을 수 있습니다. 오시기 전에 전화로 확인해 주세요.": "Some departments may be closed on certain days. Please call before you visit.",
   "공휴일": "Public holidays",
   "설·추석 연휴": "Seollal & Chuseok holidays",
   "전화 문의": "Please call us",
@@ -703,25 +677,6 @@ const 영어 = {
   "입원·퇴원 절차": "Admission & discharge steps",
   "입원생활 안내 영상": "Hospital stay video guide",
   "재활": "Rehabilitation",
-  "관절센터 · 정형외과": "Joint Treatment Center · Orthopedics",
-  "척추센터 · 신경외과": "Spine Treatment Center · Neurosurgery",
-  "척추센터 · 정형외과": "Spine Treatment Center · Orthopedics",
-  "족부센터 · 정형외과": "Foot Center · Orthopedics",
-  "신경과": "Neurology",
-  "내과/검진센터": "Internal Medicine & Check-up Center",
-  "무릎로봇인공관절센터장, 무릎줄기세포연구센터장": "Director, Robotic Knee Replacement and Knee Stem Cell Research",
-  "어깨고난도내시경센터장, 어깨줄기세포연구센터장": "Director, Advanced Shoulder Arthroscopy and Shoulder Stem Cell Research",
-  "척추내시경센터장": "Director, Spine Endoscopy Center",
-  "족부센터장": "Director, Foot Center",
-  "무릎·고관절·발/발목": "Knee, hip, foot and ankle",
-  "어깨·팔꿈치·손 질환, 관절내시경, 인공관절, 골절·스포츠외상": "Shoulder, elbow and hand, arthroscopy, joint replacement, fractures and sports injuries",
-  "어깨·팔꿈치·손/손목": "Shoulder, elbow, hand and wrist",
-  "척추내시경 수술, 허리·목 디스크와 협착증, 척추종양·척추외상": "Endoscopic spine surgery, disc disease and stenosis, spinal tumors and trauma",
-  "목·허리 디스크 및 협착증": "Neck and back disc disease and stenosis",
-  "발·발목, 무릎 관절염, 골절·스포츠손상, 인공관절(로봇), 관절내시경": "Foot and ankle, knee arthritis, fractures and sports injuries, robotic joint replacement, arthroscopy",
-  "두통, 어지럼증, 뇌혈관 질환, 치매, 파킨슨병, 손발저림": "Headache, dizziness, cerebrovascular disease, dementia, Parkinson’s disease, numbness in hands and feet",
-  "위·대장 내시경, 건강검진, 내과 진료": "Gastroscopy and colonoscopy, health check-ups, internal medicine",
-  "2027년 1월 11일부터 진료합니다.": "Seeing patients from January 11, 2027.",
   "입원할 때": "For your admission",
   "신분증": "Photo ID",
   "복용 중인 약과 처방전": "Current medicines and prescriptions",
@@ -777,7 +732,7 @@ const 영어 = {
   "진단서나 보험 서류는 어떻게 발급받나요?": "How do I get a medical certificate or insurance documents?",
   "가족이 대신 서류를 받을 수 있나요?": "Can a family member collect documents for me?",
   "카카오톡 채널 '신세계서울병원'에서 예약, 조회, 변경, 취소를 할 수 있습니다. 부모님이나 자녀 대신 예약할 수도 있습니다. 전화 예약은 1544-1180입니다.": "Tap ‘Book online’ on the home screen, or call +82-10-5011-1185. If you use KakaoTalk, you can also book, change or cancel on the hospital’s channel.",
-  "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 원하는 의료진이 있으면 오시기 전에 전화로 확인해 주세요.": "Yes, every weekend: Saturday 09:00–13:00 and 17:00–21:00, and Sunday 14:00–19:00. To see a specific doctor, please call before you come.",
+  "네, 항상 진료합니다. 토요일은 09:00–13:00와 17:00–21:00, 일요일은 14:00–19:00입니다. 오시기 전에 전화로 확인해 주세요.": "Yes, every weekend: Saturday 09:00–13:00 and 17:00–21:00, and Sunday 14:00–19:00. Please call before you come.",
   "퇴원 계산서가 나오면 병실로 전화를 드립니다. 입퇴원 창구에서 정산하고 퇴원증을 간호스테이션에 내시면 퇴원 약과 다음 진료 날짜를 안내해 드립니다.": "We call your room when the bill is ready. Pay at the admission & discharge desk, then give the discharge slip to the nurses’ station. They will give you your medicines and next appointment date.",
   "진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급은 인터넷으로 신청할 수 있습니다. 본인 명의 휴대전화가 필요합니다. 처음 받는 진단서는 해당 진료과에서 발급합니다.": "You can request receipts, itemized bills, visit and admission confirmations, and reissued certificates online. You need a mobile phone registered in your own name. First-time medical certificates are issued by the department that treated you.",
   "네. 환자가 직접 서명한 동의서와 가족관계를 확인할 서류 등이 필요합니다. '서류 발급' 메뉴를 확인해 주세요.": "Yes. They need a consent form signed by you, proof of relationship and other documents. See ‘Documents’ in the menu."
@@ -789,7 +744,7 @@ const 영어 = {
 @font-face{font-family:P;font-weight:400 500;font-display:swap;src:url(font/m.woff2) format("woff2")}
 @font-face{font-family:P;font-weight:600 900;font-display:swap;src:url(font/b.woff2) format("woff2")}
 :root{--ink:#101b36;--sub:#4a5775;--brand:#0a5cb0;--deep:#084a82;--glow:#6cb8f2;--tint:#e0effc;--rim:#a6cdec;--line:#d5deee;--bg:#f4f7fc;--gold:#f2b63d;--f:#0b66c0;--f2:#1f80da;--on:#fff}
-/* 메뉴 색은 아래 탭 순서대로 홈 파랑, 진료시간 금색(펄), 오시는 길 주황, 입원·수술 노랑, 재활영상 초록, 재활 도전 보라, 서류 발급 은색(펄), FAQ 짙은 회색(펄). 파랑은 첫 화면에만, 빨강은 주의 문구와 빨리 오셔야 할 때에만 씀. 다른 메뉴로 옮겨 가는 버튼은 갈 곳의 색을 띱니다.
+/* 메뉴 색은 아래 탭 순서대로 홈 파랑, 재활 도전 보라, 재활영상 초록, 문의·전화 청록, 병원 안내 짙은 회색(펄). 병원 안내 속은 진료시간 금색(펄), 오시는 길 주황, 입원·수술 노랑, 서류 발급 은색(펄), FAQ 짙은 회색(펄). 파랑은 첫 화면에만, 빨강은 주의 문구와 빨리 오셔야 할 때에만 씀. 다른 메뉴로 옮겨 가는 버튼은 갈 곳의 색을 띱니다.
    brand 글자색, f·f2 채움색, deep 버튼 옆면, glow 밝은 빛, tint 연한 바탕, rim 연한 버튼 옆면, on 채움색 위의 글자색 */
 [data-sec=doctor],a[href="#doctor"]{--brand:#6f5210;--f:#c9a24a;--f2:#e0c073;--deep:#8a6a1f;--glow:#fff0c4;--tint:#f1e5c6;--rim:#cdb67c;--on:#241a00}
 [data-sec=warn],a[href="#guide/warn"]{--brand:#b3261e;--f:#b3261e;--f2:#cc3a30;--deep:#7a120d;--glow:#ec8078;--tint:#fde9e7;--rim:#ebb9b4;--on:#fff}
@@ -799,6 +754,8 @@ const 영어 = {
 [data-sec=rehab],a[href^="#rehab"]{--brand:#6c2fa0;--f:#6c2fa0;--f2:#8545bd;--deep:#421866;--glow:#bb86e6;--tint:#f1e7fa;--rim:#d0b6e6;--on:#fff}
 [data-sec=paper],a[href="#paper"]{--brand:#5c6575;--f:#c0c6d0;--f2:#dde1e7;--deep:#8b93a1;--glow:#fff;--tint:#eceef2;--rim:#c9ced7;--on:#1d222b}
 [data-sec=faq],a[href="#faq"]{--brand:#2b2f37;--f:#454a54;--f2:#666c78;--deep:#24272d;--glow:#a7adb9;--tint:#e9ebef;--rim:#c2c7d0;--on:#fff}
+[data-sec=contact],a[href="#contact"]{--brand:#0b6670;--f:#0b7480;--f2:#128b98;--deep:#06464e;--glow:#5fc4cd;--tint:#dcf1f3;--rim:#a5d2d6;--on:#fff}
+[data-sec=info],a[href="#info"]{--brand:#2b2f37;--f:#454a54;--f2:#666c78;--deep:#24272d;--glow:#a7adb9;--tint:#e9ebef;--rim:#c2c7d0;--on:#fff}
 /* 펄: 비스듬한 빛줄기와 작은 반짝임 (금색·은색·짙은 회색) */
 [data-sec=doctor] #app>header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='46' fill='%23fff'%3E%3Ccircle cx='7' cy='9' r='.8' opacity='.5'/%3E%3Ccircle cx='29' cy='4' r='.5' opacity='.6'/%3E%3Ccircle cx='46' cy='17' r='.9' opacity='.35'/%3E%3Ccircle cx='18' cy='26' r='.6' opacity='.45'/%3E%3Ccircle cx='38' cy='34' r='.7' opacity='.5'/%3E%3Ccircle cx='10' cy='41' r='.5' opacity='.55'/%3E%3Ccircle cx='53' cy='42' r='.6' opacity='.4'/%3E%3C/svg%3E"),linear-gradient(118deg,#b98f35 0,#dcbc6c 22%,#c39a40 40%,#f0dca4 58%,#cba44c 74%,#f7e9bd 90%,#d3b060)}
 [data-sec=paper] #app>header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='46' fill='%23fff'%3E%3Ccircle cx='7' cy='9' r='.8' opacity='.5'/%3E%3Ccircle cx='29' cy='4' r='.5' opacity='.6'/%3E%3Ccircle cx='46' cy='17' r='.9' opacity='.35'/%3E%3Ccircle cx='18' cy='26' r='.6' opacity='.45'/%3E%3Ccircle cx='38' cy='34' r='.7' opacity='.5'/%3E%3Ccircle cx='10' cy='41' r='.5' opacity='.55'/%3E%3Ccircle cx='53' cy='42' r='.6' opacity='.4'/%3E%3C/svg%3E"),linear-gradient(118deg,#a9b0bc 0,#d3d8df 22%,#b9c0ca 40%,#eef0f3 58%,#c3c9d2 74%,#f6f7f9 90%,#ccd1d9)}
@@ -911,7 +868,8 @@ html[lang=en] .d0>header h1{font-size:33px}
 .d0 .lang{background:#0a4390d9;color:#fff;border-color:#ffffff59;--edge:#06163b66}.d0 .find svg{color:#fff}
 .d0>.main{margin-top:-62px;padding:18px 50px 18px 88px;border-radius:22px;background:#fff;color:var(--sub);--edge:#bccae4;font-size:16px;line-height:1.45;box-shadow:0 5px 0 var(--edge),0 18px 34px -8px #0b1f4d52}
 .d0>.main b{color:var(--ink);font-size:22px}.d0>.main::after{color:var(--brand);right:18px}
-.d0>.main::before{content:"";position:absolute;left:18px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M22 17v20l16-10z' fill='%23fff' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.d0>header p{margin:8px 0 0;max-width:10em;color:#fff;font-size:17px;line-height:1.45}.tile svg{stroke-width:1.7}.quick .tile svg{width:68px;height:68px;padding:8px;margin-bottom:6px}.num{white-space:nowrap}.kakao{background:linear-gradient(#ffeb5c,#fee500);color:#191600;--edge:#c9b400}
+.d0>.main::before{content:"";position:absolute;left:18px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M15 39h24M20 33v-5M27 33V17M34 33V23' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:24px}
 .tile{border-radius:20px;background:#fff;border-color:#e3eaf6}.tile img{display:block;width:104px;height:104px;margin:0 auto 6px;mix-blend-mode:multiply}
 .quick .tile{padding:12px 3px 13px;font-size:16.5px;letter-spacing:-.035em;line-height:1.3}.quick .tile img{width:68px;height:68px}
@@ -928,7 +886,8 @@ nav{box-shadow:0 -8px 24px -10px #0b1f4d33}nav a{grid-template-rows:26px auto;ga
 nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] svg{fill:#fff}
 /* 아래 탭: 탭마다 배경을 메뉴 색으로 칠하고 아이콘과 이름은 흰색. 흰 글자가 잘 보이도록 금색·노랑·은색은 조금 진하게 씁니다. 지금 보는 탭은 흰 테와 금색 테를 두릅니다. */
 nav a{--tab:#0a5cb0;background:var(--tab);color:#fff;font-weight:700}nav a svg{color:#fff}
-nav a[href="#doctor"]{--tab:linear-gradient(118deg,#806117,#94732a 48%,#7a5c14)}nav a[href="#visit"]{--tab:#c24e00}nav a[href="#doc"]{--tab:#987000}nav a[href="#video"]{--tab:#17693f}nav a[href="#rehab"]{--tab:#6c2fa0}nav a[href="#paper"]{--tab:linear-gradient(118deg,#626b7a,#717a89 48%,#5c6575)}nav a[href="#faq"]{--tab:linear-gradient(118deg,#33373f,#4f545f 48%,#2f333a)}
+nav a[href="#rehab"]{--tab:#6c2fa0}nav a[href="#video"]{--tab:#17693f}nav a[href="#contact"]{--tab:#0b7480}nav a[href="#info"]{--tab:linear-gradient(118deg,#33373f,#4f545f 48%,#2f333a)}
+nav a{padding-inline:6px;letter-spacing:-.03em}html:lang(en) nav a{padding-inline:5px}
 nav a[aria-current]{background:var(--tab);color:#fff;font-weight:800;box-shadow:inset 0 0 0 2.5px #fff,0 0 0 3px var(--gold)}nav a[aria-current] svg{fill:none;stroke-width:2.6}
 .quick .tile{background:#fff}.quick .tile[href^="#"]{background:var(--tint);--edge:var(--rim)}.quick .tile[href="#doctor"]{background:linear-gradient(118deg,#dfc786,#f6ebc8 48%,#d9be78);--edge:#b3934a}
 #k0{background:var(--tint);border:0;padding-bottom:18px}
@@ -984,21 +943,22 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
+ "수술 후 재활, 매일 함께합니다":"Your rehab after surgery, day by day","부위를 고르고 오늘 운동을 기록하세요":"Choose a body part and log today’s exercises","어디를 재활하세요?":"What are you rehabbing?",
+ "문의·전화":"Contact","병원 안내":"Hospital","급한 증상은 글로 남기지 말고 전화하거나 바로 오세요.":"For urgent symptoms, do not send a message. Call us or come in.","재활 문의":"Rehab questions","물리치료실":"Physical therapy room","도수치료 상담":"Manual therapy","문의 남기기":"Leave a question","카카오톡으로 문의 남기기":"Message us on KakaoTalk","수술 이름, 수술받은 날, 궁금한 점을 함께 적어 주세요.":"Please include your surgery, its date and your question.","대표전화":"Main number","진료 예약":"Appointments","재활 문의하기":"Ask about rehab",
  "수술받은 날":"Date of surgery","수술받은 날을 넣으면 며칠째인지, 다음에 무엇을 하는지 보여 드립니다.":"Enter your surgery date to see which day you are on and what comes next.","저장":"Save","날짜 고치기":"Change date","지우기":"Delete","다음":"Next","전체 시기 보기":"See the full timeline","날짜를 골라 주세요.":"Please choose a date.","오늘이나 지난 날짜를 넣어 주세요.":"Please enter today or an earlier date.","시기가 되어도 외래에서 확인을 받은 뒤 시작하세요.":"Even when the time comes, start only after your doctor has checked you.","적힌 시기가 모두 지났습니다. 다음 단계는 외래에서 확인하세요.":"All listed dates have passed. Ask at the clinic about your next step.","수술받은 날을 저장했습니다":"Surgery date saved","수술받은 날을 지웠습니다":"Surgery date deleted","내 재활":"My rehab","오늘입니다":"today","지남":"passed","날짜는 이 휴대폰에만 저장됩니다.":"The date is saved only on this phone.",
  "연속 달성":"Current streak","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","60분을 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 60 minutes.","도전 성공! 도장을 찍었습니다":"Complete! You earned a stamp",
- "재활 도전":"Rehab Challenge","우측":"Right","좌측":"Left","우측·좌측 고르기":"Choose right or left","재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.":"First choose your side. Right and left are counted separately.","우측·좌측을 먼저 고르세요.":"Choose right or left first.","어제 정산":"Yesterday","도전 성공!":"Complete!","100% 달성한 날":"Days at 100%","매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.":"Each day closes at midnight Korea time, and a new one starts.","어제 도전을 정산했습니다. 오늘 도전을 시작하세요!":"Yesterday is settled. Start today's challenge!","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
+ "재활 도전":"Rehab","우측":"Right","좌측":"Left","우측·좌측 고르기":"Choose right or left","재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.":"First choose your side. Right and left are counted separately.","우측·좌측을 먼저 고르세요.":"Choose right or left first.","어제 정산":"Yesterday","도전 성공!":"Complete!","100% 달성한 날":"Days at 100%","매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.":"Each day closes at midnight Korea time, and a new one starts.","어제 도전을 정산했습니다. 오늘 도전을 시작하세요!":"Yesterday is settled. Start today's challenge!","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
  "분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.":"No minutes to log; these do not count toward your percentage. Do them whenever you can, at the right time.","받은 수술이나 병을 고르세요.":"Choose your surgery or condition.","처음 분을 더한 날부터 평균을 셉니다.":"Your average starts from the first day you add minutes.","오늘이 첫날입니다. 내일부터 평균과 비교해 드립니다.":"Today is your first day. From tomorrow you can compare with your average.","하루 24시간을 넘을 수 없습니다.":"A day cannot be longer than 24 hours.","평균과 같습니다.":"Same as your average.","영상으로 보기":"Watch videos","손가락 운동 보기":"Finger exercises",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
  "글자 크게":"Larger text","글자 작게":"Smaller text","네이버 예약":"Naver booking","온라인 예약":"Book online","카카오톡 채널":"KakaoTalk channel",
- "의료진 소개":"Our doctors","진료과":"Department","전문분야":"Specialty",
  "입원·퇴원 준비물":"Admission & discharge checklist","체크한 내용은 이 휴대폰에만 저장됩니다.":"Your ticks are saved only on this phone.","모두 지우기":"Clear all",
  "서식 내려받기":"Forms",
  
  "층별 안내":"Floor guide",
  "재활 운동 동영상":"Rehab exercise videos","운동·질환·수술 설명 영상을 부위별로 안내합니다":"Exercise, condition and surgery videos by body part","그 밖의 영상":"Other videos","부위를 골라주세요.":"Choose a body part.",
- "전화하기":"Call us","검색":"Search","예: 주차, 면회, MRI":"e.g. parking, meal, MRI","많이 찾는 말":"Popular searches","찾는 내용이 없습니다":"Nothing found","혹시 이 말을 찾으세요?":"Did you mean","짧은 단어로 다시 찾거나 전화해 주세요.":"Try a shorter word, or call us.","찾은 내용":"Results:","진료시간·의료진":"Hours and doctors","입원·수술":"Your stay","서류 발급":"Documents","복사":"Copy","복사됨":"Copied","주소를 복사했습니다":"Address copied","복사하지 못했습니다":"Could not copy","오시는 길·진료시간":"Directions and opening hours","설정":"Settings","버튼을 누를 때":"When you press a button","소리":"Sound","짧은 진동":"Short vibration","소리와 진동 둘 다":"Sound and vibration","둘 다 끄기":"Neither","누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"Changes apply at once and are remembered.","이 휴대폰에서는 진동이 되지 않습니다.":"This phone does not support vibration.","야간·휴일 골절수술 입원":"Admission for fracture surgery, nights and holidays","365일 24시간 입원할 수 있습니다.":"You can be admitted 24 hours a day, 365 days a year.","24시간 전화":"24-hour line","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","병원 홈페이지":"Hospital website",
+ "전화하기":"Call us","검색":"Search","예: 무릎, 보조기, 샤워":"e.g. knee, brace, shower","많이 찾는 말":"Popular searches","찾는 내용이 없습니다":"Nothing found","혹시 이 말을 찾으세요?":"Did you mean","짧은 단어로 다시 찾거나 전화해 주세요.":"Try a shorter word, or call us.","찾은 내용":"Results:","입원·수술":"Your stay","서류 발급":"Documents","복사":"Copy","복사됨":"Copied","주소를 복사했습니다":"Address copied","복사하지 못했습니다":"Could not copy","오시는 길·진료시간":"Directions and opening hours","설정":"Settings","버튼을 누를 때":"When you press a button","소리":"Sound","짧은 진동":"Short vibration","소리와 진동 둘 다":"Sound and vibration","둘 다 끄기":"Neither","누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"Changes apply at once and are remembered.","이 휴대폰에서는 진동이 되지 않습니다.":"This phone does not support vibration.","야간·휴일 골절수술 입원":"Admission for fracture surgery, nights and holidays","365일 24시간 입원할 수 있습니다.":"You can be admitted 24 hours a day, 365 days a year.","24시간 전화":"24-hour line","수술 후 상처·깁스에 문제가 있을 때":"Problems with your wound or cast after surgery","오시는 길":"Getting here","진료시간":"Opening hours","병원 홈페이지":"Hospital website",
  "입력 예정":"To be added","준비 중":"Coming soon","열기":"Open","영상 보기":"Watch","아직 준비 중입니다":"Not available yet",
- "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","외래 진료":"Clinic days","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
+ "다른 부위 보기":"Other body parts","방문 수·머문 시간·국가·기기를 익명 집계합니다.":"Anonymous visit, time, country and device counts.","다른 안내문 보기":"Other guides","환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.":"For someone collecting copies of medical records on the patient’s behalf. Family members need the consent form; other representatives need both forms.","인터넷으로 받기":"Get them online","진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.":"Receipts, itemized bills, visit and admission confirmations, and reissued certificates. You need a mobile phone in your own name.","병원에서 받는 순서":"Getting them at the hospital","진료기록 사본에 필요한 서류":"What you need for copies of medical records","나이가 따로 없으면 만 17세 이상 환자 기준입니다.":"Unless an age is given, this is for patients aged 17 or over.","누르면 유튜브로 연결됩니다.":"Tap a video to open it on YouTube.","누르면 안내가 열립니다.":"Tap an item to open it.","직책":"Position","오전":"AM","오후":"PM","인터넷으로 증명서 발급":"Get certificates online","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat",
  "질문을 누르면 답변이 나옵니다.":"Tap a question to see the answer.","답변 준비 중입니다.":"Answer coming soon.",
  "주소 입력 예정":"Address to be added","네이버 지도":"Naver Map","카카오맵":"KakaoMap","구글 지도":"Google Maps","대중교통":"Public transport","주차":"Parking",
  "메뉴":"Menu","홈":"Home","재활영상":"Videos",
@@ -1033,7 +993,6 @@ const copy=(a,b)=>{const v=t(b);return `<button type="button" class="copy" data-
 const btn=(url,label,cls="btn")=>link(url,t(label),cls);
 const files=g=>`<div class="list press">${g.파일.map(f=>item(f,"열기")).join("")}</div>`;
 
-const days=v=>v?[...v].map(d=>t(d)).join(lang==="en"?", ":"·"):"–";
 const block=(a,b)=>`<div class="doc"><b>${esc(t(a))}</b><p>${esc(t(b||"입력 예정")).replace(/T MRI/g,"T\u00a0MRI")}</p></div>`;
 
 // ===== 재활 기록: 날짜마다 관절별·동작별 분을 이 휴대폰에만 저장합니다. 퍼센트 = 그 관절에서 오늘 한 분 / 하루목표분 =====
@@ -1098,6 +1057,9 @@ const openTab=id=>{app.querySelectorAll("[data-jump]").forEach(b=>{const on="k"+
 const card=(g,k,x,w)=>`${x.앞?`<h3>${esc(L(x.앞))}</h3>`:""}<div class="doc move"><img src="img/move/${x.그림}.webp" alt="" loading="lazy" onerror="this.remove()"><div class="when">${see(x.때,w).filter(y=>y[0]!==x.앞?.[0]).map(y=>`<span>${esc(L(y))}</span>`).join(" ")}</div><div class="name"><span><b>${esc(L(x.이름))}</b>${x.용어?` <small>${esc(L(x.용어))}</small>`:""}</span><button type="button" class="ask" data-live aria-expanded="false" aria-label="${esc(L(x.이름))} ${t("설명 보기")}">?</button></div>${tell(see(x.방법,w))}${x.횟수?`<div class="goal">${esc(L(x.횟수))}</div>`:""}${k!==kinds[0]?`<div class="mine" data-live><span data-who>${sideName(g.id)}${t("오늘")}</span> <b data-mine="${x.그림}">${mins(+did(dayOf(),keyOf(g.id))[x.그림]||0)}</b></div>${adder(g,x)}`:""}</div>`;
 const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.안내||joint(id)?.안내||[]).includes(x.id)).map(x=>`<a class="btn" href="#guide/${x.id}">${esc(x.제목[lang==="en"?1:0])}</a>`).join("");
 
+const sign=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[k]}"/></svg>`;
+const night=()=>c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절수술 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:"";
+
 const pages={
  rehab:id=>{const g=joint(id), z=partOf(id), w=z?.태그;
   if(!g)return head("재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+`<p style="margin-top:20px">${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p>${myOps()}<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
@@ -1108,12 +1070,17 @@ const pages={
   return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>${c.수술시기[id]?`<div class="opbox" data-id="${id}">${opCard(id)}</div>`:""}`+`<p class="care">${esc(L(R.주의))}</p>${[...g.설명||[],...z?.설명||[]].map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
    +(l.length>1?`<div class="chips" data-live>${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
    +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2&&l.length>1?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
-   +`<div class="links">${guideLinks(id)}${video}${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
- home:()=>head(c.병원이름).replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#video"><b>${t("재활 운동 동영상")}</b>${t("운동·질환·수술 설명 영상을 부위별로 안내합니다")}</a>${myOps()}
-  <div class="tiles quick">${[["#doctor","진료시간","time"],["#doc","입원·수술","bed"],["#visit","오시는 길","map"],[tel(),"전화하기","call"],lang==="en"&&c.영어예약?[c.영어예약,"온라인 예약","book"]:[c.네이버예약,"네이버 예약","book"],[c.카카오채널,"카카오톡 채널","chat"]].map(([h,l,i])=>link(h,pic(i)+t(l),"tile")).join("")}</div>
+   +`<div class="links">${guideLinks(id)}${video}<a class="btn" href="#contact">${t("재활 문의하기")}</a>${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
+ home:()=>head(c.병원이름,"수술 후 재활, 매일 함께합니다").replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#rehab"><b>${t("재활 도전하기")}</b>${t("부위를 고르고 오늘 운동을 기록하세요")}</a>${myOps()}
+  <h2>${t("어디를 재활하세요?")}</h2><div class="tiles quick">${R.관절.map(x=>link("#rehab/"+x.id,pic(x.id)+esc(t(x.이름)),"tile")).join("")}${link("#video",sign("video")+t("재활영상"),"tile")}</div>
+  ${night()}
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
-  ${c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절수술 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:""}
-  <div style="margin-top:24px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
+  <div class="pair" style="margin-top:26px"><a class="btn" href="#contact">${t("문의·전화")}</a><a class="btn" href="#info">${t("병원 안내")}</a></div>${c.방문집계?`<p class="note">${t("방문 수·머문 시간·국가·기기를 익명 집계합니다.")}</p>`:""}`,
+ contact:()=>{const call=(n,v,cls="btn solid")=>v?`<a class="${cls}" href="tel:${v.replace(/[^0-9+]/g,"")}"><span>${t(n)} <b class="num">${esc(v)}</b></span></a>`:"", list=c.재활문의.map(x=>call(...x)).join("");
+  return head("문의·전화","급한 증상은 글로 남기지 말고 전화하거나 바로 오세요.")+(list?`<h2>${t("재활 문의")}</h2><div class="press">${list}</div>`:"")+`<h2>${t("문의 남기기")}</h2><p style="margin-bottom:12px">${t("수술 이름, 수술받은 날, 궁금한 점을 함께 적어 주세요.")}</p>${btn(c.카카오채널,"카카오톡으로 문의 남기기","btn kakao")}
+  ${night()}<a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
+  <h2>${t("대표전화")}</h2>${call("전화하기",lang==="en"&&c.영어전화번호||c.전화번호,"btn")}<h2>${t("진료 예약")}</h2>${lang==="en"&&c.영어예약?btn(c.영어예약,"온라인 예약"):btn(c.네이버예약,"네이버 예약")}`},
+ info:()=>head("병원 안내")+`<div class="tiles">${[["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["paper","서류 발급"],["faq","FAQ"],["floor","층별 안내"]].map(([h,l])=>link("#"+h,sign(h)+t(l),"tile")).join("")}</div><div style="margin-top:28px">${btn(lang==="en"&&c.영어홈페이지||c.홈페이지,"병원 홈페이지")}</div>`,
  video:id=>{const s=c.재활영상.find(x=>x.id===id&&x.영상.length);
   return s?head(s.이름,"누르면 유튜브로 연결됩니다.")+s.영상.map(([g,l])=>`<h2>${t(g)}</h2><div class="list press">${l.map(v=>item(v,"영상 보기")).join("")}</div>`).join("")+`<div class="links">${joint(id)?`<a class="btn solid" href="#rehab/${id}">${t("재활 도전하기")}</a>`:""}${guideLinks(id)}<a class="btn" href="#video">${t("다른 부위 보기")}</a></div>`
   :head("재활 운동 동영상","부위를 골라주세요.")+`<div class="tiles">${c.재활영상.map(x=>x.영상.length?`<a class="tile" href="#video/${x.id}">${icon(x.id)}${esc(t(x.이름))}</a>`:link("",`${icon(x.id)}${esc(t(x.이름))}<small>${t("준비 중")}</small>`,"tile soon")).join("")}</div><h2>${t("그 밖의 영상")}</h2><div class="list press">${c.그밖의영상.map(v=>item(v,"영상 보기")).join("")}</div><a class="btn solid" style="margin-top:28px" href="#rehab">${t("재활 도전하기")}</a>`},
@@ -1121,14 +1088,14 @@ const pages={
  guide:id=>{const g=c.안내글.find(x=>x.id===id); if(!g)return pages.doc(); const L=p=>esc(lang==="en"&&p[1]||p[0]), v=g.재활&&c.재활영상.find(x=>x.id===(g.id==="r-wrist"?"wrist":g.재활.split("-")[0])&&x.영상.length);
   return head(g.제목[lang==="en"?1:0])+g.묶음.map(m=>`<h2>${L(m.제목)}</h2><ul class="need">${m.내용.map(x=>`<li>${L(x)}</li>`).join("")}</ul>`).join("")+(g.내원?`<div style="margin-top:32px">${btn("#visit","오시는 길·진료시간","btn solid")}</div>`:"")+`<div class="links">${g.재활?`<a class="btn solid" href="#rehab/${g.재활}">${t("재활 도전하기")}</a>`:""}${v?`<a class="btn" href="#video/${v.id}">${t("영상으로 보기")}</a>`:""}<a class="btn" href="#doc">${t("다른 안내문 보기")}</a></div>`},
  faq:()=>head("FAQ","질문을 누르면 답변이 나옵니다.")+c.자주묻는질문.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list press">${g.질문.map(x=>`<details><summary>${esc(t(x[0]))}</summary><p>${esc(t(x[1]||"답변 준비 중입니다."))}</p></details>`).join("")}</div>`).join(""),
- doctor:()=>head("진료시간·의료진")+hours()+`<h2>${t("의료진 소개")}</h2><p style="margin-bottom:12px">${esc(t(c.의료진휴진안내))}</p><div class="list docs">${c.의료진.map(d=>`<div class="doc"><h2>${esc(t(d.이름))}</h2>${d.알림?`<p><b>${esc(t(d.알림))}</b></p>`:""}<dl>${["진료과","직책","전문분야"].filter(k=>d[k]).map(k=>`<dt>${t(k)}</dt><dd>${esc(t(d[k]))}</dd>`).join("")}<dt>${t("외래 진료")}</dt><dd>${t("오전")} ${days(d.오전)}<br>${t("오후")} ${days(d.오후)}</dd></dl></div>`).join("")}</div>`,
+ doctor:()=>head("진료시간")+hours()+`<p style="margin-top:16px">${t("진료과에 따라 쉬는 날이 있을 수 있습니다. 오시기 전에 전화로 확인해 주세요.")}</p><div style="margin-top:20px">${btn(tel(),"전화하기","btn solid")}</div>`,
  check:()=>head("입원·퇴원 준비물","체크한 내용은 이 휴대폰에만 저장됩니다.")+c.준비물.map(g=>`<h2>${esc(t(g.이름))}</h2><div class="list">${g.목록.map(x=>{const k=g.이름+"/"+x;return `<label class="check"><input type="checkbox" data-check="${esc(k)}" ${ticks.includes(k)?"checked":""}><span>${esc(t(x))}</span></label>`}).join("")}</div>`).join("")+`<button class="btn" style="margin-top:24px" id="clear">${t("모두 지우기")}</button>`,
  paper:()=>{const ul=(l,tag="ul")=>`<${tag} class="need">${l.map(x=>`<li>${esc(t(x))}</li>`).join("")}</${tag}>`;
   return head("서류 발급")+`<h2>${t("인터넷으로 받기")}</h2><p>${t("진료비 영수증, 세부내역서, 통원·입퇴원 확인서, 진단서·소견서 재발급. 본인 명의 휴대전화가 필요합니다.")}</p><div style="margin-top:12px">${btn(c.인터넷증명서,"인터넷으로 증명서 발급","btn solid")}</div>
   <h2>${t("병원에서 받는 순서")}</h2>${ul(c.서류발급순서,"ol")}
   <h2>${t("진료기록 사본에 필요한 서류")}</h2><p>${t("나이가 따로 없으면 만 17세 이상 환자 기준입니다.")}</p>${c.서류발급.map(g=>`<h3>${esc(t(g.이름))}</h3>${ul(g.목록)}`).join("")}
   <h2>${t("서식 내려받기")}</h2><p style="margin-bottom:12px">${t("환자 대신 다른 사람이 진료기록 사본을 받을 때 씁니다. 가족은 동의서, 그 밖의 대리인은 동의서와 위임장이 필요합니다.")}</p><div class="list press">${c.서류서식.map(f=>item(f,"열기")).join("")}</div><div style="margin-top:24px">${btn(tel(),"전화하기")}</div>`},
- search:()=>head("검색")+`<form class="bar" role="search">${lens}<input id="q" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" aria-label="${t("검색")}" placeholder="${t("예: 주차, 면회, MRI")}" value="${esc(query)}"></form><div id="found" aria-live="polite">${results()}</div>`,
+ search:()=>head("검색")+`<form class="bar" role="search">${lens}<input id="q" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" aria-label="${t("검색")}" placeholder="${t("예: 무릎, 보조기, 샤워")}" value="${esc(query)}"></form><div id="found" aria-live="polite">${results()}</div>`,
  settings:()=>head("설정")+`<h2>${t("버튼을 누를 때")}</h2><div class="list">${[["sound","소리"],["buzz","짧은 진동"],["both","소리와 진동 둘 다"],["none","둘 다 끄기"]].map(([k,l])=>`<label class="check"><input type="radio" name="feel" data-feel="${k}" ${feel===k?"checked":""}><span>${t(l)}</span></label>`).join("")}</div><p style="margin-top:14px">${t(navigator.vibrate?"누르면 바로 바뀌고, 다음에 열어도 그대로입니다.":"이 휴대폰에서는 진동이 되지 않습니다.")}</p>`,
  floor:()=>head("층별 안내")+`<div class="list floors">${c.층별안내.map(x=>block(...x)).join("")}</div>`,
  visit:()=>head("오시는 길",c.주소||"주소 입력 예정")+`<div class="press" style="margin:22px 0 20px">${c.상세주소.map(x=>copy(...x)).join("")}</div><div class="pair">${btn(c.네이버지도,"네이버 지도","btn solid")}${lang==="en"?btn("https://www.google.com/maps/search/?api=1&query="+q,"구글 지도"):btn("https://map.kakao.com/?q="+q,"카카오맵")}</div>
@@ -1142,7 +1109,7 @@ let query="", jump=null; const books={};
 const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.closest("[data-live]")&&!e.parentElement?.closest("li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
 const words=e=>{const w=document.createTreeWalker(e,4), o=[]; while(w.nextNode()){const v=w.currentNode.data.trim(); if(v&&!w.currentNode.parentElement?.closest("[data-live]"))o.push(v)} return o.join(" ")};
 const book=()=>books[lang]||=(()=>{const keep=at, out=[]; at={depth:0};
- for(const r of ["doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
+ for(const r of ["contact","info","doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
   const [p,id]=r.split("/"), d=document.createElement("template"); d.innerHTML=pages[p](id); let title="", part="";
   unitsOf(d.content).forEach((e,n)=>{const text=words(e), h=e.getAttribute("href")||"", tag=e.tagName; if(tag==="H1"){title=text;part=""} if(/H[23]/.test(tag))part=text;
    if("empty" in e.dataset||"add" in e.dataset||"jump" in e.dataset||e.id==="clear"||(e.matches(".btn")&&h[0]==="#")||(r==="home"&&tag==="H1"))return;
@@ -1180,7 +1147,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href="#search"
  if(a.dataset.n){jump={r:a.hash.slice(1),n:+a.dataset.n};return}
  query="";delete seen["search/"]},true);
 let first=true, last=null, from=0; const seen={}; let y=0; addEventListener("scroll",()=>{y=scrollY},{passive:true});
-const tabs={rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
+const tabs={contact:"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2",info:"M4 21V4h11v17M15 9h5v12M2.500 21h19M7.500 8h4M7.500 12h4M7.500 16h4",floor:"M12 3.500 21 8l-9 4.500L3 8zM3 12l9 4.500 9-4.500M3 16l9 4.500 9-4.500",rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
 // 한 칸에 문장이 여러 개면 문장마다 줄을 바꿉니다. 글을 고칠 때는 평소처럼 이어서 쓰면 됩니다.
 const split=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), all=[]; while(w.nextNode())all.push(w.currentNode);
  for(const n of all){const p=n.data.replace(/((?:[가-힣a-z0-9%)]{2}|[A-Z]{2}|\S \d| [ap]\.m)\.|[가-힣A-Za-z0-9%)][!?]) +(?=[가-힣A-Z0-9'"“‘(])/g,"$1\u0001").split("\u0001").flatMap((x,i)=>i?[document.createElement("br"),x]:[x]); if(p.length>1)n.replaceWith(...p)}};
@@ -1188,13 +1155,13 @@ function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
  const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec=location.hash==="#guide/warn"?"warn":{guide:"doc",check:"doc",floor:"visit"}[sec]||sec||"home";
- nav.innerHTML=[["home","홈"],["doctor","진료시간"],["visit","오시는 길"],["doc","입원·수술"],["video","재활영상"],["rehab","재활 도전"],["paper","서류 발급"],["faq","FAQ"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
+ nav.innerHTML=[["home","홈"],["rehab","재활 도전"],["video","재활영상"],["contact","문의·전화"],["info","병원 안내"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
  const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
  // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
  const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="rehab"?!!joint(id)&&(joint(id).id===id||!!partOf(id)):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
  const key=page+"/"+(inner?id:""), moved=last&&last.key!==key; if(moved)from=last.key==="search/"?["search","검색"]:last.depth?0:["home","홈"];
- const up={guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?page==="rehab"?(partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","재활 도전"]):["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
- at={depth:page==="home"?0:page==="rehab"&&partOf(id)?3:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
+ const hub=["info","병원 안내"], up={doctor:hub,visit:hub,doc:hub,paper:hub,faq:hub,guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?page==="rehab"?(partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","재활 도전"]):["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
+ at={depth:page==="home"?0:page==="rehab"&&partOf(id)||["check","floor"].includes(page)||page==="guide"&&inner?3:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
  const back=moved&&at.depth<last.depth; if(moved){seen[last.key]=y; calOpen=opEdit=false; calBack=0}
  app.innerHTML=pages[page](id)+(c.변경안내?`<p class="note">${esc(t(c.변경안내))}</p>`:"");
  app.className="d"+Math.min(2,at.depth);
@@ -1203,7 +1170,7 @@ function show(){
  if(page!=="search")split(app);
  last={key,depth:at.depth}; y=(back||page==="search")&&seen[key]||0; scrollTo(0,y);
  fit();
- const tab={settings:"home",search:"home",guide:"doc",check:"doc",floor:"visit"}[page]||page;
+ const tab={settings:"home",search:"home",rehab:page,video:page,contact:page,home:page}[page]||"info";
  nav.querySelectorAll("a").forEach(a=>{if(a.hash!=="#"+tab)return; a.setAttribute("aria-current","page"); nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:first?"auto":"smooth"})}); edge();
  if(!first)$("h1").focus({preventScroll:true}); first=false;
  if(page==="search"&&!query)$("#q").focus({preventScroll:true});
@@ -1214,6 +1181,8 @@ function show(){
 function fit(){const x=app.querySelector(".top"); if(!x)return; x.style.zoom=""; const z=parseFloat(getComputedStyle(x).zoom)||1, need=[...x.children].reduce((a,e)=>a+e.offsetWidth,0)+5*(x.children.length-1), room=x.clientWidth; if(need>room&&room)x.style.zoom=z*room/need}
 addEventListener("resize",fit);
 function edge(){const n=$("nav"); n.classList.toggle("l",n.scrollLeft>4); n.classList.toggle("r",n.scrollLeft+n.clientWidth<n.scrollWidth-4)}
+document.fonts?.ready.then(()=>{fit();edge()}); // 글꼴이 늦게 오면 폭이 달라지므로 다시 잽니다
+document.fonts?.addEventListener?.("loadingdone",()=>{fit();edge()});
 $("nav").addEventListener("scroll",edge,{passive:true}); addEventListener("resize",edge);
 let timer; const toast=m=>{$("#toast").textContent=m;$("#toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("#toast").hidden=true,2000)};
 const copyText=async v=>{try{await navigator.clipboard.writeText(v);return true}catch{} // 카카오톡 안에서처럼 막힌 곳은 아래 방법으로 복사합니다.
