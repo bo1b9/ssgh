@@ -747,7 +747,7 @@ html[lang=en] .d0>header h1{font-size:33px}
 .d0>header p{margin:8px 0 0;max-width:10em;color:#fff;font-size:17px;line-height:1.45}.tile svg{stroke-width:1.7}.quick .tile svg{width:68px;height:68px;padding:8px;margin-bottom:6px}.num{white-space:nowrap}.kakao{background:linear-gradient(#ffeb5c,#fee500);color:#191600;--edge:#c9b400}
 .d0>.main::before{content:"";position:absolute;left:18px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M15 39h24M20 33v-5M27 33V17M34 33V23' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:24px}
-.tile{border-radius:20px;background:#fff;border-color:#e3eaf6}.tile img{display:block;width:104px;height:104px;margin:0 auto 6px;mix-blend-mode:multiply}
+.tile{border-radius:20px;background:#fff;border-color:#e3eaf6}.tile img{display:block;width:104px;height:104px;margin:0 auto 6px;mix-blend-mode:multiply}.tile img.body{mix-blend-mode:normal}
 .quick .tile{padding:12px 3px 13px;font-size:16.5px;letter-spacing:-.035em;line-height:1.3}.quick .tile img{width:68px;height:68px}
 .tile.soon img{opacity:.5}.main,.alert,.night{border-radius:22px;text-wrap:balance}
 .alert{background:linear-gradient(#fff4f1,#fde5df);border:1px solid #f6cfc6;margin-top:26px}
@@ -888,7 +888,7 @@ if(/^[a-z0-9-]+$/.test(c.방문집계)&&location.protocol==="https:"){
   if(sec>=marks[0][0]){const [n,l]=marks.shift(); count(`p=stay-${n}s&e=true&t=`+encodeURIComponent(l+" 이상 머묾")); if(!marks.length)clearInterval(timer)}},1000);
 }
 
-const pic=id=>`<img src="img/${id}.webp" alt="" width="104" height="104" onerror="this.remove()">`, icon=pic;
+const pic=id=>`<img class="body" src="img/${id}.webp" alt="" width="104" height="104" onerror="this.remove()">`, icon=pic;
 const link=(url,label,cls)=>`<a class="${cls}" ${url?`href="${esc(url)}" ${/^(tel:|#)/.test(url)?"":'target="_blank" rel="noopener"'}`:'href="#" data-empty'}>${label}</a>`;
 const row=(a,b)=>`<div class="row"><span>${esc(t(a))}</span><span>${esc(t(b||"입력 예정"))}</span></div>`;
 // 영어 화면에서는 영어 자료를 먼저 열고, 없으면 한국어 자료라고 표시합니다.
