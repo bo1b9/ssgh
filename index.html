@@ -37,6 +37,15 @@ const 내용 = {
   변경안내: "내용은 변경될 수 있습니다.", // 모든 화면 맨 아래에 작게 나옵니다.
   골절입원전화: "010-8561-1185", // 야간·휴일 골절수술 입원(24시간)
   재활문의전화: "010-5712-1189", // 재활 전화 상담(도수치료실). 글로 하는 상담은 위 카카오채널로 갑니다.
+  // 내 집 꾸미기. 한 관절(좌우 따로)을 하루 100% 채우면 포인트를 드립니다. 물건을 모두 사려면 꼭 전체포인트(3,000)가 듭니다. 값을 고쳐 합계가 달라지면 1층집 값이 저절로 맞춰집니다.
+  // 첫재활포인트는 재활을 처음 기록했을 때 딱 한 번 드립니다.
+  // 물건: [이름표, 묶음, [한국어, 영어], 포인트, 실제 대강 가격(만 원, 직접 어림한 값), 먼저 있어야 하는 것]. 이름표(첫 칸)는 저장에 쓰므로 바꾸지 마세요.
+  꾸미기: {첫재활포인트: 7, 백퍼센트포인트: 1, 전체포인트: 3000, 묶음: [["house","집","House"],["front","앞마당","Front yard"],["back","뒷마당","Back yard"],["park","주차장","Parking"],["view","주변 경관","Scenery"]], 물건: [
+    ["f1","house",["1층집","One-storey house"],350,25000], ["f2","house",["2층 올리기","Add a 2nd floor"],270,12000,"f1"], ["f3","house",["3층 올리기","Add a 3rd floor"],270,12000,"f2"], ["f4","house",["4층 올리기","Add a 4th floor"],270,12000,"f3"], ["modern","house",["모던 외관","Modern look"],230,8000,"f1"],
+    ["lawn","front",["잔디","Lawn"],60,300], ["flower","front",["꽃밭","Flower beds"],30,50], ["tree","front",["나무","Tree"],40,100], ["path","front",["돌길","Stone path"],50,200], ["fence","front",["울타리","Picket fence"],70,400], ["post","front",["편지함","Letterbox"],10,15], ["dog","front",["강아지","Dog"],40,100], ["cat","front",["고양이","Cat"],30,50], ["hen","front",["닭","Chickens"],30,60], ["sheep","front",["양","Sheep"],50,150],
+    ["slide","back",["미끄럼틀","Slide"],40,80], ["swing","back",["나무 그네","Tree swing"],20,30], ["tramp","back",["트램펄린","Trampoline"],30,50], ["bbq","back",["바비큐 그릴","Barbecue grill"],40,100], ["oven","back",["피자 화덕","Pizza oven"],60,300],
+    ["drive","park",["주차장","Driveway"],110,1500], ["car","park",["내 차","My car"],160,3500,"drive"], ["guest","park",["손님용 주차 공간","Guest parking"],100,1000,"drive"],
+    ["sea","view",["바다","Sea"],250,10000], ["hill","view",["뒷산","Hills"],190,5000], ["stream","view",["시냇물","Stream"],130,2000], ["sun","view",["해","Sunshine"],40,0], ["bird","view",["새","Birds"],30,0]]},
   버튼반응: "sound", // 처음 상태: sound 소리, buzz 진동, both 둘 다, none 없음 (환자가 설정에서 바꿀 수 있음)
   방문집계: "bokaman", // GoatCounter 사이트 코드(예: "ssgseoul"). 비어 있으면 아무것도 세지 않습니다.
   홈페이지: "https://ssghospital.com/",
@@ -761,6 +770,7 @@ const 영어 = {
 [data-sec=faq],a[href="#faq"]{--brand:#2b2f37;--f:#454a54;--f2:#666c78;--deep:#24272d;--glow:#a7adb9;--tint:#e9ebef;--rim:#c2c7d0;--on:#fff}
 [data-sec=contact],a[href="#contact"]{--brand:#0b6670;--f:#0b7480;--f2:#128b98;--deep:#06464e;--glow:#5fc4cd;--tint:#dcf1f3;--rim:#a5d2d6;--on:#fff}
 [data-sec=info],a[href="#info"]{--brand:#2b2f37;--f:#454a54;--f2:#666c78;--deep:#24272d;--glow:#a7adb9;--tint:#e9ebef;--rim:#c2c7d0;--on:#fff}
+[data-sec=game],html [data-sec=game],a[href="#game"]{--brand:#2c6b2f;--f:#327a36;--f2:#479549;--deep:#1d4a20;--glow:#a6d98b;--tint:#e6f4df;--rim:#b5d8a6;--on:#fff}
 /* 펄: 비스듬한 빛줄기와 작은 반짝임 (금색·은색·짙은 회색) */
 [data-sec=doctor] #app>header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='46' fill='%23fff'%3E%3Ccircle cx='7' cy='9' r='.8' opacity='.5'/%3E%3Ccircle cx='29' cy='4' r='.5' opacity='.6'/%3E%3Ccircle cx='46' cy='17' r='.9' opacity='.35'/%3E%3Ccircle cx='18' cy='26' r='.6' opacity='.45'/%3E%3Ccircle cx='38' cy='34' r='.7' opacity='.5'/%3E%3Ccircle cx='10' cy='41' r='.5' opacity='.55'/%3E%3Ccircle cx='53' cy='42' r='.6' opacity='.4'/%3E%3C/svg%3E"),linear-gradient(118deg,#b98f35 0,#dcbc6c 22%,#c39a40 40%,#f0dca4 58%,#cba44c 74%,#f7e9bd 90%,#d3b060)}
 [data-sec=paper] #app>header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='46' fill='%23fff'%3E%3Ccircle cx='7' cy='9' r='.8' opacity='.5'/%3E%3Ccircle cx='29' cy='4' r='.5' opacity='.6'/%3E%3Ccircle cx='46' cy='17' r='.9' opacity='.35'/%3E%3Ccircle cx='18' cy='26' r='.6' opacity='.45'/%3E%3Ccircle cx='38' cy='34' r='.7' opacity='.5'/%3E%3Ccircle cx='10' cy='41' r='.5' opacity='.55'/%3E%3Ccircle cx='53' cy='42' r='.6' opacity='.4'/%3E%3C/svg%3E"),linear-gradient(118deg,#a9b0bc 0,#d3d8df 22%,#b9c0ca 40%,#eef0f3 58%,#c3c9d2 74%,#f6f7f9 90%,#ccd1d9)}
@@ -892,6 +902,19 @@ nav a[aria-current]{background:var(--tint);box-shadow:none}nav a[aria-current] s
 /* 아래 탭: 탭마다 배경을 메뉴 색으로 칠하고 아이콘과 이름은 흰색. 흰 글자가 잘 보이도록 금색·노랑·은색은 조금 진하게 씁니다. 지금 보는 탭은 흰 테와 금색 테를 두릅니다. */
 nav a{--tab:#0a5cb0;background:var(--tab);color:#fff;font-weight:700}nav a svg{color:#fff}
 nav a[href="#rehab"]{--tab:#6c2fa0}nav a[href="#video"]{--tab:#17693f}nav a[href="#contact"]{--tab:#0b7480}nav a[href="#info"]{--tab:linear-gradient(118deg,#33373f,#4f545f 48%,#2f333a)}
+.party{width:min(92vw,400px);max-height:92dvh;overflow:auto;padding:30px 22px 26px;border:0;border-radius:28px;background:#fff;color:inherit;text-align:center;box-shadow:0 24px 60px #0b1f4d66;animation:party .45s cubic-bezier(.2,1.5,.4,1)}.party::backdrop{background:#0b1f4d99}@keyframes party{from{transform:scale(.7);opacity:0}}
+.party>*{position:relative}.party strong{display:block;font-size:76px;line-height:1;font-weight:800;color:var(--brand)}.party em{display:block;font-style:normal;font-size:18px;color:var(--sub)}.party h2{margin:16px 0 4px;font-size:25px;line-height:1.3;text-wrap:balance}.party p{margin:0}.party .btn{margin-top:14px}.goalbox{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:12px;border-radius:18px;background:var(--tint);text-align:left;line-height:1.4}.goalbox img{width:104px;height:auto;flex:none;border-radius:12px;background:#dff0fb}.goalbox b,.goalbox small{display:block}.goalbox b{font-size:20px;color:var(--brand)}
+.party .bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bits i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:bit 2.2s ease-in both}@keyframes bit{to{transform:translateY(620px) rotate(560deg);opacity:0}}@media(prefers-reduced-motion:reduce){.party{animation:none}.bits{display:none}}
+.homecard{justify-content:flex-start;gap:14px;text-align:left;margin-top:16px;padding:14px 18px;border-radius:22px}.homecard svg{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}.homecard b{display:block;font-size:20px}.homecard small{display:block;font-size:16px;font-weight:500;color:var(--ink,#1d2433)}
+.kinds{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.kinds .btn{flex-direction:column;min-height:62px;line-height:1.25}.kinds small{font-size:14px;font-weight:500}.soonbox{margin-top:22px;padding:22px;border-radius:22px;background:var(--tint)}.soonbox b{font-size:20px;color:var(--brand)}.soonbox p{margin:8px 0 0}.soonbox+.tiles{margin-top:22px}
+.stage{position:sticky;top:0;z-index:5;margin:10px -20px 0;padding:12px 20px;background:var(--bg);box-shadow:0 10px 12px -12px #0b1f4d4d}.view{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 20px -10px #0b1f4d66}.view>svg{display:block;width:100%;height:auto;stroke:none;stroke-width:1}.room{position:relative;aspect-ratio:7/6;max-height:44vh;width:100%;overflow:hidden;background:#cfe6f3}.room>svg{display:block;width:100%;height:100%;stroke:none;stroke-width:1}.room canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-4px}.tools{position:absolute;right:10px;bottom:14px;left:10px;display:flex;gap:8px}.tools .btn{width:46px;min-height:44px;padding:0;border-radius:22px;font-size:20px;background:#ffffffe0}.tools .btn:nth-child(3){margin-left:auto}.big3d{position:fixed;inset:0;z-index:90;background:#cfe6f3}.big3d .room{aspect-ratio:auto;max-height:none;height:100%}.big3d canvas{touch-action:none}.big3d .tools{right:16px;left:16px;bottom:calc(22px + env(safe-area-inset-bottom))}.big3d .tools .btn{width:56px;min-height:54px;border-radius:28px;font-size:24px}
+.yards{position:absolute;left:10px;top:10px;display:flex;gap:8px}.yards .btn{width:auto;min-height:44px;padding:4px 14px;font-size:16px;border-radius:22px}
+.try{animation:try 1s ease-in-out infinite alternate}@keyframes try{from{opacity:.45}to{opacity:.95}}@media(prefers-reduced-motion:reduce){.try{animation:none;opacity:.7}}
+.hint b{color:var(--brand);font-size:20px}.hint{margin:12px 0 0;line-height:1.4;min-height:48px;display:grid;align-items:center}.deal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;min-height:48px}.deal>b{flex:0 1 auto;font-size:18px}.deal>span{flex:1 1 150px;font-size:16px;line-height:1.35}.deal .btn{width:auto;flex:1 1 auto;min-height:48px;padding:4px 14px}.deal .no{flex:0 0 auto}
+.purse{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;align-items:end;margin-top:18px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 8px 20px -10px #0b1f4d38}.purse small{display:block;font-size:13px;color:var(--sub);white-space:nowrap}.purse strong{font-size:32px;line-height:1.1;color:var(--brand)}.purse b{font-size:19px}.game .chips{margin-top:22px}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:20px}.shop .tile{display:flex;flex-direction:column;align-items:center;padding:14px 8px;font:inherit;font-weight:700;color:inherit;line-height:1.35}.shop .tile img{width:100%;height:auto;margin:0 0 8px;border-radius:12px;background:#dff0fb;mix-blend-mode:normal}.shop .tile b{color:var(--brand);font-size:18px}.shop .tile small{font-size:14px}.shop .tile span{max-width:100%;overflow-wrap:anywhere}.shop .have{background:var(--tint)}.shop .on{outline:3px solid var(--gold);outline-offset:1px}
+.backup{display:grid;gap:14px;margin-top:14px}.backup input{width:100%;min-width:0;min-height:56px;padding:8px 14px;border:1px solid #b9c6dc;border-radius:12px;font:inherit;background:#fff}
+.big .stage{position:static}.big .purse{grid-template-columns:1fr 1fr}
 nav a{padding-inline:6px;letter-spacing:-.03em}html:lang(en) nav a{padding-inline:5px}
 nav a[aria-current]{background:var(--tab);color:#fff;font-weight:800;box-shadow:inset 0 0 0 2.5px #fff,0 0 0 3px var(--gold)}nav a[aria-current] svg{fill:none;stroke-width:2.6}
 .quick .tile{background:#fff}.quick .tile[href^="#"]{background:var(--tint);--edge:var(--rim)}.quick .tile[href="#doctor"]{background:linear-gradient(118deg,#dfc786,#f6ebc8 48%,#d9be78);--edge:#b3934a}
@@ -948,10 +971,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let lang; try{lang=localStorage.getItem("lang")}catch{}
 if(lang!=="ko"&&lang!=="en")lang=/^ko/i.test(navigator.language)?"ko":"en";
 const UI={
+ "내 집 꾸미기":"Build my home","재활 100%를 채우면 포인트를 받아 집을 꾸밉니다.":"Reach 100% in rehab, earn points and build your home.","남은 포인트":"Points left","모은 포인트":"Earned","쓴 포인트":"Spent","꾸민 정도":"Home built","앞마당":"Front","뒷마당":"Back","왼쪽으로 돌리기":"Turn left","오른쪽으로 돌리기":"Turn right","작게":"Zoom out","크게":"Zoom in","화면 가득 보기":"Full screen","닫기":"Close","집을 손가락으로 밀면 돌아갑니다. 두 손가락으로 벌리면 커집니다.":"Swipe the home to turn it. Pinch to zoom.","앞뒤 고르기":"Front or back view","있음":"Owned","치워 둠":"Put away","치우기":"Put away","다시 놓기":"Put back","취소":"Cancel","물건을 누르면 집에 미리 놓아 봅니다.":"Tap an item to try it on your home.","저장하지 못했습니다":"Could not save","포인트가 모자랍니다":"Not enough points","완료!":"is yours!",
+ "포인트를 받았습니다":"points earned","첫 재활을 시작했습니다!":"You’ve started rehab!","그동안 한 재활의 포인트입니다!":"Points for the rehab you’ve done!","오늘 목표를 다 했습니다. 잘하셨습니다!":"Today’s goal is done. Well done!","지금 살 수 있습니다!":"You can buy it now!","집을 모두 완성했습니다!":"Your home is complete!","내 집 꾸미러 가기":"Build my home now","재활 계속하기":"Back to rehab","포인트 규칙":"How points work","하루 60분보다 더 해도 포인트는 같습니다. 무리하지 마세요.":"Going over 60 minutes earns no extra points. Do not overdo it.","한번 받은 포인트는 날짜가 바뀌거나 분을 빼도 없어지지 않습니다.":"Points you have earned stay, even when the day changes or you take minutes off.","어깨, 무릎 등 모든 관절의 포인트를 합쳐서 씁니다.":"Points from every joint go into one total.","가격은 실제 값을 어림한 것입니다.":"Real-life prices are rough estimates.",
+ "포인트 지키기":"Keep your points safe","포인트와 집은 이 휴대폰에만 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우기 전에 백업 코드를 복사해 두세요.":"Points and your home are saved only on this phone. Copy a backup code before you change phones or clear browsing data.","백업 코드 복사":"Copy backup code","백업 코드를 복사했습니다":"Backup code copied","백업 코드 붙여넣기":"Paste your backup code","불러오기":"Restore","불러왔습니다":"Restored","코드가 맞지 않습니다":"That code is not valid",
+ "수술 후 재활":"After surgery","비수술 재활":"Without surgery","재활 종류":"Type of rehab","수술하지 않은 부위의 재활입니다.":"Rehab for joints that have not had surgery.","준비하고 있습니다. 나중에 엽니다.":"Coming later.","여기가 열리면 이곳에서 한 재활도 포인트로 모입니다.":"Once open, rehab you do here will also earn points.",
  "수술 후 재활, 매일 함께합니다":"Your rehab after surgery, day by day","부위를 고르고 오늘 운동을 기록하세요":"Choose a body part and log today’s exercises","어디를 재활하세요?":"What are you rehabbing?",
  "문의·전화":"Contact","병원 안내":"Hospital","급한 증상은 글로 남기지 말고 전화하거나 바로 오세요.":"For urgent symptoms, do not send a message. Call us or come in.","전화 상담":"Call","전화로 문의하기":"Call about rehab","카카오톡 문의":"KakaoTalk","문의 남기기":"Leave a question","수술 이름, 수술받은 날, 궁금한 점을 함께 적어 주세요.":"Please include your surgery, its date and your question.","대표전화":"Main number","진료 예약":"Appointments","카카오톡으로 문의하기":"Ask on KakaoTalk",
  "수술받은 날":"Date of surgery","수술받은 날을 넣으면 며칠째인지, 다음에 무엇을 하는지 보여 드립니다.":"Enter your surgery date to see which day you are on and what comes next.","저장":"Save","날짜 고치기":"Change date","지우기":"Delete","다음":"Next","전체 시기 보기":"See the full timeline","날짜를 골라 주세요.":"Please choose a date.","오늘이나 지난 날짜를 넣어 주세요.":"Please enter today or an earlier date.","시기가 되어도 외래에서 확인을 받은 뒤 시작하세요.":"Even when the time comes, start only after your doctor has checked you.","적힌 시기가 모두 지났습니다. 다음 단계는 외래에서 확인하세요.":"All listed dates have passed. Ask at the clinic about your next step.","수술받은 날을 저장했습니다":"Surgery date saved","수술받은 날을 지웠습니다":"Surgery date deleted","내 재활":"My rehab","오늘입니다":"today","지남":"passed","날짜는 이 휴대폰에만 저장됩니다.":"The date is saved only on this phone.",
- "연속 달성":"Current streak","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","60분을 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 60 minutes.","도전 성공! 도장을 찍었습니다":"Complete! You earned a stamp",
+ "연속 달성":"Current streak","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","60분을 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 60 minutes.","도전 성공! 도장과 포인트를 받았습니다":"Complete! You earned a stamp and points",
  "재활 도전":"Rehab","우측":"Right","좌측":"Left","우측·좌측 고르기":"Choose right or left","재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.":"First choose your side. Right and left are counted separately.","우측·좌측을 먼저 고르세요.":"Choose right or left first.","어제 정산":"Yesterday","도전 성공!":"Complete!","100% 달성한 날":"Days at 100%","매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.":"Each day closes at midnight Korea time, and a new one starts.","어제 도전을 정산했습니다. 오늘 도전을 시작하세요!":"Yesterday is settled. Start today's challenge!","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
  "분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.":"No minutes to log; these do not count toward your percentage. Do them whenever you can, at the right time.","받은 수술이나 병을 고르세요.":"Choose your surgery or condition.","처음 분을 더한 날부터 평균을 셉니다.":"Your average starts from the first day you add minutes.","오늘이 첫날입니다. 내일부터 평균과 비교해 드립니다.":"Today is your first day. From tomorrow you can compare with your average.","하루 24시간을 넘을 수 없습니다.":"A day cannot be longer than 24 hours.","평균과 같습니다.":"Same as your average.","영상으로 보기":"Watch videos","손가락 운동 보기":"Finger exercises",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
@@ -1065,9 +1092,132 @@ const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.�
 const sign=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[k]}"/></svg>`;
 const night=()=>c.골절입원전화?`<section class="night"><h2>${t("야간·휴일 골절수술 입원")}</h2><p>${t("365일 24시간 입원할 수 있습니다.")}</p><a class="btn" href="tel:${c.골절입원전화.replace(/[^0-9+]/g,"")}"><span>${t("24시간 전화")} <b>${esc(c.골절입원전화)}</b></span></a></section>`:"";
 
+// ===== 포인트와 내 집 꾸미기 =====
+// 받은 날은 "knee-r": ["2026-12-20", …]로 따로 적습니다. 한번 적으면 지우지 않으므로 운동 기록을 빼거나 지워도 포인트는 남습니다.
+const G=c.꾸미기, things=G.물건.map(([id,set,name,cost,real,need])=>({id,set,name,cost,real,need})), thing=id=>things.find(x=>x.id===id); thing("f1").cost+=G.전체포인트-things.reduce((a,x)=>a+x.cost,0);
+let game={won:{},own:{},off:[],first:""}, pick="", yard="front", shelf="house";
+const cleanGame=v=>{const o={won:{},own:{},off:[],first:""}; if(!v||typeof v!=="object")return o; if(/^\d{4}-\d\d-\d\d$/.test(v.first))o.first=v.first;
+ for(const k in v.won||{})if(/^[a-z]+(-[rl])?$/.test(k)&&joint(k)&&Array.isArray(v.won[k]))o.won[k]=[...new Set(v.won[k].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)))].sort();
+ for(const k in v.own||{})if(thing(k)&&+v.own[k]>=0)o.own[k]=+v.own[k];
+ if(Array.isArray(v.off))o.off=v.off.filter(x=>o.own[x]!==undefined); return o};
+const loadGame=()=>{try{game=cleanGame(JSON.parse(localStorage.getItem("game")))}catch{}};
+const saveGame=()=>{try{localStorage.setItem("game",JSON.stringify(game));return true}catch{return false}};
+// 새로 받은 포인트를 찾아 적고, 받은 것이 있으면 축하 팝업을 띄웁니다. 하루에 100%를 채운 관절마다 한 번씩 드립니다.
+const collect=()=>{loadGame(); const got=[]; let first=false; for(const d in log)for(const k in log[d]||{}){const j=joint(k); if(!j||d>dayOf()||!total(d,k))continue; if(!game.first){game.first=dayOf();first=true}
+  if((two(j.id)?!/-[rl]$/.test(k):k!==j.id)||total(d,k)<R.하루목표분||game.won[k]?.includes(d))continue; (game.won[k]||=[]).push(d); got.push([k,d])}
+ if(!first&&!got.length||!saveGame())return 0; try{navigator.storage?.persist?.()}catch{} setTimeout(()=>party(first,got),350); return 1};
+const earned=()=>Object.values(game.won).reduce((a,x)=>a+x.length,0)*G.백퍼센트포인트+(game.first?G.첫재활포인트:0), spent=()=>Object.values(game.own).reduce((a,x)=>a+x,0), purse=()=>Math.max(0,earned()-spent());
+const P=n=>lang==="en"?`${n.toLocaleString("en")} pt${n===1?"":"s"}`:`${n.toLocaleString("en")}포인트`;
+const won=n=>!n?"":lang==="en"?`about ₩${n>=10000?n/10000*100+"M":n>=100?n/100+"M":n*10+"K"}`:`실제 약 ${n>=10000?Math.floor(n/10000)+"억"+(n%10000?" "+(n%10000).toLocaleString("en")+"만":""):n.toLocaleString("en")+"만"} 원`;
+// 백업 코드: 날짜를 세 글자로 줄여 담습니다.
+const pack=()=>"SSGH1."+btoa(JSON.stringify({w:Object.fromEntries(Object.entries(game.won).map(([k,l])=>[k,l.map(d=>(Date.parse(d)/864e5).toString(36).padStart(4,"0").slice(-4)).join("")])),o:game.own,f:game.off,b:game.first}));
+const unpack=x=>{x=x.replace(/\s/g,""); if(!x.startsWith("SSGH1."))throw 0; const v=JSON.parse(atob(x.slice(6))); return cleanGame({won:Object.fromEntries(Object.entries(v.w).map(([k,l])=>[k,(l.match(/.{4}/g)||[]).map(n=>new Date(parseInt(n,36)*864e5).toISOString().slice(0,10)).filter(d=>d<=dayOf())])),own:v.o,off:v.f,first:v.b})};
+// 축하 팝업: 얼마를 왜 받았는지, 지금 무엇을 살 수 있는지 보여 줍니다.
+const party=(first,got)=>{document.querySelector(".party")?.remove(); const en=lang==="en", now=got.filter(x=>x[1]===dayOf()), old=got.length-now.length, sum=got.length*G.백퍼센트포인트+(first?G.첫재활포인트:0), today=Object.values(game.won).filter(l=>l.includes(dayOf())).length;
+ const name=k=>(/-[rl]$/.test(k)?t(k.endsWith("r")?"우측":"좌측")+" ":"")+t(joint(k).이름), free=things.filter(x=>game.own[x.id]===undefined&&(!x.need||game.own[x.need]!==undefined)).sort((a,b)=>a.cost-b.cost), can=free.filter(x=>x.cost<=purse()).pop(), goal=can||free[0];
+ const title=now.length?now.map(x=>name(x[0])).join(", ")+" 100%!":first&&!old?t("첫 재활을 시작했습니다!"):t("그동안 한 재활의 포인트입니다!");
+ const say=now.length?(today>1?(en?`${today} joints at 100% today!`:`오늘 100%를 채운 관절이 ${today}곳입니다!`):t("오늘 목표를 다 했습니다. 잘하셨습니다!")):first&&!old?(en?`Reach 60 minutes to earn ${G.백퍼센트포인트} more.`:`60분을 채우면 ${G.백퍼센트포인트}포인트를 더 드립니다.`):en?`${old} day${old>1?"s":""} at 100% so far.`:`100% 채운 기록이 ${old}번 있습니다.`;
+ const o=document.createElement("dialog"); o.className="party"; o.dataset.sec="game"; o.setAttribute("aria-labelledby","partyname");
+ o.innerHTML=`<div class="bits" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${["#f2bd3e","#e8484f","#3fa35a","#3b8fd4","#a25bd0"][i%5]};animation-delay:${(i*.09%.9).toFixed(2)}s"></i>`).join("")}</div><strong>+${sum}</strong><em>${en&&sum===1?"point earned":t("포인트를 받았습니다")}</em><h2 id="partyname">${esc(title)}</h2><p>${say}</p>${goal?`<div class="goalbox"><img src="img/game/${goal.id}.webp" alt="" width="210" height="140"><span><small>${t("남은 포인트")} ${purse().toLocaleString("en")}</small><b>${esc(L(goal.name))}</b>${can?t("지금 살 수 있습니다!"):en?`${P(goal.cost-purse())} to go`:`${P(goal.cost-purse())}만 더 모으면 됩니다.`}</span></div>`:`<p><b>${t("집을 모두 완성했습니다!")}</b></p>`}<a class="btn solid" href="#game">${t("내 집 꾸미러 가기")}</a><button type="button" class="btn" data-shut>${t("재활 계속하기")}</button>`;
+ $("#toast").hidden=true; document.body.append(o); const shut=()=>{o.remove()}; o.addEventListener("close",shut); o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-shut]"))shut(); else if(e.target.closest("a"))setTimeout(shut,130)});
+ try{o.showModal()}catch{o.setAttribute("open","")} o.querySelector("a").focus({preventScroll:true});
+ if(feels("sound")&&audio?.state==="running")click(audio,"축하"); if(feels("buzz"))try{navigator.vibrate?.([60,60,60,60,140])}catch{}};
+// 평면 그림: 3D(lib/home3d.js)가 안 되는 휴대폰에서만 나옵니다. 화면은 400×340 칸입니다.
+const el=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`, ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, bx=(x,y,w,h,f,k=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="${f}"/>`, ln=(d,s,w=2,x="")=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, mv=(x,y,g,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`;
+const leafy=(x,y,k=1)=>mv(x,y,el("M-5 0-3-34H3L5 0z","#7a5636")+ci(-15,-44,16,"#3f8244")+ci(14,-46,17,"#478d4a")+ci(0,-60,19,"#57a257")+ci(-5,-65,8,"#74b96d"),k);
+const car=(x,y,f,d)=>mv(x,y,el("M-26 0H26V5H-26z","#0003")+bx(-22,-8,9,10,"#222",2)+bx(13,-8,9,10,"#222",2)+el("M-25-20q0-5 5-6l5-15q1-4 6-4H9q5 0 6 4l5 15q5 1 5 6v15h-50z",f)+el("M-14-27l4-12q.5-2 3-2H7q2.500 0 3 2l4 12z","#cfe8f2")+bx(-25,-15,50,3,d)+bx(-22,-22,8,5,"#e5484d",1)+bx(14,-22,8,5,"#e5484d",1)+bx(-8,-12,16,6,"#fff",1));
+const house=(x,w,base,n,modern,back)=>{const h=34; let g="";
+ if(modern){for(let i=0;i<n;i++){const y=base-h*(i+1), dx=i%2?9:0, X=x+dx, W=w-9; g+=bx(X,y,W,h,["#353b40","#b67a46","#eceae4","#353b40"][i]);
+   if(i===1)for(let k=X+6;k<X+W;k+=6)g+=ln(`M${k} ${y}V${y+h}`,"#9c6538",.8);
+   if(i===0&&!back)g+=bx(X+W*.42,y+6,16,h-6,"#b67a46")+bx(X+W*.42+11,y+19,2,6,"#fff")+bx(X+8,y+7,W*.3,h-13,"#a8d8ea")+ln(`M${X+8+W*.15} ${y+7}v${h-13}`,"#22272b",1.5)+bx(X+W*.62,y+7,W*.3,h-13,"#a8d8ea")+ln(`M${X+W*.77} ${y+7}v${h-13}`,"#22272b",1.5);
+   else g+=bx(X+8,y+7,W-16,h-14,"#a8d8ea")+[.28,.5,.72].map(k=>ln(`M${X+W*k} ${y+7}v${h-14}`,"#22272b",1.5)).join("")+el(`M${X+12} ${y+h-7}l10-20h7l-10 20z`,"#ffffff66")+(i?ln(`M${X-3} ${y+h-10}H${X+W+3}M${X-3} ${y+h-10}V${y+h}M${X+W+3} ${y+h-10}V${y+h}`,"#dfe9ec",1.6):"");
+   g+=bx(X-5,y-4,W+10,5,"#1f2428")}
+  return g}
+ for(let i=0;i<n;i++){const y=base-h*(i+1); g+=bx(x,y,w,h,"#fbf6e9"); for(let k=y+5;k<y+h;k+=5)g+=ln(`M${x} ${k}H${x+w}`,"#e6dec9",.8);
+  const at=i||back?[.2,.5,.8]:[.2,.8]; g+=at.map(k=>bx(x+w*k-9,y+8,18,19,"#fff",1)+bx(x+w*k-7,y+10,14,15,"#9fcbe0")+ln(`M${x+w*k-7} ${y+17.5}h14`,"#fff",1.5)).join("");
+  if(i)g+=bx(x-2,y+h-2,w+4,3,"#fff")}
+ const t=base-h*n; g+=bx(x+w*.74,t-34,10,20,"#9b5a45")+el(`M${x-9} ${t}L${x+w*.2} ${t-28}H${x+w*.8}L${x+w+9} ${t}z`,"#a5423a")+[.1,.22,.34,.46,.58,.7,.82,.9].map(k=>ln(`M${x-9+(w+18)*k} ${t}L${x+w*.2+w*.6*k} ${t-28}`,"#8c342e",.9)).join("")+bx(x-9,t-1,w+18,3,"#fff");
+ if(!back)g+=el(`M${x+w*.5-17} ${t-1}l17-20 17 20z`,"#fff")+el(`M${x+w*.5-11} ${t-3}l11-13 11 13z`,"#e6dec9")+bx(x+w*.5-8,base-25,16,25,"#2f6b57",1)+ci(x+w*.5+4,base-12,1.3,"#f2c14e")+el(`M${x-8} ${base-h+5}l6-9h${w+4}l6 9z`,"#a5423a")+[0,.3,.7,1].map(k=>bx(x-6+(w+9)*k,base-h+5,3,h-5,"#fff")).join("")+ln(`M${x-5} ${base-h+8}H${x+w+5}`,"#fff",2,'stroke-dasharray="1 4"')+bx(x-8,base-1,w+16,4,"#cdbf9f");
+ return g};
+const birdy=(x,y,k)=>ln("M0 0q5-7 10 0q5-7 10 0","#34475a",2,`transform="translate(${x} ${y}) scale(${k})"`);
+const bloom=(x,y)=>["#e5484d","#f2c14e","#fff","#c86bc9","#ff8fa3"].map((f,i)=>ln(`M${x+i*10} ${y}v-7`,"#3f8244",1.6)+ci(x+i*10,y-8-(i%2)*3,3.4,f)+ci(x+i*10,y-8-(i%2)*3,1.2,f==="#f2c14e"?"#a5423a":"#f2c14e")).join("");
+const woolly=(x,y,k)=>mv(x,y,bx(-7,-4,2.500,8,"#333")+bx(4,-4,2.500,8,"#333")+ci(-6,-9,6,"#fffdf6")+ci(0,-11,7,"#fffdf6")+ci(6,-9,6,"#fffdf6")+bx(9,-15,7,8,"#333",3),k);
+const hen=(x,y,f)=>mv(x,y,ln("M-1 0v5M3 0v5","#e09a2c",1.3)+el("M-9-9q2 9 10 9 8 0 8-9l1-6-5 3q-1 4-6 3-5 0-8-5z",f)+ci(8,-13,3.600,f)+el("M6-16q1-3 2.500 0 1.500-2 2 1z","#e5484d")+el("M11-13l4 1-4 1.500z","#e09a2c"));
+// 한 물건의 그림: [작은 그림으로 보일 칸, 앞마당 그림, 뒷마당 그림]
+const art={
+ lawn:["0 250 100 60",()=>el("M0 170H400V340H0z","#82c65f")+[[30,215],[120,265],[250,300],[90,320],[225,255],[300,205],[150,315],[20,300]].map(([x,y])=>ln(`M${x} ${y}l2-6 2 6 3-5`,"#5fa845",1.4)).join(""),0],
+ hill:["60 84 180 90",()=>el("M0 170V130L60 92l44 34 52-46 62 52 54-38 66 44 62-30V170z","#8ea7b8")+el("M60 92l-15 9.500 11 3 7-3 9 3.600zM156 80l-16 14 10 3 7-4 9 5 6-4zM272 94l-14 10 9 2 6-3 9 4z","#fff")+el("M0 170V146q50-22 110-6t120 0 170-4v34z","#79a866"),0],
+ sea:["180 140 120 40",()=>el("M0 150H400V176H0z","#3c9bc4")+ln("M20 158h30M90 166h40M190 157h34M260 167h46M340 158h40M150 171h20","#bfe6f3",1.5)+el("M318 153l9-15v15zM315 155h20l-4 5h-12z","#fff"),0],
+ sun:["314 6 76 70",()=>ci(352,40,30,"#ffe27a66")+ci(352,40,18,"#ffd23f"),0],
+ bird:["196 8 76 44",()=>birdy(206,34,1)+birdy(236,22,.8)+birdy(250,44,.7)+birdy(292,70,.7),0],
+ stream:["0 176 90 120",()=>ln("M34 174C70 196 8 214 26 240S62 282-6 300","#4fabd2",17)+ln("M36 180C64 198 12 216 28 242S50 280-2 297","#c5ebf6",2,'stroke-dasharray="14 12"')+ci(48,232,4,"#9a9c97")+ci(12,214,3.500,"#adafa9")+ci(56,262,5,"#9a9c97"),()=>ln("M392 174C360 196 404 214 388 236S380 262 408 276","#4fabd2",15)+ln("M392 180C366 198 402 216 388 240","#c5ebf6",2,'stroke-dasharray="12 10"')],
+ path:["160 240 64 100",()=>el("M183 237h18l17 103h-52z","#d9cdb4")+[[192,246,7,2.500],[187,259,8,3.500],[199,270,8,4],[185,284,10,4.500],[201,298,10,5],[184,314,12,5.500],[204,329,12,6]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#a9a59b"/>`).join(""),0],
+ flower:["122 226 54 28",()=>bx(120,245,58,6,"#7a5636",3)+bloom(127,246)+bx(207,245,58,6,"#7a5636",3)+bloom(214,246),0],
+ tree:["58 138 64 104",()=>leafy(90,240,1.1),0],
+ fence:["0 290 90 40",()=>{let g=""; for(const [a,b] of [[2,160],[228,284]]){g+=bx(a,304,b-a,3,"#fff")+bx(a,314,b-a,3,"#fff"); for(let x=a;x<b-3;x+=10)g+=el(`M${x} 323V301l3-4 3 4v22z`,"#fff",'stroke="#cfd6da" stroke-width=".6"')} return g},()=>{let g=bx(140,190,232,2.500,"#fff")+bx(140,198,232,2.500,"#fff"); for(let x=140;x<370;x+=9)g+=el(`M${x} 205V188l2.500-3 2.500 3v17z`,"#fff",'stroke="#cfd6da" stroke-width=".6"'); return g}],
+ post:["208 266 40 48",()=>bx(226,284,4,28,"#7a5636")+el("M216 285v-9q0-7 7-7h12q7 0 7 7v9z","#c93f3f")+bx(219,277,11,2,"#fff")+ln("M239 275v-9h6","#f2c14e",2.500),0],
+ dog:["92 262 52 40",()=>mv(118,292,ln("M-15-12q-7-3-6-9","#c98b4a",4)+bx(-13,-6,4,9,"#b87a3b",1.5)+bx(7,-6,4,9,"#b87a3b",1.5)+bx(-15,-16,28,12,"#d99b56",6)+ci(15,-19,8,"#d99b56")+el("M9-24q-5 1-4 9 4 0 6-5z","#8f5a28")+ci(17,-20,1.400,"#222")+ci(23,-17,2,"#222")+bx(7,-13,7,2.500,"#c93f3f",1)),0],
+ cat:["244 244 46 38",()=>mv(264,274,ln("M-11-3q-9-3-5-13","#6b7076",3.500)+el("M-12 0q-1-14 10-14t10 14z","#868c93")+ci(8,-15,6.500,"#868c93")+el("M2-18l1-7 5 4zM9-21l5-4 1 7z","#868c93")+ci(6,-15,1,"#222")+ci(11,-15,1,"#222")),0],
+ hen:["46 264 56 30",()=>hen(60,284,"#fffaf0")+hen(84,278,"#b5622e"),0],
+ sheep:["298 172 74 34",()=>woolly(316,196,1.1)+woolly(350,190,.9),()=>woolly(230,182,.8)+woolly(262,180,.7)],
+ drive:["278 232 122 108",()=>el("M284 237h54l6 103h-58z","#a7adb2")+ln("M284 237l2 103","#d8dcdf",2),0],
+ car:["280 226 64 62",()=>mv(313,288,car(0,0,"#2c6fb7","#215a97"),1.02),0],
+ guest:["338 200 62 140",()=>el("M340 237h60v103h-54z","#b9bec2")+ln("M341 240l5 100","#fff",2.500,'stroke-dasharray="12 8"')+bx(384,212,3,34,"#6b7076")+bx(374,200,22,20,"#1f6fd0",3)+ln("M382 216v-12h4q4 0 4 3.500t-4 3.500h-4","#fff",2.500)+mv(374,300,car(0,0,"#c9cfd3","#aab1b6"),.9),0],
+ swing:["292 150 92 112",0,()=>mv(336,248,el("M-8 0-5-58H5L8 0z","#7a5636")+ln("M0-52q-20-8-40-8","#7a5636",6)+ci(-22,-70,20,"#3f8244")+ci(20,-70,23,"#478d4a")+ci(0,-86,24,"#57a257")+ln("M-36-58v38M-22-58v38","#d8c9a6",1.800)+bx(-40,-21,22,4,"#b5622e",1))],
+ tramp:["22 250 104 56",0,()=>mv(74,290,ln("M-34-10v14M-12-5v14M14-5v14M36-10v14","#555",3)+`<ellipse cx="1" cy="-12" rx="42" ry="12" fill="#2b6cb0"/><ellipse cx="1" cy="-13" rx="34" ry="8.500" fill="#1f2937"/>`+ln("M-41-14v-26M-14-22v-26M16-22v-26M43-14v-26M-41-38Q1-58 43-38","#9aa5ad",1.800))],
+ bbq:["150 216 56 54",0,()=>mv(178,262,ln("M-12-16l-5 20M12-16l5 20","#444",3)+bx(-18,-22,36,9,"#353b40",3)+el("M-17-23q0-15 17-15t17 15z","#c93f3f")+bx(-5,-31,10,2.500,"#fff",1)+bx(18,-21,12,3,"#b5622e")+ln("M-6-42q-4-5 0-9M5-42q-4-5 0-9","#9aa5ad",1.600))],
+ oven:["206 196 68 70",0,()=>mv(240,256,bx(-24,-22,48,24,"#c9b79c",2)+bx(-10,-17,20,19,"#7b6a55",2)+el("M-25-22q0-25 25-25t25 25z","#e3d6bf")+el("M-11-22q0-14 11-14t11 14z","#3a2a20")+el("M-6-22q0-5 3-8 1 3 3 3 1-4 3-6 4 5 3 11z","#ff8a2a")+bx(9,-60,8,18,"#a8957a"))],
+ slide:["130 250 112 80",0,()=>mv(160,322,ln("M0 0V-54M16 0V-54M0-10h16M0-22h16M0-34h16M0-46h16","#f2c14e",3.500)+ln("M16-52q22 2 32 26t30 24","#e5484d",9)+ln("M16-56q24 2 35 26t28 24","#ff9a9d",2.500)+bx(-3,-57,22,5,"#2b6cb0",2))]
+};
+const floors=has=>!has("f1")?0:!has("f2")?1:!has("f3")?2:!has("f4")?3:4;
+const scene=()=>{const back=yard==="back", has=id=>game.own[id]!==undefined&&!game.off.includes(id)||id===pick||(pick&&thing(pick).set==="house"&&pick[0]==="f"&&id[0]==="f"&&/^f\d$/.test(id)&&id<pick), draw=id=>{if(!has(id))return ""; const f=art[id][back?2:1]; if(back&&f===0&&["lawn","hill","sea","sun","bird"].includes(id))return `<g${id===pick?' class="try"':""}>${art[id][1]()}</g>`; return f?`<g${id===pick?' class="try"':""}>${f()}</g>`:""};
+ const n=floors(has), sun=has("sun"), h=n?`<g${/^f\d$|modern/.test(pick)?' class="try"':""}>${back?house(14,112,244,n,has("modern"),1):house(118,150,238,n,has("modern"))}</g>`:back?"":bx(188,212,4,30,"#7a5636")+bx(160,196,60,24,"#fff",3)+`<text x="190" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#5b4a33">${lang==="en"?"My land":"우리 집터"}</text>`;
+ return `<svg viewBox="0 0 400 340" role="img" aria-label="${t("내 집 꾸미기")}"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sun?"#6fc0f0":"#aebdc8"}"/><stop offset="1" stop-color="${sun?"#e3f5fd":"#dfe6ea"}"/></linearGradient></defs>${bx(0,0,400,176,"url(#sky)")}${draw("sun")}${draw("hill")}${draw("sea")}${el("M0 170H400V340H0z","#cdb88f")}${el("M40 210l30 4M210 300l26 3M120 320l22-3M320 280l24 3","none",'stroke="#b9a277" stroke-width="2"')}${draw("lawn")}${draw("bird")}${draw("sheep")}${draw("stream")}${back?draw("fence"):draw("drive")+draw("guest")+draw("path")}${back?"":draw("tree")}${h}${back?["oven","bbq","swing","tramp","slide"].map(draw).join(""):["flower","cat","hen","dog","car","post","fence"].map(draw).join("")}</svg>`};
+const mini=x=>`<img src="img/game/${x.id}.webp" alt="" width="210" height="140" loading="lazy">`;
+const deal=()=>{const x=thing(pick); if(!x)return `<p class="hint"><span>${t("남은 포인트")} <b>${purse().toLocaleString("en")}</b><br>${t("물건을 누르면 집에 미리 놓아 봅니다.")}</span></p>`; const have=game.own[x.id]!==undefined, gap=x.cost-purse(), lack=x.need&&game.own[x.need]===undefined&&thing(x.need), days=Math.ceil(gap/G.백퍼센트포인트), en=lang==="en";
+ return `<div class="deal"><b>${esc(L(x.name))}</b>${have?`<button type="button" class="btn" data-toggle="${x.id}">${t(game.off.includes(x.id)?"다시 놓기":"치우기")}</button>`:lack?`<span>${en?`You need “${esc(L(lack.name))}” first.`:`‘${esc(L(lack.name))}’ 먼저 있어야 합니다.`}</span>`:gap>0?`<span>${en?`${P(gap)} short. ${days} more day${days>1?"s":""} at 100%.`:`${P(gap)} 모자랍니다. 100% ${days}번이면 살 수 있습니다.`}</span>`:`<button type="button" class="btn solid" data-buy="${x.id}">${en?`Buy for ${P(x.cost)}`:`${P(x.cost)}로 사기`}</button>`}<button type="button" class="btn no" data-pick="">${t("취소")}</button></div>`};
+const gameBody=()=>{const all=things.reduce((a,x)=>a+x.cost,0), got=things.reduce((a,x)=>a+(game.own[x.id]!==undefined?x.cost:0),0), done=Math.floor(got/all*100);
+ return `<div class="stage"><div class="view"><div class="room">${in3d==="on"?"":scene()}</div>${in3d==="on"?tools():""}<div class="yards" role="group" aria-label="${t("앞뒤 고르기")}">${[["front","앞마당"],["back","뒷마당"]].map(([k,n])=>`<button type="button" class="btn${yard===k?" solid":""}" data-yard="${k}" aria-pressed="${yard===k}">${t(n)}</button>`).join("")}</div></div>${deal()}</div>
+ <div class="purse"><div><small>${t("남은 포인트")}</small><strong>${purse().toLocaleString("en")}</strong></div><div><small>${t("모은 포인트")}</small><b>${earned().toLocaleString("en")}</b></div><div><small>${t("쓴 포인트")}</small><b>${spent().toLocaleString("en")}</b></div><div><small>${t("꾸민 정도")}</small><b>${done}%</b></div></div>
+ <div class="chips">${G.묶음.map(([k,a,b])=>`<button type="button" class="btn${shelf===k?" solid":""}" data-shelf="${k}" aria-pressed="${shelf===k}">${esc(L([a,b]))}</button>`).join("")}</div>
+ <div class="shop">${things.filter(x=>x.set===shelf).map(x=>{const have=game.own[x.id]!==undefined; return `<button type="button" class="tile${have?" have":""}${pick===x.id?" on":""}" data-pick="${x.id}" aria-pressed="${pick===x.id}">${mini(x)}<span>${esc(L(x.name))}</span><b>${have?t(game.off.includes(x.id)?"치워 둠":"있음"):P(x.cost)}</b><small>${won(x.real)}</small></button>`}).join("")}</div>`};
+// 3D: 이 화면을 처음 열 때만 그림 도구를 불러옵니다. 안 되는 휴대폰은 평면 그림으로 나옵니다.
+let in3d="", fresh="", bigView=null;
+const tools=()=>`<div class="tools">${[["spin-","왼쪽으로 돌리기","◀"],["spin+","오른쪽으로 돌리기","▶"],["zoom-","작게","−"],["zoom+","크게","+"],bigView?["close","닫기","✕"]:["big","화면 가득 보기","⛶"]].map(([k,n,s])=>`<button type="button" class="btn" data-view="${k}" aria-label="${t(n)}">${s}</button>`).join("")}</div>`;
+const script=src=>new Promise((ok,no)=>{const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>{s.remove();no()}; document.head.append(s)});
+const room=()=>bigView?.querySelector(".room")||app.querySelector(".game .room");
+const show3d=()=>{const o=room(); if(!o)return; const cv=Home3D.start(); cv.setAttribute("role","img"); cv.setAttribute("aria-label",t("내 집 꾸미기")); Home3D.set({ids:Object.keys(game.own).filter(x=>!game.off.includes(x)),ghost:pick,fresh}); fresh=""; Home3D.mount(o)};
+const start3d=async()=>{if(in3d==="on")return show3d(); if(in3d)return; in3d="loading";
+ try{if(!window.THREE)await script("lib/three.js"); if(!window.Home3D)await script("lib/home3d.js"); Home3D.start(); Home3D.side(s=>{yard=s; document.querySelectorAll("[data-yard]").forEach(b=>{const on=b.dataset.yard===s; b.classList.toggle("solid",on); b.setAttribute("aria-pressed",on)})}); in3d="on"; drawGame()}catch{in3d="fail"}};
+const drawGame=()=>{const o=app.querySelector(".game"); if(o){o.innerHTML=gameBody(); if(in3d==="on")show3d()}};
+const closeBig=()=>{if(!bigView)return; bigView.remove(); bigView=null; document.documentElement.style.overflow=""; drawGame()};
+document.addEventListener("lost3d",()=>{closeBig(); in3d="fail"; drawGame()});
+document.addEventListener("turned",()=>{try{localStorage.setItem("turned","1")}catch{} document.querySelector(".turnhint")?.remove()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeBig()}); addEventListener("resize",()=>window.Home3D?.redraw()); document.addEventListener("visibilitychange",()=>window.Home3D?.redraw());
+document.addEventListener("click",e=>{const v=e.target.closest("[data-view]")?.dataset.view; if(!v)return;
+ if(v==="big"){bigView=document.createElement("div"); bigView.className="big3d"; bigView.dataset.sec="game"; bigView.setAttribute("role","dialog"); bigView.setAttribute("aria-label",t("내 집 꾸미기")); bigView.innerHTML=`<div class="room"></div>${tools()}`; document.body.append(bigView); document.documentElement.style.overflow="hidden"; show3d(); bigView.querySelector('[data-view="close"]').focus(); return}
+ if(v==="close"){closeBig(); app.querySelector('[data-view="big"]')?.focus({preventScroll:true}); return}
+ if(v.startsWith("spin"))Home3D.spin(v==="spin+"?-.5:.5); else Home3D.zoom(v==="zoom+"?1.25:.8)});
+const gameCard=()=>`<a class="homecard btn" data-live href="#game">${sign("game")}<span><b>${t("내 집 꾸미기")}</b><small>${t("남은 포인트")} ${purse().toLocaleString("en")}</small></span></a>`;
+const kindTabs=k=>`<div class="kinds" data-live role="group" aria-label="${t("재활 종류")}">${[["rehab","수술 후 재활"],["care","비수술 재활"]].map(([h,n])=>`<a class="btn${k===h?" solid":""}" href="#${h}"${k===h?' aria-current="page"':""}>${t(n)}${h==="care"?`<small>${t("준비 중")}</small>`:""}</a>`).join("")}</div>`;
+app.addEventListener("click",e=>{const b=e.target.closest("[data-pick],[data-buy],[data-toggle],[data-yard],[data-shelf],[data-pack],[data-unpack]"); if(!b)return; const d=b.dataset, was=d.yard?"":yard;
+ if("pack" in d){copyText(pack()).then(ok=>toast(t(ok?"백업 코드를 복사했습니다":"복사하지 못했습니다")));return}
+ if("unpack" in d){try{const v=unpack($("#code").value); loadGame(); for(const k in v.won)game.won[k]=[...new Set([...game.won[k]||[],...v.won[k]])].sort(); game.own={...v.own,...game.own}; game.first||=v.first; game.off=[...new Set([...game.off,...v.off])]; toast(t(saveGame()?"불러왔습니다":"저장하지 못했습니다")); $("#code").value=""}catch{toast(t("코드가 맞지 않습니다"))} drawGame();return}
+ if(d.yard){yard=d.yard; if(pick&&!["house","view"].includes(thing(pick).set))pick=""}
+ if(d.shelf){shelf=d.shelf; pick=""; if(shelf==="back")yard="back";else if(shelf!=="view")yard="front"}
+ if("pick" in d){pick=pick===d.pick?"":d.pick; const s=thing(pick)?.set; if(s==="back")yard="back";else if(s==="front"||s==="park")yard="front"}
+ if(d.toggle){loadGame(); game.off=game.off.includes(d.toggle)?game.off.filter(x=>x!==d.toggle):[...game.off,d.toggle]; if(!saveGame())toast(t("저장하지 못했습니다")); pick=""}
+ if(d.buy){const x=thing(d.buy); collect(); if(game.own[x.id]===undefined){if(x.need&&game.own[x.need]===undefined||purse()<x.cost)toast(t("포인트가 모자랍니다")); else{game.own[x.id]=x.cost; if(saveGame()){fresh=x.id;if(feels("sound"))wake().then(()=>placed(audio,x.cost)).catch(()=>{}); if(feels("buzz"))try{navigator.vibrate?.(x.cost<100?[0,LAND,45,90,25]:[0,LAND,110,80,40,60,25])}catch{} toast(`${L(x.name)} ${t("완료!")}`)}else{delete game.own[x.id];toast(t("저장하지 못했습니다"))}}} pick=""}
+ drawGame(); if(in3d==="on"&&(d.yard||d.shelf||d.pick)&&yard!==was)Home3D.turn(yard); const q=d.pick!==undefined&&d.pick?`[data-pick="${d.pick}"]`:d.yard?`[data-yard="${d.yard}"]`:d.shelf?`[data-shelf="${d.shelf}"]`:""; if(q)app.querySelector(".game "+q)?.focus({preventScroll:true})});
+collect();
+
 const pages={
+ game:()=>{collect(); return head("내 집 꾸미기","재활 100%를 채우면 포인트를 받아 집을 꾸밉니다.")+`<div class="game" data-live>${gameBody()}</div><div class="links" data-live><a class="btn solid" href="#rehab">${t("재활 도전하기")}</a></div>
+  <p class="care">${t("집을 손가락으로 밀면 돌아갑니다. 두 손가락으로 벌리면 커집니다.")}</p><h2>${t("포인트 규칙")}</h2><ul class="need"><li>${lang==="en"?`Your very first rehab entry earns ${G.첫재활포인트} points, once.`:`재활을 처음 기록하면 ${G.첫재활포인트}포인트를 한 번 드립니다.`}</li><li>${lang==="en"?`Each joint that reaches 100% in a day earns ${G.백퍼센트포인트} point${G.백퍼센트포인트===1?"":"s"}. Right and left count separately.`:`한 관절을 하루 100% 채우면 ${G.백퍼센트포인트}포인트를 드립니다. 여러 관절을 채우면 채운 수만큼 드립니다. 우측과 좌측은 따로 셉니다.`}</li>${["어깨, 무릎 등 모든 관절의 포인트를 합쳐서 씁니다.","한번 받은 포인트는 날짜가 바뀌거나 분을 빼도 없어지지 않습니다.","하루 60분보다 더 해도 포인트는 같습니다. 무리하지 마세요.","가격은 실제 값을 어림한 것입니다."].map(x=>`<li>${t(x)}</li>`).join("")}</ul>
+  <h2>${t("포인트 지키기")}</h2><p>${t("포인트와 집은 이 휴대폰에만 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우기 전에 백업 코드를 복사해 두세요.")}</p><div class="backup" data-live><button type="button" class="btn" data-pack>${t("백업 코드 복사")}</button><input id="code" autocomplete="off" aria-label="${t("백업 코드 붙여넣기")}" placeholder="${t("백업 코드 붙여넣기")}"><button type="button" class="btn" data-unpack>${t("불러오기")}</button></div>`},
+ care:()=>head("비수술 재활","수술하지 않은 부위의 재활입니다.")+kindTabs("care")+`<div class="soonbox"><b>${t("준비하고 있습니다. 나중에 엽니다.")}</b><p>${t("여기가 열리면 이곳에서 한 재활도 포인트로 모입니다.")}</p></div><div class="tiles" data-live>${R.관절.map(x=>`<div class="tile soon">${pic(x.id)}${esc(t(x.이름))}</div>`).join("")}</div>`,
  rehab:id=>{const g=joint(id), z=partOf(id), w=z?.태그;
-  if(!g)return head("재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+`<p style="margin-top:20px">${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p>${myOps()}<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
+  if(!g)return head("재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+kindTabs("rehab")+`<p style="margin-top:20px">${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p>${gameCard()}${myOps()}<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
   if(g.나눔&&!z)return head(g.이름,"받은 수술이나 병을 고르세요.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>`+`<div class="pickup">${g.나눔.map(x=>`<a class="main" href="#rehab/${x.id}"><b>${esc(L(x.이름))}</b>${esc(L(x.소개))}</a>`).join("")}</div><div class="links">${video}${other}</div>`;
   const notes=g.스트레칭설명?.filter(m=>!m.태그||m.태그===w), of=k=>{const a=g[k].filter(x=>see(x.때,w).length); if(!z?.시기별||k!==kinds[1])return a;
@@ -1076,7 +1226,7 @@ const pages={
    +(l.length>1?`<div class="chips" data-live>${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
    +l.map((k,n)=>{const i=kinds.indexOf(k); return `<section class="panel${i===2&&l.length>1?" warm":i?"":" flat"}" id="k${i}"${n?" hidden":""}><h2>${t(k)}</h2>${i?"":`<p>${t("분을 적지 않고 퍼센트에도 넣지 않는 운동입니다. 시기에 맞춰 틈나는 대로 하세요.")}</p>`}${i===1&&notes?`<div class="how">${notes.map(m=>`<h3>${esc(L(m.대상))}</h3><ul class="need">${m.방법.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>${m.주의?`<p class="warn">${esc(L(m.주의))}</p>`:""}`).join("")}</div>`:""}${of(k).map(x=>card(g,k,x,w)).join("")}</section>`}).join("")
    +`<div class="links">${guideLinks(id)}${video}<div class="pair" style="margin:0" data-live>${btn(c.카카오채널,"카카오톡 문의","btn kakao")}<a class="btn" href="tel:${c.재활문의전화.replace(/[^0-9+]/g,"")}">${t("전화 상담")}</a></div>${z?g.나눔.filter(x=>x!==z).map(x=>`<a class="btn" href="#rehab/${x.id}">${esc(L(x.이름))}</a>`).join(""):""}${other}</div>`},
- home:()=>head(c.병원이름,"수술 후 재활, 매일 함께합니다").replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#rehab"><b>${t("재활 도전하기")}</b>${t("부위를 고르고 오늘 운동을 기록하세요")}</a>${myOps()}
+ home:()=>head(c.병원이름,"수술 후 재활, 매일 함께합니다").replace("신세계서울","신세계<wbr>서울")+`<a class="main" href="#rehab"><b>${t("재활 도전하기")}</b>${t("부위를 고르고 오늘 운동을 기록하세요")}</a>${gameCard()}${myOps()}
   <h2>${t("어디를 재활하세요?")}</h2><div class="tiles quick">${R.관절.map(x=>link("#rehab/"+x.id,pic(x.id)+esc(t(x.이름)),"tile")).join("")}${link("#video",sign("video")+t("재활영상"),"tile")}</div>
   ${night()}
   <a class="alert" href="#guide/warn"><b>${t("빨리 오셔야 할 때")}</b>${t("수술 후 상처·깁스에 문제가 있을 때")}</a>
@@ -1114,7 +1264,7 @@ let query="", jump=null; const books={};
 const unitsOf=el=>[...el.querySelectorAll("h1,h2,h3,p,li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn")].filter(e=>!e.matches(".note")&&!e.closest("[data-live]")&&!e.parentElement?.closest("li,.row,.doc,details,.check,.tile,.main,.alert,.night,.copy,.btn"));
 const words=e=>{const w=document.createTreeWalker(e,4), o=[]; while(w.nextNode()){const v=w.currentNode.data.trim(); if(v&&!w.currentNode.parentElement?.closest("[data-live]"))o.push(v)} return o.join(" ")};
 const book=()=>books[lang]||=(()=>{const keep=at, out=[]; at={depth:0};
- for(const r of ["contact","info","doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
+ for(const r of ["contact","info","doctor","visit","floor","doc",...c.안내글.map(g=>"guide/"+g.id),"check","video",...c.재활영상.filter(x=>x.영상.length).map(x=>"video/"+x.id),"rehab","care","game",...R.관절.flatMap(x=>[x,...x.나눔||[]]).map(x=>"rehab/"+x.id),"paper","faq","home","settings"]){
   const [p,id]=r.split("/"), d=document.createElement("template"); d.innerHTML=pages[p](id); let title="", part="";
   unitsOf(d.content).forEach((e,n)=>{const text=words(e), h=e.getAttribute("href")||"", tag=e.tagName; if(tag==="H1"){title=text;part=""} if(/H[23]/.test(tag))part=text;
    if("empty" in e.dataset||"add" in e.dataset||"jump" in e.dataset||e.id==="clear"||(e.matches(".btn")&&h[0]==="#")||(r==="home"&&tag==="H1"))return;
@@ -1152,30 +1302,30 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href="#search"
  if(a.dataset.n){jump={r:a.hash.slice(1),n:+a.dataset.n};return}
  query="";delete seen["search/"]},true);
 let first=true, last=null, from=0; const seen={}; let y=0; addEventListener("scroll",()=>{y=scrollY},{passive:true});
-const tabs={contact:"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2",info:"M4 21V4h11v17M15 9h5v12M2.500 21h19M7.500 8h4M7.500 12h4M7.500 16h4",floor:"M12 3.500 21 8l-9 4.500L3 8zM3 12l9 4.500 9-4.500M3 16l9 4.500 9-4.500",rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
+const tabs={game:"M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M12 17.500s-3.200-1.900-3.200-4a1.700 1.700 0 0 1 3.200-.8 1.700 1.700 0 0 1 3.200.8c0 2.100-3.200 4-3.200 4",contact:"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2",info:"M4 21V4h11v17M15 9h5v12M2.500 21h19M7.500 8h4M7.500 12h4M7.500 16h4",floor:"M12 3.500 21 8l-9 4.500L3 8zM3 12l9 4.500 9-4.500M3 16l9 4.500 9-4.500",rehab:"M4 20h16M7 16v-4M12 16V5M17 16V9",home:"M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z",doctor:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 7.500V12l3 2",visit:"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21M12 7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",doc:"M3 6v13M3 16h18M21 19v-5a3 3 0 0 0-3-3h-8v5M6.500 9.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",video:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M10 8.500v7l5.500-3.500z",paper:"M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6",faq:"M4 5h16v11h-8l-4.500 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"};
 // 한 칸에 문장이 여러 개면 문장마다 줄을 바꿉니다. 글을 고칠 때는 평소처럼 이어서 쓰면 됩니다.
 const split=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), all=[]; while(w.nextNode())all.push(w.currentNode);
  for(const n of all){const p=n.data.replace(/((?:[가-힣a-z0-9%)]{2}|[A-Z]{2}|\S \d| [ap]\.m)\.|[가-힣A-Za-z0-9%)][!?]) +(?=[가-힣A-Z0-9'"“‘(])/g,"$1\u0001").split("\u0001").flatMap((x,i)=>i?[document.createElement("br"),x]:[x]); if(p.length>1)n.replaceWith(...p)}};
 function show(){
  document.documentElement.lang=lang; document.documentElement.classList.toggle("big",!!big); document.title=t(c.병원이름);
  $("nav").setAttribute("aria-label",t("메뉴"));
- const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec=location.hash==="#guide/warn"?"warn":{guide:"doc",check:"doc",floor:"visit"}[sec]||sec||"home";
+ const nav=$("nav"), nx=nav.scrollLeft, sec=location.hash.slice(1).split("/")[0]; document.documentElement.dataset.sec=location.hash==="#guide/warn"?"warn":{guide:"doc",check:"doc",floor:"visit",care:"rehab"}[sec]||sec||"home";
  nav.innerHTML=[["home","홈"],["rehab","재활 도전"],["video","재활영상"],["contact","문의·전화"],["info","병원 안내"]].map(([h,l])=>`<a href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tabs[h]}"/></svg>${t(l)}</a>`).join(""); nav.scrollLeft=nx;
  const [p,id]=location.hash.slice(1).split("/"), page=Object.hasOwn(pages,p)?p:"home";
  // 단계: 홈 0 → 메뉴 1 → 그 안의 항목 2
  const inner=page==="guide"?c.안내글.some(x=>x.id===id):page==="rehab"?!!joint(id)&&(joint(id).id===id||!!partOf(id)):page==="video"&&c.재활영상.some(x=>x.id===id&&x.영상.length);
  const key=page+"/"+(inner?id:""), moved=last&&last.key!==key; if(moved)from=last.key==="search/"?["search","검색"]:last.depth?0:["home","홈"];
- const hub=["info","병원 안내"], up={doctor:hub,visit:hub,doc:hub,paper:hub,faq:hub,guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?page==="rehab"?(partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","재활 도전"]):["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
+ const hub=["info","병원 안내"], up={doctor:hub,visit:hub,doc:hub,paper:hub,faq:hub,game:["rehab","재활 도전"],care:["rehab","재활 도전"],guide:["doc","입원·수술"],check:["doc","입원·수술"],floor:["visit","오시는 길"]}[page]||(inner?page==="rehab"?(partOf(id)?["rehab/"+joint(id).id,joint(id).이름]:["rehab","재활 도전"]):["video","재활영상"]:0), par=page==="search"?["home","홈"]:from||(up&&!(page==="guide"&&!inner)?up:["home","홈"]);
  at={depth:page==="home"?0:page==="rehab"&&partOf(id)||["check","floor"].includes(page)||page==="guide"&&inner?3:up&&!(page==="guide"&&!inner)?2:1,up:par[0],upName:par[1]};
- const back=moved&&at.depth<last.depth; if(moved){seen[last.key]=y; calOpen=opEdit=false; calBack=0}
+ const back=moved&&at.depth<last.depth; if(moved){seen[last.key]=y; calOpen=opEdit=false; calBack=0; pick=""}
  app.innerHTML=pages[page](id)+(c.변경안내?`<p class="note">${esc(t(c.변경안내))}</p>`:"");
  app.className="d"+Math.min(2,at.depth);
  if(at.depth){const d=document.createElement("div"); d.className="sheet"; d.append(...[...app.childNodes].slice(1)); app.append(d)}
- if(moved&&at.depth!==last.depth)[...app.children].forEach(e=>e.classList.add(back?"bwd":"fwd"));
- if(page!=="search")split(app);
+ if(moved)document.querySelector(".party")?.remove(); if(moved&&at.depth!==last.depth)[...app.children].forEach(e=>e.classList.add(back?"bwd":"fwd"));
+ if(page!=="search")split(app); closeBig(); if(page==="game")start3d(); else window.Home3D?.stop();
  last={key,depth:at.depth}; y=(back||page==="search")&&seen[key]||0; scrollTo(0,y);
  fit();
- const tab={settings:"home",search:"home",rehab:page,video:page,contact:page,home:page}[page]||"info";
+ const tab={settings:"home",search:"home",game:"rehab",care:"rehab",rehab:page,video:page,contact:page,home:page}[page]||"info";
  nav.querySelectorAll("a").forEach(a=>{if(a.hash!=="#"+tab)return; a.setAttribute("aria-current","page"); nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:first?"auto":"smooth"})}); edge();
  if(!first)$("h1").focus({preventScroll:true}); first=false;
  if(page==="search"&&!query)$("#q").focus({preventScroll:true});
@@ -1215,12 +1365,13 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
   if(!id){toast(t("우측·좌측을 먼저 고르세요.")); app.querySelector(".sides").scrollIntoView({block:"center",behavior:"smooth"}); return}
   const day=dayOf(), k=n.dataset.key, v={...did(day,id)}, was=+v[k]||0; v[k]=Math.max(0,was+ +n.dataset.add);
   if(total(day,id)-was+v[k]>1440){toast(t("하루 24시간을 넘을 수 없습니다."));return} log={...log,[day]:{...log[day],[id]:v}}; let ok=true;
-  try{localStorage.setItem("mins",JSON.stringify(log))}catch{ok=false}
-  redraw(j); toast(ok&&total(day,id)>=R.하루목표분&&total(day,id)- +n.dataset.add<R.하루목표분?t("도전 성공! 도장을 찍었습니다"):ok?`${sideName(j)}${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
+  try{localStorage.setItem("mins",JSON.stringify(log))}catch{ok=false} const gift=collect();
+  redraw(j); if(!gift)toast(ok&&total(day,id)>=R.하루목표분&&total(day,id)- +n.dataset.add<R.하루목표분?t("도전 성공! 도장과 포인트를 받았습니다"):ok?`${sideName(j)}${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
  if(e.target.id==="clear"){ticks=[];saveTicks();app.querySelectorAll("[data-check]").forEach(x=>x.checked=false)}};
 // 소리 크기는 .25 숫자로 조절합니다.
 // 누름 소리: 음 하나가 [높이, 길이(초), 크기, 시작(초)] 입니다. 더하는 분이 클수록 음이 많고 길어집니다. 전체 크기는 .14 입니다.
 const sounds={
+ 축하:[[523,.16,.8,0],[659,.16,.8,.12],[784,.16,.85,.24],[1047,.9,.9,.36],[784,.8,.4,.36],[659,.8,.35,.36],[1568,.5,.14,.5],[2093,.6,.1,.62]],
  누름:[[784,.09,.8,0],[1175,.15,.8,.055],[2350,.06,.12,.055]],
  탭:[[587,.13,.9,0],[1175,.06,.15,0]],
  "-1":[[494,.1,.8,0],[370,.17,.8,.07]],
@@ -1232,6 +1383,19 @@ const click=(x,k)=>{const n=x.currentTime+.02, out=x.createGain(); out.gain.valu
   o.frequency.value=hz;
   g.gain.setValueAtTime(0,m); g.gain.linearRampToValueAtTime(v,m+.004); g.gain.exponentialRampToValueAtTime(.0005,m+len); g.gain.linearRampToValueAtTime(0,m+len+.005);
   o.connect(g).connect(out); o.start(m); o.stop(m+len+.01)}};
+// 물건을 샀을 때: 휘익 떨어지고 → 쿵 내려앉고 → 반짝이며 울려 퍼집니다. 비싼 물건일수록 쿵 소리가 깊고 여운이 깁니다.
+const LAND=430; // 내려앉는 때(1000분의 1초). lib/home3d.js의 LAND와 같아야 합니다.
+const placed=(x,cost)=>{const n=x.currentTime+.02, hit=n+LAND/1000, big=Math.min(1,cost/250), rate=x.sampleRate;
+ const noise=(sec,f)=>{const b=x.createBuffer(2,Math.ceil(rate*sec),rate); for(let c=0;c<2;c++){const a=b.getChannelData(c); for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(f?f(i/a.length):1)} return b};
+ const end=x.createDynamicsCompressor(), out=x.createGain(), hall=x.createConvolver(), wet=x.createGain(); end.threshold.value=-14; end.ratio.value=5; out.gain.value=.5; wet.gain.value=.5; hall.buffer=noise(1.6+big,u=>Math.pow(1-u,3.2)); const last=x.createGain(); last.gain.value=.8; out.connect(end).connect(last).connect(x.destination); hall.connect(wet).connect(out);
+ const voice=(node,at,len,v,rise,echo)=>{const g=x.createGain(); g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(v,at+rise); g.gain.exponentialRampToValueAtTime(.0005,at+len); node.connect(g); g.connect(out); if(echo)g.connect(hall); node.start(at); node.stop(at+len+.02); return node};
+ const tone=(type,hz,to,at,len,v,echo,rise=.004,slide=len)=>{const o=x.createOscillator(); o.type=type; o.frequency.setValueAtTime(hz,at); if(to)o.frequency.exponentialRampToValueAtTime(to,at+slide); voice(o,at,len,v,rise,echo)};
+ const air=(type,hz,to,at,len,v,rise,echo)=>{const s=x.createBufferSource(), f=x.createBiquadFilter(); s.buffer=noise(len+.05); f.type=type; f.Q.value=type==="bandpass"?1.4:.7; f.frequency.setValueAtTime(hz,at); f.frequency.exponentialRampToValueAtTime(to,at+len); const g=x.createGain(); g.gain.setValueAtTime(.0005,at); g.gain.exponentialRampToValueAtTime(v,at+rise); g.gain.exponentialRampToValueAtTime(.0005,at+len); s.connect(f).connect(g); g.connect(out); if(echo)g.connect(hall); s.start(at); s.stop(at+len+.02)};
+ air("bandpass",2600,420,n,LAND/1000+.03,.55,LAND/1000-.02); // 휘익
+ tone("sine",170-50*big,46,hit,.38+.3*big,1.1,0,.003,.16); tone("triangle",430-150*big,120,hit,.16+.08*big,.85,1,.002,.1); air("lowpass",2600,240,hit,.16+.12*big,.9,.004,1); // 쿵
+ [523.25,659.25,783.99,1046.5,1318.5,1568].forEach((hz,i)=>{const at=hit+.11+i*.062; tone("sine",hz,0,at,.9,.3,1); tone("sine",hz*2.76,0,at,.22,.05,1)}); // 또로롱
+ const top=hit+.11+6*.062; for(const hz of [261.63,523.25,659.25,783.99,1046.5,2093])tone("sine",hz,0,top,1.5+.9*big,hz>2000?.1:.24,1,.012); // 활짝
+ for(let i=0;i<7+Math.round(7*big);i++)tone("sine",[2093,2637,3136,3951,4186][i*3%5],0,top+.08+i*.075,.4,.06,1)}; // 반짝반짝
 let audio;
 const wake=()=>{try{if(!audio){if(navigator.audioSession)navigator.audioSession.type="ambient"; audio=new(window.AudioContext||window.webkitAudioContext)()}
  return audio.state==="running"?Promise.resolve():audio.resume()}catch{return Promise.reject()}};
@@ -1239,6 +1403,7 @@ const feels=k=>feel===k||feel==="both";
 document.addEventListener("touchend",()=>{if(feels("sound"))wake().catch(()=>{})},{passive:true}); // 첫 소리가 늦지 않게 미리 깨웁니다.
 document.addEventListener("click",e=>{const el=e.target.closest(".ask,.btn,.main,.alert,.tile,.copy,a.row,summary,.lang,.back,nav a,[data-check],[data-feel]"); if(!el)return;
  if(el.dataset.feel){feel=el.dataset.feel;try{localStorage.setItem("feel",feel)}catch{}}
+ if(el.dataset.buy)return; // 사는 소리는 placed가 따로 냅니다.
  if(feels("sound"))wake().then(()=>click(audio,el.dataset.add||(el.closest("nav")?"탭":"누름"))).catch(()=>{});
  if(feels("buzz"))try{navigator.vibrate&&navigator.vibrate(40)}catch{}},true);
 // 버튼이 눌리는 모습이 보이도록 아주 잠깐(0.12초) 뒤에 화면을 넘깁니다.
@@ -1246,7 +1411,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not
  e.preventDefault(); if(!a.closest("nav"))a.classList.add("down"); setTimeout(()=>{if(location.hash===a.hash)show();else location.hash=a.hash},120)});
 document.addEventListener("touchstart",()=>{},{passive:true}); // 아이폰에서 누름 효과가 보이게 합니다.
 let today=dayOf(); // 화면을 켜 둔 채 밤 12시가 지나면 바로 정산하고 새 하루로 넘어갑니다.
-const reread=()=>{load(); loadOps(); const j=location.hash.startsWith("#rehab/")&&app.querySelector(".board")&&joint(location.hash.split("/")[1]); if(j)redraw(j.id)}; // 다른 창에서 적은 것, 유튜브에서 뒤로 온 것도 바로 보입니다.
+const reread=()=>{load(); loadOps(); collect(); drawGame(); const j=location.hash.startsWith("#rehab/")&&app.querySelector(".board")&&joint(location.hash.split("/")[1]); if(j)redraw(j.id)}; // 다른 창에서 적은 것, 유튜브에서 뒤로 온 것도 바로 보입니다.
 addEventListener("pageshow",e=>{if(e.persisted)reread()}); addEventListener("storage",reread);
 const nextDay=()=>{if(today===dayOf())return; today=dayOf(); if(location.hash.startsWith("#rehab")){show(); toast(t("어제 도전을 정산했습니다. 오늘 도전을 시작하세요!"))}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)nextDay()}); setInterval(nextDay,5000);
