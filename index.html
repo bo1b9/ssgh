@@ -130,6 +130,17 @@ const 내용 = {
         {그림:"cn6", 이름:["폼롤러 밀며 옆구리 늘리기","Roll forward to stretch your sides"], 용어:["광배근, 고양이 자세","Lats, cat stretch"], 때:[["목통증","Neck pain","목통증"]], 횟수:["10회씩 3세트","3 sets of 10"], 방법:[["무릎을 꿇고 앞에 폼롤러를 가로로 놓은 뒤 손목을 가볍게 올립니다.","Kneel with the roller crosswise in front of you and rest your wrists lightly on it."],["폼롤러를 가볍게 누르며 앞으로 밀고, 가슴과 머리를 천천히 낮춥니다.","Press lightly and roll it forward as you slowly lower your chest and head."],["옆구리가 늘어나는 느낌이 들면 숨을 들이마시며 돌아옵니다.","When you feel your sides stretch, breathe in and come back."]]}],
       "근력·균형 운동":[
         {그림:"cn5", 이름:["폼롤러에 누워 팔꿈치 당기기","Pull your elbows down on a foam roller"], 용어:["등 근육","Back muscles"], 때:[["목통증","Neck pain","목통증"]], 횟수:["10회씩 3세트","3 sets of 10"], 방법:[["폼롤러를 세로로 놓고, 꼬리뼈를 아래쪽 끝에 맞춰 눕습니다. 무릎은 세웁니다.","Lie on a lengthwise roller with your tailbone at its lower end and your knees bent."],["두 팔을 만세 하듯 위로 듭니다.","Raise both arms above your head."],["팔꿈치를 굽히며 갈비뼈 옆까지 천천히 당깁니다. 등 근육이 조이는 느낌이 들어야 합니다.","Bend your elbows and slowly pull them down beside your ribs. You should feel your back muscles squeeze."],["다시 위로 올립니다.","Raise them again."]]}]},
+    // 어깨 동작은 위 `관절`의 어깨(병원 안내문과 영상)를 그대로 씁니다. 방법이나 횟수는 거기서 고치면 여기도 바뀝니다. `때`만 여기서 정합니다(원장님 기준, 2027-01-02).
+    {id:"cshoulder", 비수술:"shoulder", 동작출처:"shoulder", 아이콘:"shoulder", 이름:"어깨",
+      나눔:[
+        {id:"cshoulder-frozen", 태그:"오십견", 이름:["오십견 (굳은 어깨)","Frozen shoulder (stiff shoulder)"], 소개:["어깨가 굳어서 팔이 끝까지 움직이지 않는 분","If your shoulder is stiff and your arm does not move all the way."], 스트레칭때:["오십견","Frozen shoulder"], 근력때:["스트레칭 3~4개월 뒤부터","After 3–4 months of stretching"],
+          설명:[["먼저 3~4개월 동안 스트레칭으로 어깨가 움직이는 범위를 많이 늘려 놓으세요. 그다음에 근력 운동을 시작해야 굳은 어깨가 잘 풀립니다.","First, spend 3–4 months stretching to greatly increase how far your shoulder moves. Start strengthening only after that, so the stiffness loosens well."]]},
+        {id:"cshoulder-cuff", 태그:"회전근개", 이름:["회전근개 파열 (어깨 힘줄)","Rotator cuff tear (shoulder tendon)"], 소개:["힘줄이 찢어졌지만 수술하지 않은 분","If a tendon is torn but you have not had surgery."], 스트레칭때:["회전근개 파열","Rotator cuff tear"], 근력때:["무리하지 않는 만큼만","Only without strain"],
+          설명:[["스트레칭을 해도 됩니다. 근력 운동도 무리하지 않는 선에서 해도 됩니다.","You may stretch. You may also do strengthening exercises, as long as you do not strain."],["어깨가 굳어 팔이 끝까지 움직이지 않으면 ‘오십견’을 보고 스트레칭부터 하세요.","If your shoulder is stiff and your arm does not move all the way, use “Frozen shoulder” and start with stretching."]]}],
+      설명:[["붉은 표시가 아픈 어깨입니다.","The red mark shows the painful shoulder."]],
+      스트레칭설명:[{대상:["스트레칭하는 방법","How to stretch"], 방법:[["약간 아픈 정도까지만 지그시 늘이고 10초 유지합니다.","Stretch gently, only until it hurts slightly, and hold for 10 seconds."]]}],
+      "기본 운동":[], 스트레칭:["shoulder1","sb1","shoulder2","sb2","sb3","sb4","shoulder4","shoulder3","sh5","sh6","sc1","sc2","sc3","sc4","sc5","sd1","sd2","sd3"],
+      "근력·균형 운동":["se1","se2","se3","se4","sf1","sf2","sf3","sf4","sg1","sg2","sg3","sg4"]},
     {id:"cknee", 비수술:"knee", 아이콘:"knee", 이름:"무릎",
       설명:[["앞쪽 무릎이 많이 아플 때는 통증이 조금 가라앉은 뒤에 시작하세요. 6주쯤 꾸준히 하면 효과를 많이 볼 수 있습니다.","If the front of your knee hurts a lot, start once the pain settles a little. Keeping it up for about 6 weeks can help a lot."],["무릎을 편 채 하는 운동이 더 안전합니다. 앞쪽 무릎이 아플 때 쪼그리는 운동(스쿼트)을 하면 더 아플 수 있습니다.","Exercises with the knee straight are safer. If the front of your knee hurts, squats can make it worse."]],
       "기본 운동":[], 스트레칭:[
@@ -1408,6 +1419,10 @@ const block=(a,b)=>`<div class="doc"><b>${esc(t(a))}</b><p>${esc(t(b||"입력 �
 
 // ===== 재활 기록: 날짜마다 관절별·동작별 분을 이 휴대폰에만 저장합니다. 퍼센트 = 그 관절에서 오늘 한 분 / 하루목표분 =====
 const R=c.재활기록, kinds=["기본 운동","스트레칭","근력·균형 운동"], joint=id=>{const k=id?.split("-")[0]; return R.관절.find(x=>x.id===k)||R.비수술.find(x=>x.id===k)}, partOf=id=>joint(id)?.나눔?.find(x=>x.id===id), L=p=>lang==="en"&&p[1]||p[0];
+// 비수술 어깨: 그림 이름만 적힌 동작을 수술 후 어깨에서 가져와 `때`를 바꿔 끼운다
+for(const g of R.비수술.filter(x=>x.동작출처)){const from=joint(g.동작출처), all=kinds.flatMap(k=>from[k]);
+ kinds.forEach((k,n)=>{g[k]=g[k].map(id=>{const x=all.find(m=>m.그림===id), only=id==="shoulder1"?["오십견"]:null; // 벽 타고 올리기는 오십견에만
+  return {...x, 때:g.나눔.filter(z=>!only||only.includes(z.태그)).map(z=>[...(n===2?z.근력때:z.스트레칭때),z.태그]), 방법:x.방법.filter(m=>!m[2])}})})}
 const see=(l,w)=>l.filter(x=>!x[2]||x[2]===w); // 태그가 있는 글은 그 수술 화면에만
 let log={}, side={}; // 분을 더하거나 뺄 때마다 바로 저장하므로 뒤로가기를 눌러도 취소되지 않습니다. 앱이 두 창에 열려 있어도 옛 기록이 새 기록을 덮지 않게, 고치기 전에 늘 다시 읽습니다.
 const load=()=>{for(const k of ["mins","side"])try{const v=JSON.parse(localStorage.getItem(k)); if(v&&typeof v==="object"&&!Array.isArray(v)){if(k==="mins")log=v;else side=v}}catch{}};
@@ -1470,7 +1485,7 @@ const tell=l=>{const steps=l.filter(x=>x[0][0]!=="!"), one=x=>esc(L(x).replace(/
 const ask=(card,on)=>{card.querySelector(".tell").hidden=!on; card.querySelector(".ask").setAttribute("aria-expanded",on)}; // 물음표를 누르면 설명이 열리고 닫힙니다.
 const adder=(g,x)=>`<div class="adds" data-live>${[[-1,"1분 빼기"],[1,"1분 더하기"],[5,"5분 더하기"],[10,"10분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-key="${x.그림}" aria-label="${esc(L(x.이름))} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>`;
 const openTab=id=>{app.querySelectorAll("[data-jump]").forEach(b=>{const on="k"+b.dataset.jump===id; b.classList.toggle("solid",on); b.setAttribute("aria-pressed",on)}); app.querySelectorAll(".panel[id]").forEach(x=>x.hidden=x.id!==id)}; // 재활기록의 스트레칭·근력·기본 운동 탭
-const moveVid=(g,x,w)=>c.동작영상.find(v=>v[0]===g.id&&(!v[1]||v[1]===w)&&(!v[2].length||v[2].includes(x.그림)));
+const moveVid=(g,x,w)=>c.동작영상.find(v=>v[0]===(g.동작출처||g.id)&&(!v[1]||v[1]===w)&&(!v[2].length||v[2].includes(x.그림)));
 const card=(g,k,x,w)=>`${x.앞&&(!x.앞[2]||x.앞[2]===w)?`<h3>${esc(L(x.앞))}</h3>`:""}<div class="doc move"><img src="img/move/${x.그림}.webp" alt="" loading="lazy" onerror="this.remove()"><div class="when">${see(x.때,w).filter(y=>y[0]!==x.앞?.[0]).map(y=>`<span>${esc(L(y))}</span>`).join(" ")}</div><div class="name"><span><b>${esc(L(x.이름))}</b>${x.용어?` <small>${esc(L(x.용어))}</small>`:""}</span><button type="button" class="ask" data-live aria-expanded="false" aria-label="${esc(L(x.이름))} ${t("설명 보기")}">?</button></div>${tell(see(x.방법,w))}${x.횟수?`<div class="goal">${esc(L(x.횟수))}</div>`:""}${(v=>v?`<a class="btn vid" data-live href="${v[5]}" target="_blank" rel="noopener">${sign("video")}<span>${esc(L([v[3],v[4]]))}</span></a>`:"")(moveVid(g,x,w))}${k!==kinds[0]?`<div class="mine" data-live><span data-who>${sideName(g.id)}${t("오늘")}</span> <b data-mine="${x.그림}">${mins(+did(dayOf(),keyOf(g.id))[x.그림]||0)}</b></div>${adder(g,x)}`:""}</div>`;
 const guideLinks=id=>c.안내글.filter(x=>x.재활&&((partOf(id)||joint(id))?.안내||joint(id)?.안내||[]).includes(x.id)).map(x=>`<a class="btn" href="#guide/${x.id}">${esc(x.제목[lang==="en"?1:0])}</a>`).join("");
 
