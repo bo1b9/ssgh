@@ -26,6 +26,7 @@
 /* 출처: 병원 홈페이지 ssghospital.com (2026년 12월 29일 확인) */
 /* ===== 내용 수정은 이 부분만 하면 됩니다. 따옴표 "" 안만 바꾸세요. =====
    주소가 비어 있으면("") 화면에 "준비 중"으로 표시됩니다. */
+const 단계1 = [["수술 직후 ~ 2주","First 2 weeks","감압술"]], 단계2 = [["수술 2주 ~ 6주, 의료진 확인 후","Weeks 2–6, once approved","감압술"]], 단계3 = [["수술 6주 ~ 3개월, 의료진 확인 후","Week 6 to month 3, once approved","감압술"]]; // 척추 내시경 감압술: 병원 영상 "척추협착증 수술 후 재활" 기준
 const 하루세번 = ["10초씩 3세트, 하루 3번","3 sets of 10 seconds, 3 times a day"];
 const 어깨공통 = [["수술 4주 뒤부터","From 4 weeks after surgery","회전근개"],["광범위파열 또는 약한 뼈는 6주 뒤부터","Massive tear or weak bone: from week 6","회전근개"],["수술한 분은 2주 뒤부터","If you had surgery: from week 2","오십견"]];
 const 어깨시기 = [...어깨공통,["수술 3개월 뒤부터","From 3 months after surgery","불안정성"]]; // 방카트: 그 밖의 스트레칭은 3개월 뒤
@@ -94,10 +95,12 @@ const 내용 = {
     "ankle-lig": [["2주",["부츠 신고 디디기, 발목 바깥으로 돌리기 시작","Weight-bearing in the boot and turning the ankle outward start"]],["4주",["발목 올리기·내리기, 수술한 발로 서기 시작","Ankle up and down, standing on the operated foot start"]],["6주",["고무밴드 당기기, 발뒤꿈치 들기, 쪼그리기 시작","Band pulls, heel raises and squats start"]],["3개월",["발목 안쪽으로 돌리기, 조깅 시작","Turning the ankle inward and jogging start"]]],
     "ankle-fx": [["4주",["외래: 디뎌도 되는지 확인, 발목 스트레칭 시작","Clinic visit: ask about weight-bearing; ankle stretches start"]]],
     spine: [["7일",["단방향 내시경: 실밥 빼기","Single-port endoscopy: stitches out"]],["11일",["양방향 내시경: 실밥 빼기 (11~12일째)","Two-port endoscopy: stitches out (day 11–12)"]],["14일",["유합술·현미경 수술: 실밥 빼기. 신경성형술: 외래","Fusion or microscopic surgery: stitches out. Neuroplasty: clinic visit"]],["6주",["유합술·현미경 수술: 외래","Fusion or microscopic surgery: clinic visit"]]],
+    "spine-endo": [["7일",["단방향 내시경: 실밥 빼기","Single-port endoscopy: stitches out"]],["11일",["양방향 내시경: 실밥 빼기 (11~12일째)","Two-port endoscopy: stitches out (day 11–12)"]],["2주",["2단계 운동 시작","Stage 2 exercises start"]],["6주",["3단계 운동 시작","Stage 3 exercises start"]]],
+    "spine-etc": [["14일",["유합술·현미경 수술: 실밥 빼기. 신경성형술: 외래","Fusion or microscopic surgery: stitches out. Neuroplasty: clinic visit"]],["6주",["유합술·현미경 수술: 외래","Fusion or microscopic surgery: clinic visit"]]],
   },
   // 재활 기록: 동작 한 개가 { 그림(img/move 폴더), 이름, 용어, 때(하는 시기), 횟수, 방법 } 입니다. 글은 모두 [한글, 영어] 짝입니다.
   // 한 관절을 하루 60분(하루목표분) 하면 100%입니다. 기본 운동에 넣은 동작은 분을 적지 않고 퍼센트에도 넣지 않습니다. 나눔이 있는 관절은 수술별로 화면이 나뉘고, 글 짝의 셋째 칸(태그)이 있으면 그 수술 화면에만 나옵니다. 방법 맨 앞에 !를 붙이면 빨간 주의 칸이 됩니다. 앞에는 그 동작부터 시작되는 작은 제목입니다.
-  재활기록: {하루목표분: 60, 주의: ["의료진이 알려 준 동작과 시기에 맞춰 하세요.", "Follow the movements and timing your care team gave you."], 관절: [
+  재활기록: {하루목표분: 60, 감압술첫2주목표분: 30, 주의: ["의료진이 알려 준 동작과 시기에 맞춰 하세요.", "Follow the movements and timing your care team gave you."], 관절: [
     {id:"shoulder", 이름:"어깨", 안내:["r-shoulder"],
       나눔:[
         {id:"shoulder-cuff", 태그:"회전근개", 이름:["회전근개 봉합수술 후","After rotator cuff repair"], 소개:["끊어진 힘줄을 꿰맨 분. 광범위파열이거나 뼈가 약한 분도 여기입니다.","If a torn tendon was repaired, including massive tears or weak bone."]},
@@ -200,10 +203,30 @@ const 내용 = {
     {id:"toe", 이름:"발가락", "기본 운동":[], 스트레칭:[
       {그림:"toe1", 이름:["발가락 굽히기","Curl your toes"], 용어:["굴곡","Flexion"], 때:[["의료진 확인 후","Once your care team approves"]], 횟수:하루세번, 방법:[["손가락으로 발가락 끝을 위에서 눌러 발바닥 쪽으로 굽힙니다. 10초 유지합니다.","With your fingers, press the tips of your toes from above to bend them toward the sole. Hold for 10 seconds."]]},
       {그림:"toe2", 이름:["발가락 젖히기","Lift your toes"], 용어:["신전","Extension"], 때:[["의료진 확인 후","Once your care team approves"]], 횟수:하루세번, 방법:[["손가락으로 발가락 끝을 아래에서 밀어 발등 쪽으로 젖힙니다. 10초 유지합니다.","With your fingers, push the tips of your toes from below to bend them toward the top of the foot. Hold for 10 seconds."]]}], "근력·균형 운동":[]},
-    {id:"spine", 이름:"척추", 안내:["r-spine","r-spine2"], "기본 운동":[], 스트레칭:[], "근력·균형 운동":[
-      {그림:"sp1", 이름:["걷기","Walking"], 때:[["수술 뒤 꾸준히","Regularly after surgery"]], 횟수:["20분씩 하루 3번","20 minutes, 3 times a day"], 방법:[["보조기를 차고 허리를 편 채 걷습니다.","Wear your brace and walk upright."],["한 번에 20분, 하루 3번입니다. 20분이 한 세트입니다. 처음에는 짧게 걷고 조금씩 늘립니다.","Walk 20 minutes, 3 times a day. 20 minutes is one set. Start short and build up."],["!심하게 아프면 바로 멈추세요.","!Stop at once if you have severe pain."]]},
-      {그림:"sp2", 이름:["엉덩이에 힘주기","Tighten your buttocks"], 때:[["수술 뒤, 의료진 확인 후","After surgery, once approved"]], 횟수:["5초씩 10회, 하루에 몇 번","5 seconds, 10 times, a few times a day"], 방법:[["허리를 똑바로 하고 등을 대고 눕습니다.","Lie on your back with your spine straight."],["엉덩이 근육을 양쪽에서 가운데로 모으듯 힘을 주고 5초를 센 뒤 풉니다. 허리는 들지 않습니다.","Tighten your buttock muscles as if squeezing them together, count to 5 and relax. Do not lift your back."],["10회가 한 세트입니다. 하루에 몇 번 나누어 합니다.","10 times is one set. Do it a few times a day."]]},
-      {그림:"kn6", 이름:["발뒤꿈치 들기","Heel raise"], 때:[["수술 뒤, 의료진 확인 후","After surgery, once approved"]], 횟수:["25회, 하루에 몇 번","25 times, a few times a day"], 방법:[["튼튼한 의자나 탁자를 잡고 까치발을 했다가 내립니다.","Hold a sturdy chair or table, rise onto your toes and lower."],["25회가 한 세트입니다. 하루에 몇 번 나누어 합니다.","25 times is one set. Do it a few times a day."]]}]}]},
+    {id:"spine", 이름:"척추", 안내:["r-spine","r-spine2"],
+      나눔:[
+        {id:"spine-endo", 태그:"감압술", 이름:["내시경 감압술 후","After endoscopic decompression"], 소개:["척추협착증으로 내시경 감압술을 받은 분","If you had endoscopic decompression for spinal stenosis."], 설명:[
+          ["허리를 너무 젖히거나 굽히지 마세요. 오래 앉아 있지 말고, 무거운 물건을 들거나 끌지 마세요.","Do not bend your back too far forward or backward. Do not sit for long, and do not lift or pull heavy things."],
+          ["보조기: 2주까지는 누워서 잘 때만 빼고 늘 찹니다. 6주까지는 일상생활을 할 때 늘 찹니다. 그 뒤에는 차지 않아도 됩니다.","Brace: for the first 2 weeks, wear it all the time except when lying down to sleep. Until week 6, always wear it in daily life. After that, you no longer need it."],
+          ["수술받은 날을 넣으면, 수술 뒤 2주까지는 하루 30분을 100%로 셉니다. 무리하지 마세요.","Enter your surgery date, and for the first 2 weeks 30 minutes a day counts as 100%. Do not overdo it."]]},
+        {id:"spine-etc", 태그:"그밖", 이름:["유합술, 그 밖의 척추 수술 후","After fusion or other spine surgery"], 소개:["내시경 감압술이 아닌 척추 수술이나 시술을 받은 분","If you had spine surgery or a procedure other than endoscopic decompression."]}],
+      "기본 운동":[], 스트레칭:[], "근력·균형 운동":[
+      {앞:["1단계: 수술 직후 ~ 2주","Stage 1: first 2 weeks","감압술"], 그림:"sp3", 이름:["아랫배에 힘주며 숨쉬기","Belly breathing"], 용어:["복식호흡","Abdominal breathing"], 때:단계1, 횟수:["5회씩 5세트","5 sets of 5"], 방법:[["의자에 앉아 두 손을 아랫배에 댑니다.","Sit on a chair with both hands on your lower belly."],["숨을 쉬면서 아랫배에 힘을 주고 항문을 조입니다.","As you breathe, tighten your lower belly and squeeze your anal muscles."],["5회가 한 세트입니다.","5 times is one set."]]},
+      {그림:"kn1", 이름:["발목 당기기","Ankle pull"], 용어:["발목 펌핑","Ankle pump"], 때:단계1, 횟수:["10초씩 10회, 3~5세트","10 seconds, 10 times, 3–5 sets"], 방법:[["다리를 펴고 눕습니다.","Lie down with your legs straight."],["발끝을 몸 쪽으로 당겨 10초 유지합니다.","Pull your toes toward you and hold for 10 seconds."],["10회가 한 세트입니다. 피가 잘 돌게 돕습니다.","10 times is one set. It helps your blood flow."]]},
+      {그림:"sp1", 이름:["집 안에서 걷기","Walking indoors"], 때:단계1, 횟수:["5~10분씩 하루 2~3번","5–10 minutes, 2–3 times a day"], 방법:[["보조기를 차고 집 안에서 천천히 걷습니다.","Wear your brace and walk slowly indoors."],["발은 편한 높이로 들어 걷습니다.","Lift your feet to a comfortable height."]]},
+      {앞:["2단계: 수술 2주 ~ 6주","Stage 2: weeks 2–6","감압술"], 그림:"sp4", 이름:["골반 기울이기","Pelvic tilt"], 때:단계2, 횟수:["10회씩 3~5세트","3–5 sets of 10"], 방법:[["무릎을 세우고 등을 대고 눕습니다.","Lie on your back with your knees bent."],["상체는 그대로 두고 골반만 앞뒤로 기울입니다.","Keep your upper body still and tilt only your pelvis forward and back."],["10회가 한 세트입니다.","10 times is one set."]]},
+      {그림:"sp5", 이름:["옆으로 누워 무릎 벌리기","Open your knees, lying on your side"], 용어:["클램쉘","Clamshell"], 때:단계2, 횟수:["10회씩 3~5세트","3–5 sets of 10"], 방법:[["옆으로 누워 무릎을 굽히고 두 무릎을 포갭니다.","Lie on your side with your knees bent, one on top of the other."],["두 발을 붙인 채 위쪽 무릎을 들었다가 내립니다.","Keep your feet together, lift the top knee, then lower it."],["10회가 한 세트입니다. 양쪽을 번갈아 합니다.","10 times is one set. Do both sides in turn."]]},
+      {그림:"kn4", 이름:["앉아서 다리 들기","Lift your leg, sitting"], 용어:["약식 다리 들기","Easy leg lift"], 때:단계2, 횟수:["10초씩 10회, 3~5세트","10 seconds, 10 times, 3–5 sets"], 방법:[["의자에 바르게 앉습니다.","Sit upright on a chair."],["한쪽 다리를 앞으로 펴서 들고 10초 유지한 뒤 내립니다.","Straighten one leg in front of you, hold for 10 seconds, then lower it."],["두 다리를 번갈아 합니다. 10회가 한 세트입니다.","Do both legs in turn. 10 times is one set."],["!무리하지 말고, 허리가 아프지 않을 만큼만 하세요.","!Do not overdo it. Stop before your back hurts."]]},
+      {그림:"kn7", 이름:["벽에 기대 조금 쪼그리기","Small wall squat"], 용어:["약식 스쿼트","Easy squat"], 때:단계2, 횟수:["5회씩 5세트","5 sets of 5"], 방법:[["벽에서 한 발자국 앞에 서서 허리와 등을 벽에 기댑니다.","Stand one step away from a wall and lean your back against it."],["무릎을 굽혀 조금 내려갔다가 올라옵니다.","Bend your knees to slide down a little, then come back up."],["5회가 한 세트입니다.","5 times is one set."],["!바닥이 미끄러운 곳에서는 하지 마세요.","!Do not do this on a slippery floor."]]},
+      {그림:"sp10", 이름:["걷기와 산책","Walking"], 때:단계2, 횟수:["20~30분 안으로","Up to 20–30 minutes"], 방법:[["보조기를 차고 집 안팎에서 걷습니다.","Wear your brace and walk indoors or outdoors."],["무리하지 않는 만큼만 걷습니다.","Walk only as much as you can without strain."]]},
+      {앞:["3단계: 수술 6주 ~ 3개월","Stage 3: week 6 to month 3","감압술"], 그림:"sp6", 이름:["누워서 다리 들기 (앞으로, 옆으로)","Leg raise, lying down (front and side)"], 용어:["정식 다리 들기","Full leg lift"], 때:단계3, 횟수:["5회씩 5세트","5 sets of 5"], 방법:[["바로 누워 한쪽 다리를 펴고 45도까지 들었다가 내립니다.","Lie on your back, keep one leg straight, raise it to 45 degrees, then lower it."],["옆으로 누워 위쪽 다리를 펴고 들었다가 내립니다.","Lie on your side, keep the top leg straight, lift it, then lower it."],["5회가 한 세트입니다. 힘들면 반대쪽 다리를 굽혀 도움을 받습니다.","5 times is one set. If it is hard, bend the other leg for support."],["!할 수 있는 만큼만 들어 올리세요.","!Lift only as far as you can."]]},
+      {그림:"sp7", 이름:["서서 쪼그리기","Squat"], 용어:["정식 스쿼트","Full squat"], 때:단계3, 횟수:["5회씩 5세트","5 sets of 5"], 방법:[["발을 어깨너비로 벌리고 팔짱을 끼고 섭니다.","Stand with your feet shoulder-width apart and your arms crossed."],["허리를 구부리지 않고 무릎을 굽혀 내려갔다가 올라옵니다.","Without rounding your back, bend your knees to go down, then come back up."],["5회가 한 세트입니다.","5 times is one set."],["!무릎이 발보다 앞으로 나가지 않게 하세요.","!Do not let your knees go past your feet."]]},
+      {그림:"sp8", 이름:["엎드려 팔다리 살짝 들기","Lift your arms and legs, face down"], 용어:["슈퍼맨 운동","Superman"], 때:단계3, 횟수:["5회씩 5세트","5 sets of 5"], 방법:[["엎드려 두 팔을 머리 위로 뻗습니다.","Lie face down with both arms stretched past your head."],["손과 발이 바닥에서 살짝만 뜨게 들었다가 내립니다.","Lift your hands and feet just off the floor, then lower them."],["5회가 한 세트입니다.","5 times is one set."],["!허리를 너무 젖히지 마세요.","!Do not arch your back too much."]]},
+      {그림:"sp9", 이름:["계단 오르내리기","Stairs"], 때:단계3, 방법:[["몸 상태에 맞게 계단을 천천히 오르내립니다.","Go up and down the stairs slowly, at your own pace."]]},
+      {그림:"sp11", 이름:["걷기와 산책","Walking"], 때:단계3, 횟수:["1시간 안으로","Up to 1 hour"], 방법:[["보조기 없이 집 안팎에서 걷습니다.","Walk indoors or outdoors without the brace."],["!허리가 아플 만큼 무리하지 마세요.","!Do not push yourself until your back hurts."]]},
+      {그림:"sp1", 이름:["걷기","Walking"], 때:[["수술 뒤 꾸준히","Regularly after surgery","그밖"]], 횟수:["20분씩 하루 3번","20 minutes, 3 times a day"], 방법:[["보조기를 차고 허리를 편 채 걷습니다.","Wear your brace and walk upright."],["한 번에 20분, 하루 3번입니다. 20분이 한 세트입니다. 처음에는 짧게 걷고 조금씩 늘립니다.","Walk 20 minutes, 3 times a day. 20 minutes is one set. Start short and build up."],["!심하게 아프면 바로 멈추세요.","!Stop at once if you have severe pain."]]},
+      {그림:"sp2", 이름:["엉덩이에 힘주기","Tighten your buttocks"], 때:[["수술 뒤, 의료진 확인 후","After surgery, once approved","그밖"]], 횟수:["5초씩 10회, 하루에 몇 번","5 seconds, 10 times, a few times a day"], 방법:[["허리를 똑바로 하고 등을 대고 눕습니다.","Lie on your back with your spine straight."],["엉덩이 근육을 양쪽에서 가운데로 모으듯 힘을 주고 5초를 센 뒤 풉니다. 허리는 들지 않습니다.","Tighten your buttock muscles as if squeezing them together, count to 5 and relax. Do not lift your back."],["10회가 한 세트입니다. 하루에 몇 번 나누어 합니다.","10 times is one set. Do it a few times a day."]]},
+      {그림:"kn6", 이름:["발뒤꿈치 들기","Heel raise"], 때:[["수술 뒤, 의료진 확인 후","After surgery, once approved","그밖"]], 횟수:["25회, 하루에 몇 번","25 times, a few times a day"], 방법:[["튼튼한 의자나 탁자를 잡고 까치발을 했다가 내립니다.","Hold a sturdy chair or table, rise onto your toes and lower."],["25회가 한 세트입니다. 하루에 몇 번 나누어 합니다.","25 times is one set. Do it a few times a day."]]}]}]},
   // 묶음마다 ["영상 제목", "유튜브 주소"]를 한 줄씩 더하면 됩니다. 묶음 이름을 새로 지으면 영어 사전에도 넣으세요.
   재활영상: [
     { id: "spine", 이름: "척추", 영상: [
@@ -288,7 +311,19 @@ const 내용 = {
     ["shoulder", "", ["sf1","sf2","sf3","sf4","sg1","sg2","sg3","sg4"], "어깨 근력 강화 운동", "Shoulder strengthening exercises", "https://youtu.be/k6m7xQCKAT8"],
     ["knee", "인공관절", [], "무릎 인공관절 수술 후 재활", "Rehab after knee replacement", "https://youtu.be/NXT0zAAMPZs"],
     ["ankle", "불안정성", [], "발목 불안정성 수술 후 운동", "Exercises after ankle instability surgery", "https://youtu.be/TMpBTZzQFyw"],
-    ["spine", "", [], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM"]
+    ["spine", "감압술", ["sp3"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=68"],
+    ["spine", "감압술", ["kn1"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=104"],
+    ["spine", "감압술", ["sp1"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=135"],
+    ["spine", "감압술", ["sp4"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=214"],
+    ["spine", "감압술", ["sp5"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=256"],
+    ["spine", "감압술", ["kn4"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=296"],
+    ["spine", "감압술", ["kn7"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=380"],
+    ["spine", "감압술", ["sp10"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=420"],
+    ["spine", "감압술", ["sp6"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=532"],
+    ["spine", "감압술", ["sp7"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=585"],
+    ["spine", "감압술", ["sp8"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=630"],
+    ["spine", "감압술", ["sp9"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=682"],
+    ["spine", "감압술", ["sp11"], "척추협착증 수술 후 재활", "Rehab after spinal stenosis surgery", "https://youtu.be/JmTdTnc0aOM?t=516"]
   ],
   // 비수술 재활영상: 부위 → 허리·목처럼 나눌 곳(없으면 빈칸) → 질환 → 영상. 영상은 ["한글 제목", "영어 제목", "유튜브 주소"] 한 줄입니다.
   비수술영상: [
@@ -702,7 +737,9 @@ const 내용 = {
         ["약을 먹고 속쓰림·메스꺼움·어지러움이 있으면 외래에 연락하고 일찍 오시거나 약을 멈추세요.", "If the medicine causes heartburn, nausea or dizziness, contact the clinic and come in early, or stop taking it."],
         ["보조기는 외래에 오실 때까지 찹니다.", "Wear the brace until your clinic visit."]] },
       { 제목: ["생활", "Daily life"], 내용: [
-        ["걷기는 20분씩 하루 3번 합니다. 더 힘든 운동은 확인을 받고 하세요.", "Walk 20 minutes, 3 times a day. Check with us before harder exercise."],
+        ["걷기 (내시경 감압술): 2주까지 5~10분씩 하루 2~3번, 6주까지 20~30분, 그 뒤 1시간 안으로 합니다.", "Walking (endoscopic decompression): 5–10 minutes, 2–3 times a day until week 2; 20–30 minutes until week 6; then up to 1 hour."],
+        ["걷기 (그 밖의 수술): 20분씩 하루 3번 합니다.", "Walking (other surgery): 20 minutes, 3 times a day."],
+        ["더 힘든 운동은 확인을 받고 하세요.", "Check with us before harder exercise."],
         ["바닥에 앉는 생활과 허리를 구부리는 자세를 피하세요.", "Avoid sitting on the floor and bending your back."],
         ["물건은 무릎과 엉덩이를 굽혀서 드세요.", "Bend your knees and hips to pick things up."],
         ["몸무게가 늘지 않게 관리하세요.", "Keep your weight under control."]] }
@@ -760,7 +797,7 @@ const 내용 = {
       ["무릎 인공관절 수술 후 붓기는 언제 빠지나요?", "조금씩 빠지지만, 석 달이 지나도 조금 남아 있을 수 있습니다."],
       ["십자인대나 발목 인대 수술 후 더 할 수 있을 것 같은데, 더 해도 되나요?", "더 할 수 있어도 정해진 시기와 목표까지만 하세요."]] },
     { 이름: "허리", 질문: [
-      ["척추 수술 후 얼마나 걸어야 하나요?", "보조기를 차고 허리를 편 채, 20분씩 하루 3번 걷습니다."],
+      ["척추 수술 후 얼마나 걸어야 하나요?", "보조기를 차고 허리를 편 채 걷습니다. 내시경 감압술은 2주까지 5~10분씩 하루 2~3번, 6주까지 20~30분입니다. 6주 뒤에는 보조기 없이 1시간 안으로 걷습니다. 그 밖의 척추 수술은 20분씩 하루 3번입니다."],
       ["척추 수술 후 운동하고 나서 아픈데 괜찮나요?", "운동하고 2시간 넘게 아프면 너무 많이 한 것입니다. 진통제를 먹어야 할 만큼 운동하지 마세요."]] }
   ]
 };
@@ -916,7 +953,7 @@ const 영어 = {
   "더 할 수 있어도 정해진 시기와 목표까지만 하세요.": "Even if you can do more, stay within the schedule and goal you were given.",
   "허리": "Back",
   "척추 수술 후 얼마나 걸어야 하나요?": "How much should I walk after spine surgery?",
-  "보조기를 차고 허리를 편 채, 20분씩 하루 3번 걷습니다.": "Wear your brace, keep your back straight, and walk 20 minutes, 3 times a day.",
+  "보조기를 차고 허리를 편 채 걷습니다. 내시경 감압술은 2주까지 5~10분씩 하루 2~3번, 6주까지 20~30분입니다. 6주 뒤에는 보조기 없이 1시간 안으로 걷습니다. 그 밖의 척추 수술은 20분씩 하루 3번입니다.": "Wear your brace and keep your back straight. After endoscopic decompression: 5–10 minutes, 2–3 times a day until week 2, then 20–30 minutes until week 6. After week 6, walk up to 1 hour without the brace. After other spine surgery: 20 minutes, 3 times a day.",
   "척추 수술 후 운동하고 나서 아픈데 괜찮나요?": "Is it okay to hurt after exercise following spine surgery?",
   "운동하고 2시간 넘게 아프면 너무 많이 한 것입니다. 진통제를 먹어야 할 만큼 운동하지 마세요.": "If it hurts for more than 2 hours after exercise, you did too much. Do not exercise so hard that you need painkillers.",
   "수술 후 샤워는 언제 할 수 있나요?": "When can I shower after surgery?",
@@ -1186,7 +1223,7 @@ const UI={
  "수술 후 재활, 매일 함께합니다":"Your rehab after surgery, day by day","부위를 고르고 오늘 운동을 기록하세요":"Choose a body part and log today’s exercises","어디를 재활하세요?":"What are you rehabbing?",
  "문의·전화":"Contact","재활에 대해 궁금한 점은 카카오톡이나 전화로 문의 주세요.":"For questions about your rehab, message us on KakaoTalk or call.","신세계서울병원 원무팀이 받습니다.":"Answered by the Shinsegae Seoul Hospital administration team.","도수치료실이 받습니다.":"Answered by the manual therapy room.","도수치료실":"Manual therapy room","전화 상담":"Call","전화로 문의하기":"Call about rehab","카카오톡 문의":"KakaoTalk","문의 남기기":"Leave a question","성함, 수술 날짜, 궁금한 점을 적어 주세요.":"Please write your name, surgery date and question.","대표전화":"Main number","진료 예약":"Appointments","카카오톡으로 문의하기":"Ask on KakaoTalk",
  "수술받은 날":"Date of surgery","수술받은 날을 넣으면 며칠째인지, 다음에 무엇을 하는지 보여 드립니다.":"Enter your surgery date to see which day you are on and what comes next.","저장":"Save","날짜 고치기":"Change date","지우기":"Delete","다음":"Next","전체 시기 보기":"See the full timeline","날짜를 골라 주세요.":"Please choose a date.","오늘이나 지난 날짜를 넣어 주세요.":"Please enter today or an earlier date.","시기가 되어도 외래에서 확인을 받은 뒤 시작하세요.":"Even when the time comes, start only after your doctor has checked you.","적힌 시기가 모두 지났습니다. 다음 단계는 외래에서 확인하세요.":"All listed dates have passed. Ask at the clinic about your next step.","수술받은 날을 저장했습니다":"Surgery date saved","수술받은 날을 지웠습니다":"Surgery date deleted","내 재활":"My rehab","오늘입니다":"today","지남":"passed","날짜는 이 휴대폰에만 저장됩니다.":"The date is saved only on this phone.",
- "연속 달성":"Current streak","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","60분을 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 60 minutes.","도전 성공! 도장과 포인트를 받았습니다":"Complete! You earned a stamp and points",
+ "연속 달성":"Current streak","수술 뒤 2주까지는 하루 30분이 100%입니다.":"For the first 2 weeks after surgery, 30 minutes a day is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 수술 뒤 2주까지는 하루 30분이 100%입니다.":"Tap to add the minutes you did. For the first 2 weeks after surgery, 30 minutes a day is 100%.","달성 달력 보기":"Show calendar","달성 달력 닫기":"Hide calendar","이전 달":"Previous month","다음 달":"Next month","100%를 채운 날에 도장을 찍어 드립니다.":"You get a stamp for every day you reach 100%.","도전 성공! 도장과 포인트를 받았습니다":"Complete! You earned a stamp and points",
  "수술재활 도전":"Surgery rehab","우측":"Right","좌측":"Left","우측·좌측 고르기":"Choose right or left","재활할 쪽을 누르면 다음으로 넘어갑니다. 우측과 좌측은 따로 셉니다.":"Choose your side to continue. Right and left are counted separately.","재활 시작하기":"Start rehab","재활을 시작하기에 앞서":"Before you start rehab","먼저 읽어 주세요":"Please read this first","홈 탭의 ‘재활을 시작하기에 앞서’를 끝까지 읽어야 재활 시간을 기록하고 포인트를 받을 수 있습니다.":"Read “Before you start rehab” on the Home tab to the end. Then you can log your rehab time and earn points.","홈 탭에서 읽기":"Read it on the Home tab","꼭 먼저 읽어 주세요":"Please read this first","계속 읽기":"Keep reading","이제 아래 ‘수술 후 재활’ 탭을 눌러 시작하세요.":"Now tap the “Post-op rehab” tab below to start.","수술받은 날 넣기":"Enter your surgery date","달력 보기":"Calendar","한 관절을 하루 60분 하면 100%입니다.":"60 minutes a day for one joint is 100%.","재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.":"First choose your side. Right and left are counted separately.","우측·좌측을 먼저 고르세요.":"Choose right or left first.","어제 정산":"Yesterday","도전 성공!":"Complete!","100% 달성한 날":"Days at 100%","매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.":"Each day closes at midnight Korea time, and a new one starts.","어제 도전을 정산했습니다. 오늘 도전을 시작하세요!":"Yesterday is settled. Start today's challenge!","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.":"One more step today! 60 minutes a day for one joint is 100%.","동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.":"Tap to add the minutes you did. 60 minutes a day is 100%.","1분 빼기":"Remove 1 minute","1분 더하기":"Add 1 minute","5분 더하기":"Add 5 minutes","10분 더하기":"Add 10 minutes","재활하는 관절":"Choose your joint","오늘":"Today","지난 7일 평균":"Last 7 days, average","기본 운동":"Basic exercises","스트레칭":"Stretching","근력·균형 운동":"Strength and balance","설명 보기":"Show explanation","그림이 어려우면 물음표를 누르세요.":"Tap the question mark for an explanation.","다른 관절 보기":"Other joints","수술재활 도전하기":"Start your Rehab Challenge","기록하지 못했습니다":"Could not save",
  "시기에 맞춰 틈나는 대로 하세요.":"Do them whenever you can, at the right time.","받은 수술이나 병을 고르세요.":"Choose your surgery or condition.","처음 분을 더한 날부터 평균을 셉니다.":"Your average starts from the first day you add minutes.","오늘이 첫날입니다. 내일부터 평균과 비교해 드립니다.":"Today is your first day. From tomorrow you can compare with your average.","하루 24시간을 넘을 수 없습니다.":"A day cannot be longer than 24 hours.","평균과 같습니다.":"Same as your average.","영상으로 보기":"Watch videos","손가락 스트레칭 보기":"Finger stretches",
  "기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.":"Your log is saved only on this phone and is erased if you clear your browser data. KakaoTalk and your browser keep separate logs, so always open this page the same way.",
@@ -1241,39 +1278,42 @@ let log={}, side={}; // 분을 더하거나 뺄 때마다 바로 저장하므로
 const load=()=>{for(const k of ["mins","side"])try{const v=JSON.parse(localStorage.getItem(k)); if(v&&typeof v==="object"&&!Array.isArray(v)){if(k==="mins")log=v;else side=v}}catch{}};
 load(); try{localStorage.removeItem("rehab"); localStorage.removeItem("sets")}catch{}
 const dayOf=(ago=0)=>new Date(Date.now()+9*36e5-ago*864e5).toISOString().slice(0,10); // 하루는 한국 시간 밤 12시에 바뀝니다.
-const did=(day,id)=>log[day]?.[id]||{}, total=(day,id)=>Object.values(did(day,id)).reduce((a,x)=>a+Math.max(0,+x||0),0), pct=m=>Math.round(m/R.하루목표분*100);
+// 하루 목표: 모두 60분이고, 척추 내시경 감압술만 수술 뒤 2주까지 30분입니다(수술받은 날을 넣었을 때). side.spine은 e(감압술)·o(그 밖의 수술)입니다.
+const goalOf=(id,d=dayOf())=>id==="spine"&&side.spine==="e"&&ops.spine&&d>=ops.spine&&d<=plus(ops.spine,14)?R.감압술첫2주목표분:R.하루목표분;
+const spineIs=id=>{const k={"spine-endo":"e","spine-etc":"o"}[id]; if(k&&side.spine!==k){load(); side={...side,spine:k}; try{localStorage.setItem("side",JSON.stringify(side))}catch{}}};
+const did=(day,id)=>log[day]?.[id]||{}, total=(day,id)=>Object.values(did(day,id)).reduce((a,x)=>a+Math.max(0,+x||0),0), pct=(m,id,d)=>Math.round(m/goalOf(id,d)*100);
 const mins=n=>lang==="en"?`${n} min`:`${n}분`;
 // 지난 7일 평균: 오늘은 빼고, 그 관절(그쪽)에서 더하기 버튼을 처음 누른 날부터 셉니다. 쉰 날은 0분입니다. 7일이 안 됐으면 지난 날수로만 나눕니다.
 const past=id=>{const start=Object.keys(log).filter(x=>total(x,id)).sort()[0]; return [1,2,3,4,5,6,7].map(dayOf).filter(x=>start&&x>=start)};
 const weekly=id=>{const d=past(id); return d.length?d.reduce((a,x)=>a+total(x,id),0)/d.length:null};
 const avgName=id=>{const n=past(id).length; return !n||n===7?t("지난 7일 평균"):lang==="en"?`Average, first ${n} day${n>1?"s":""}`:`시작 후 ${n}일 평균`};
-const meters=id=>[[t("오늘"),total(dayOf(),id),"now"],[avgName(id),weekly(id),"avg"]].map(([n,v,cls])=>`<div class="meter ${cls}"><span>${n}</span><b>${v===null?"–":pct(v)+"%"}</b><i><u style="width:${Math.min(100,pct(v||0))}%"></u></i></div>`).join("");
+const meters=id=>[[t("오늘"),total(dayOf(),id),"now"],[avgName(id),weekly(id),"avg"]].map(([n,v,cls])=>`<div class="meter ${cls}"><span>${n}</span><b>${v===null?"–":pct(v,id)+"%"}</b><i><u style="width:${Math.min(100,pct(v||0,id))}%"></u></i></div>`).join("");
 // 좌우: 척추를 뺀 관절은 오른쪽(r)·왼쪽(l)을 따로 셉니다. 기록은 "knee-r"처럼 저장하고, 관절마다 마지막에 고른 쪽을 기억합니다.
 const two=id=>id!=="spine", keyOf=id=>!two(id)?id:side[id]?id+"-"+side[id]:"";
 const sideName=id=>two(id)&&side[id]?t(side[id]==="r"?"우측":"좌측")+" ":"";
 const sides=id=>two(id)?`<div class="sides" data-live role="group" aria-label="${t("우측·좌측 고르기")}">${[["r","우측"],["l","좌측"]].map(([k,n])=>`<button type="button" class="btn${side[id]===k?" solid":""}" data-side="${k}" aria-pressed="${side[id]===k}">${t(n)} <b>${pct(total(dayOf(),id+"-"+k))}%</b></button>`).join("")}</div>`:"";
 const board=(id,go)=>(keyOf(id)||!two(id)?progress(keyOf(id)):`<p class="pick" data-live>${t(go?"재활할 쪽을 누르면 다음으로 넘어갑니다. 우측과 좌측은 따로 셉니다.":"재활할 쪽을 먼저 누르세요. 우측과 좌측은 따로 셉니다.")}</p>`);
-const redraw=id=>{const bar=app.querySelector(".sides"); if(bar)bar.outerHTML=sides(id); const bd=app.querySelector(".board"); if(bd){bd.innerHTML=board(id); split(bd)} const tp=app.querySelector("[data-pct]"); if(tp)tp.textContent=pct(total(dayOf(),id))+"%"; const o=app.querySelector(".opbox"); if(o){const open=o.querySelector("details")?.open; o.innerHTML=opCard(o.dataset.id); split(o); if(open&&o.querySelector("details"))o.querySelector("details").open=true; const f=o.closest(".opfold"); f.hidden=!opKey(o.dataset.id); f.firstElementChild.innerHTML=opLine(o.dataset.id)} const v=did(dayOf(),keyOf(id)); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(+v[x.dataset.mine]||0)); app.querySelectorAll("[data-who]").forEach(x=>x.textContent=sideName(id)+t("오늘"))};
+const redraw=id=>{const bar=app.querySelector(".sides"); if(bar)bar.outerHTML=sides(id); const bd=app.querySelector(".board"); if(bd){bd.innerHTML=board(id); split(bd)} const tp=app.querySelector("[data-pct]"); if(tp)tp.textContent=pct(total(dayOf(),id),id)+"%"; const o=app.querySelector(".opbox"); if(o){const open=o.querySelector("details")?.open; o.innerHTML=opCard(o.dataset.id); split(o); if(open&&o.querySelector("details"))o.querySelector("details").open=true; const f=o.closest(".opfold"); f.hidden=!opKey(o.dataset.id); f.firstElementChild.innerHTML=opLine(o.dataset.id)} const v=did(dayOf(),keyOf(id)); app.querySelectorAll("[data-mine]").forEach(x=>x.textContent=mins(+v[x.dataset.mine]||0)); app.querySelectorAll("[data-who]").forEach(x=>x.textContent=sideName(id)+t("오늘"))};
 const pickSide=(id,k)=>{load(); side={...side,[id]:k}; let moved=false; // 좌우를 나누기 전에 적은 기록은 처음 고른 쪽으로 옮깁니다.
  for(const d in log)if(log[d]?.[id]){const o=log[d][id], n={...log[d][id+"-"+k]}; for(const x in o)n[x]=(+n[x]||0)+(+o[x]||0); log[d]={...log[d],[id+"-"+k]:n}; delete log[d][id]; moved=true}
  try{localStorage.setItem("side",JSON.stringify(side)); if(moved)localStorage.setItem("mins",JSON.stringify(log))}catch{} redraw(id)};
 // 어제 정산: 한국 시간 밤 12시가 지나면 그 관절에서 어제 한 만큼을 확정해 보여 주고, 오늘은 0분부터 다시 셉니다.
-const settle=id=>{const m=total(dayOf(1),id), won=Object.keys(log).filter(d=>d<dayOf()&&total(d,id)>=R.하루목표분).length;
- return (m?`<div class="settle"><span>${t("어제 정산")}</span><b>${mins(m)} · ${pct(m)}%${m>=R.하루목표분?" "+t("도전 성공!"):""}</b></div>`:"")+(won?`<div class="settle"><span>${t("100% 달성한 날")}</span><b>${lang==="en"?won:won+"일"}</b></div>`:"")};
+const settle=id=>{const m=total(dayOf(1),id), won=Object.keys(log).filter(d=>d<dayOf()&&total(d,id)>=goalOf(id,d)).length;
+ return (m?`<div class="settle"><span>${t("어제 정산")}</span><b>${mins(m)} · ${pct(m,id,dayOf(1))}%${m>=goalOf(id,dayOf(1))?" "+t("도전 성공!"):""}</b></div>`:"")+(won?`<div class="settle"><span>${t("100% 달성한 날")}</span><b>${lang==="en"?won:won+"일"}</b></div>`:"")};
 // 도장 달력: 하루목표분을 채운 날에 도장을 찍습니다. 연속 달성은 오늘 채웠으면 오늘부터, 아직이면 어제부터 거꾸로 셉니다.
-const full=(d,id)=>total(d,id)>=R.하루목표분, plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const full=(d,id)=>total(d,id)>=goalOf(id,d), plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
 const streak=id=>{let d=dayOf(), n=0; if(!full(d,id))d=plus(d,-1); while(full(d,id)){n++; d=plus(d,-1)} return n};
 let calOpen=false, calBack=0; // calBack: 몇 달 전을 보고 있는지
 const calendar=id=>{const en=lang==="en", n=streak(id), now=dayOf(); let out=`<div class="settle"><span>${t("연속 달성")}</span><b>${en?`${n} day${n===1?"":"s"}`:n+"일"}</b></div><button type="button" class="btn calbtn" data-cal="open" aria-expanded="${calOpen}">${t(calOpen?"달성 달력 닫기":"달성 달력 보기")}</button>`;
  if(!calOpen)return out;
  const a=new Date(Date.UTC(+now.slice(0,4),+now.slice(5,7)-1-calBack,1)), y=a.getUTCFullYear(), m=a.getUTCMonth(), last=new Date(Date.UTC(y,m+1,0)).getUTCDate(), ym=a.toISOString().slice(0,8);
  const name=en?a.toLocaleDateString("en",{month:"long",year:"numeric",timeZone:"UTC"}):`${y}년 ${m+1}월`;
- const cell=k=>{const d=ym+String(k).padStart(2,"0"), v=total(d,id), ok=full(d,id); return `<span class="${ok?"ok":v?"some":""}${d===now?" now":""}${d>now?" later":""}" role="img" aria-label="${k}${en?"":"일"}, ${pct(v)}%"><em>${k}</em>${ok?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':v?`<small>${pct(v)}%</small>`:""}</span>`};
- return out+`<div class="cal"><div class="calhead"><button type="button" class="btn" data-cal="1" aria-label="${t("이전 달")}">‹</button><b>${name}</b><button type="button" class="btn" data-cal="-1" aria-label="${t("다음 달")}"${calBack?"":" disabled"}>›</button></div><div class="days">${(en?["S","M","T","W","T","F","S"]:[..."일월화수목금토"]).map(x=>`<i>${x}</i>`).join("")}${"<span></span>".repeat(a.getUTCDay())}${Array.from({length:last},(_,i)=>cell(i+1)).join("")}</div><div class="calsay">${t("60분을 채운 날에 도장을 찍어 드립니다.")}</div></div>`};
+ const cell=k=>{const d=ym+String(k).padStart(2,"0"), v=total(d,id), ok=full(d,id); return `<span class="${ok?"ok":v?"some":""}${d===now?" now":""}${d>now?" later":""}" role="img" aria-label="${k}${en?"":"일"}, ${pct(v,id,d)}%"><em>${k}</em>${ok?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':v?`<small>${pct(v,id,d)}%</small>`:""}</span>`};
+ return out+`<div class="cal"><div class="calhead"><button type="button" class="btn" data-cal="1" aria-label="${t("이전 달")}">‹</button><b>${name}</b><button type="button" class="btn" data-cal="-1" aria-label="${t("다음 달")}"${calBack?"":" disabled"}>›</button></div><div class="days">${(en?["S","M","T","W","T","F","S"]:[..."일월화수목금토"]).map(x=>`<i>${x}</i>`).join("")}${"<span></span>".repeat(a.getUTCDay())}${Array.from({length:last},(_,i)=>cell(i+1)).join("")}</div><div class="calsay">${t("100%를 채운 날에 도장을 찍어 드립니다.")}</div></div>`};
 // 수술받은 날: "knee-acl-r"처럼 수술과 좌우별로 이 휴대폰에만 저장합니다. 수술 다음날이 1일째입니다.
 let ops={}, opEdit=false;
 const loadOps=()=>{try{const v=JSON.parse(localStorage.getItem("op")); ops={}; if(v&&typeof v==="object")for(const k in v)if(/^\d{4}-\d\d-\d\d$/.test(v[k])&&!isNaN(Date.parse(v[k])))ops[k]=v[k]}catch{}}; loadOps();
-const opKey=id=>c.수술시기[id]&&(!two(joint(id).id)?id:side[joint(id).id]?id+"-"+side[joint(id).id]:"");
+const opKey=id=>c.수술시기[id]&&(!two(joint(id).id)?joint(id).id:side[joint(id).id]?id+"-"+side[joint(id).id]:"");
 const since=d=>Math.round((Date.parse(dayOf())-Date.parse(d))/864e5);
 const due=(d,w)=>{const n=parseInt(w); if(!w.includes("개월"))return plus(d,w.includes("주")?n*7:n); const [y,m,k]=d.split("-").map(Number), end=new Date(Date.UTC(y,m-1+n+1,0)).getUTCDate(); return new Date(Date.UTC(y,m-1+n,Math.min(k,end))).toISOString().slice(0,10)};
 const span=w=>{const n=parseInt(w); return lang==="en"?`${n} ${w.includes("개월")?"month":w.includes("주")?"week":"day"}${n>1?"s":""}`:w}, longDay=d=>new Date(d).toLocaleDateString(lang==="en"?"en":"ko",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
@@ -1286,11 +1326,11 @@ const opCard=id=>{const k=opKey(id); if(!k)return ""; const d=ops[k], form=`<lab
 // 운동 페이지에 접혀 있는 수술 날짜 줄
 const opLine=id=>{const d=ops[opKey(id)]; if(!d)return `<b>${t("수술받은 날 넣기")}</b>`; const n=ahead(id,d); return `<span><b>${nth(d)}</b>${n?`<small style="display:block">${t("다음")}: ${span(n[0])}, ${left(n[2])}</small>`:""}</span>`};
 // 수술재활 도전 첫 페이지에 나오는 내 수술 줄
-const myOps=()=>{const l=Object.keys(ops).map(k=>{const m=k.match(/^(.+)-([rl])$/), id=m&&c.수술시기[m[1]]?m[1]:k; return c.수술시기[id]&&joint(id)?[id,m&&id===m[1]?m[2]:"",ops[k]]:0}).filter(Boolean).sort((a,b)=>a[2]<b[2]?1:-1); if(!l.length)return "";
+const myOps=()=>{const l=Object.keys(ops).map(k=>{const m=k.match(/^(.+)-([rl])$/), id=m&&c.수술시기[m[1]]?m[1]:k; const at=id==="spine"&&{e:"spine-endo",o:"spine-etc"}[side.spine]||id; return c.수술시기[id]&&joint(id)?[at,m&&id===m[1]?m[2]:"",ops[k]]:0}).filter(Boolean).sort((a,b)=>a[2]<b[2]?1:-1); if(!l.length)return "";
  return `<div class="myops" data-live>${l.map(([id,s,d])=>{const n=ahead(id,d), z=partOf(id); return `<a class="myop btn" href="#move/${id}" data-go="${s}"><span><small>${s?t(s==="r"?"우측":"좌측")+" ":""}${esc(t(joint(id).이름))}${z?" · "+esc(L(z.이름)):""}</small><b>${nth(d)}</b>${n?`<small>${t("다음")}: ${span(n[0])}, ${left(n[2])}</small>`:""}</span></a>`}).join("")}</div>`};
 const progress=id=>{const m=total(dayOf(),id), avg=weekly(id), gap=avg===null?0:Math.round(m-avg), en=lang==="en";
  const say=avg===null?t(m?"오늘이 첫날입니다. 내일부터 평균과 비교해 드립니다.":"처음 분을 더한 날부터 평균을 셉니다."):gap>0?(en?`${gap} min more than your average.`:`평균보다 ${gap}분 더 했습니다.`):gap<0?(en?`${-gap} min to reach your average.`:`평균까지 ${-gap}분 남았습니다.`):t("평균과 같습니다.");
- return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(R.하루목표분)}</span></div>${meters(id)}<div class="say">${say}</div>${settle(id)}${calendar(id)}</div>`};
+ return `<div class="prog" data-live role="status"><div class="score"><strong>${pct(m,id)}<small>%</small></strong><span>${t("오늘")} <b>${mins(m)}</b> / ${mins(goalOf(id))}</span></div>${meters(id)}<div class="say">${say}</div>${settle(id)}${calendar(id)}</div>`};
 const tell=l=>{const steps=l.filter(x=>x[0][0]!=="!"), one=x=>esc(L(x).replace(/^!/,"")); return `<div class="tell" hidden>${steps.length>1?`<ol class="need">${steps.map(x=>`<li>${one(x)}</li>`).join("")}</ol>`:`<p>${one(steps[0])}</p>`}${l.filter(x=>x[0][0]==="!").map(x=>`<p class="warn">${one(x)}</p>`).join("")}</div>`};
 const ask=(card,on)=>{card.querySelector(".tell").hidden=!on; card.querySelector(".ask").setAttribute("aria-expanded",on)}; // 물음표를 누르면 설명이 열리고 닫힙니다.
 const adder=(g,x)=>`<div class="adds" data-live>${[[-1,"1분 빼기"],[1,"1분 더하기"],[5,"5분 더하기"],[10,"10분 더하기"]].map(([n,l])=>`<button type="button" class="btn${n>0?" solid":""}" data-add="${n}" data-key="${x.그림}" aria-label="${esc(L(x.이름))} ${t(l)}">${n>0?"+":"−"}${mins(Math.abs(n))}</button>`).join("")}</div>`;
@@ -1315,7 +1355,7 @@ let memOnly=false;
 const loadGame=()=>{if(memOnly)return; try{const v=localStorage.getItem("game"); if(v)game=cleanGame(JSON.parse(v))}catch{}};
 const saveGame=()=>{try{localStorage.setItem("game",JSON.stringify(game));memOnly=false;return true}catch{memOnly=true;return false}};
 // 새로 받은 포인트를 찾아 적고, 받은 것이 있으면 축하 팝업을 띄웁니다. 하루에 100%를 채운 관절마다 한 번씩 드립니다.
-const collect=()=>{loadGame(); const got=[]; for(const d in log)for(const k in log[d]||{}){const j=joint(k); if(!j||d>dayOf()||!total(d,k))continue; if((two(j.id)?!/-[rl]$/.test(k):k!==j.id)||total(d,k)<R.하루목표분||game.won[k]?.includes(d))continue; (game.won[k]||=[]).push(d); got.push([k,d])}
+const collect=()=>{loadGame(); const got=[]; for(const d in log)for(const k in log[d]||{}){const j=joint(k); if(!j||d>dayOf()||!total(d,k))continue; if((two(j.id)?!/-[rl]$/.test(k):k!==j.id)||total(d,k)<goalOf(k,d)||game.won[k]?.includes(d))continue; (game.won[k]||=[]).push(d); got.push([k,d])}
  if(!got.length)return 0; saveGame(); try{navigator.storage?.persist?.()}catch{} setTimeout(()=>party(got),350); return 1};
 const earned=()=>Object.values(game.won).reduce((a,x)=>a+x.length,0)*G.백퍼센트포인트+(game.first?G.첫재활포인트:0)+(game.vid||0)*G.영상포인트+c.시작글.slice(0,game.intro||0).reduce((a,x)=>a+x[0],0), spent=()=>Object.values(game.own).reduce((a,x)=>a+x,0), purse=()=>Math.max(0,earned()-spent());
 const P=n=>lang==="en"?`${n.toLocaleString("en")} pt${n===1?"":"s"}`:`${n.toLocaleString("en")}포인트`;
@@ -1335,7 +1375,7 @@ const readCode=text=>{const x=text.replace(/\s/g,""), one=x.match(/SSGH1\.[A-Za-
  const m=x.match(/SSGH2\.([A-Za-z0-9_-]+)\.([a-z0-9]{3})/); if(!m||sumOf(m[1])!==m[2])throw 0; const v=JSON.parse(atob(m[1].replace(/-/g,"+").replace(/_/g,"/"))), o={log:{},side:{},ops:{}}, ok=k=>{const j=joint(k); return j&&/^[a-z]+(-[rl])?$/.test(k)&&(two(j.id)||k===j.id)}, put=(d,k,e)=>{if(/^\d{4}-\d\d-\d\d$/.test(d)&&d<=dayOf()&&ok(k))(o.log[d]||={})[k]=e};
  for(const k in v.m||{})for(const [d,n] of openDays(v.m[k]))if(n>0&&n<=1440)put(d,k,{_:n});
  for(const d in v.n||{})for(const k in v.n[d])put(d,k,Object.fromEntries(Object.entries(v.n[d][k]).filter(x=>/^\w+$/.test(x[0])&&+x[1]>0&&+x[1]<=1440).map(x=>[x[0],+x[1]])));
- for(const k in v.s||{})if(joint(k)?.id===k&&/^[rl]$/.test(v.s[k]))o.side[k]=v.s[k];
+ for(const k in v.s||{})if(joint(k)?.id===k&&(two(k)?/^[rl]$/:/^[eo]$/).test(v.s[k]))o.side[k]=v.s[k];
  for(const k in v.p||{})if(c.수술시기[k.replace(/-[rl]$/,"")]&&/^\d{4}-\d\d-\d\d$/.test(v.p[k])&&!isNaN(Date.parse(v.p[k]))&&v.p[k]<=dayOf())o.ops[k]=v.p[k];
  o.game=cleanGame({won:Object.fromEntries(Object.entries(v.w||{}).map(([k,l])=>[k,openRuns(l).filter(d=>d<=dayOf())])),own:v.o,first:v.f,vid:v.v,intro:v.i}); return o};
 // 불러올 때는 지금 기록을 지우지 않고 합칩니다. 같은 날은 더 많이 한 쪽을 남기고, 포인트는 겹쳐 세지 않습니다.
@@ -1531,13 +1571,13 @@ const pages={
   if(!g)return head("수술재활 도전","오늘도 한 걸음 더! 한 관절을 하루 60분 하면 100%입니다.")+`<p>${t("매일 밤 12시(한국 시간)에 그날 도전을 정산하고 새로 시작합니다.")}</p>${myOps()}<h2>${t("재활하는 관절")}</h2><div class="tiles">${R.관절.map(x=>`<a class="tile" href="#rehab/${x.id}">${pic(x.id)}${esc(t(x.이름))}</a>`).join("")}</div><div style="height:22px"></div>${keepLink()}<p class="note">${t("기록은 이 휴대폰에만 저장됩니다. 인터넷 사용 기록을 지우면 함께 지워집니다. 카카오톡에서 열 때와 인터넷 앱에서 열 때는 따로 저장되니 늘 같은 방법으로 열어 주세요.")}</p>`;
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
   if(g.나눔&&!z)return head(g.이름,"받은 수술이나 병을 고르세요.")+`${sides(g.id)}<div class="board">${board(g.id)}</div>`+`<div class="pickup">${g.나눔.map(x=>`<a class="main" href="#rehab/${x.id}"><b>${esc(L(x.이름))}</b>${esc(L(x.소개))}</a>`).join("")}</div><div class="links">${video}${other}</div>`;
-  return head(z?L(z.이름):g.이름,"한 관절을 하루 60분 하면 100%입니다.")+`${sides(g.id)}${keyOf(g.id)?`<a class="btn solid" data-live style="margin-top:16px" href="#move/${id}">${t("재활 시작하기")}</a>`:""}<div class="board">${board(g.id,1)}</div>`},
+  spineIs(id); return head(z?L(z.이름):g.이름,goalOf(g.id)<R.하루목표분?"수술 뒤 2주까지는 하루 30분이 100%입니다.":"한 관절을 하루 60분 하면 100%입니다.")+`${sides(g.id)}${keyOf(g.id)?`<a class="btn solid" data-live style="margin-top:16px" href="#move/${id}">${t("재활 시작하기")}</a>`:""}<div class="board">${board(g.id,1)}</div>`},
  // 수술재활 도전의 다음 페이지: 우측·좌측(척추는 재활 시작하기)을 누르면 나오는 운동 목록
  move:id=>{const g=joint(id), z=partOf(id), w=z?.태그; if(!g||g.나눔&&!z)return pages.rehab(id);
   const v=c.재활영상.find(x=>x.id===g.id&&x.영상.length), video=v?`<a class="btn" href="#video/${g.id}">${t("영상으로 보기")}</a>`:"", other=`<a class="btn" href="#rehab">${t("다른 관절 보기")}</a>`;
   const notes=g.스트레칭설명?.filter(m=>!m.태그||m.태그===w), of=k=>{const a=g[k].filter(x=>see(x.때,w).length); if(!z?.시기별||k!==kinds[1])return a;
    const m=new Map; a.forEach(x=>{const h=see(x.때,w)[0]; m.set(h[0],[...m.get(h[0])||[],{...x,앞:m.has(h[0])?0:h}])}); return [...m.values()].flat()}, l=[kinds[1],kinds[2],kinds[0]].filter(k=>of(k).length); // 기본 운동은 맨 뒤 탭
-  return head(z?L(z.이름):g.이름,"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+(two(g.id)?sides(g.id):`<p class="pick" data-live style="margin-top:24px">${t("오늘")} <span data-pct>${pct(total(dayOf(),g.id))}%</span></p>`)
+  spineIs(id); return head(z?L(z.이름):g.이름,goalOf(g.id)<R.하루목표분?"동작마다 운동한 만큼 눌러서 더하세요. 수술 뒤 2주까지는 하루 30분이 100%입니다.":"동작마다 운동한 만큼 눌러서 더하세요. 하루 60분이 100%입니다.")+(two(g.id)?sides(g.id):`<p class="pick" data-live style="margin-top:24px">${t("오늘")} <span data-pct>${pct(total(dayOf(),g.id),g.id)}%</span></p>`)
    +(l.length>1?`<div class="chips" data-live style="margin-top:18px">${l.map((k,n)=>`<button type="button" class="btn${n?"":" solid"}" aria-pressed="${!n}" data-jump="${kinds.indexOf(k)}">${t(k)} ${of(k).length}</button>`).join("")}</div>`:"")
    +(c.수술시기[id]?`<details class="opfold" data-live${opKey(id)?"":" hidden"}><summary>${opLine(id)}</summary><div class="opbox" data-id="${id}">${opCard(id)}</div></details>`:"")
    +`<p class="care">${esc(L(R.주의))}</p>${[...g.설명||[],...z?.설명||[]].map(x=>`<p>${esc(L(x))}</p>`).join("")}<p>${t("그림이 어려우면 물음표를 누르세요.")}${l.some(k=>of(k).some(x=>moveVid(g,x,w)))?" "+t("영상에는 다른 동작도 나올 수 있습니다.")+" "+t("새 운동은 외래와 재활치료실에서 배운 뒤에 시작하세요."):""}</p>`+(g.이어서?`<a class="btn solid" style="margin-top:14px" href="#rehab/${g.이어서[0]}">${t(g.이어서[1])}</a>`:"")
@@ -1680,7 +1720,7 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
   else{const d=v==="save"?$("#opday").value:""; if(v==="save"&&!d){toast(t("날짜를 골라 주세요."));return} if(d>dayOf()){toast(t("오늘이나 지난 날짜를 넣어 주세요."));return}
    const next={...ops}; if(d)next[k]=d;else delete next[k];
    try{localStorage.setItem("op",JSON.stringify(next)); ops=next; opEdit=false; toast(t(d?"수술받은 날을 저장했습니다":"수술받은 날을 지웠습니다"))}catch{toast(t("기록하지 못했습니다"))}}
-  redraw(joint(id).id)}
+  if(!two(joint(id).id)&&v!=="edit")show(); else redraw(joint(id).id)} // 척추는 날짜에 따라 하루 목표가 달라져 화면을 다시 그립니다.
  const n=e.target.closest("[data-add]");
  if(n){load(); const j=joint(location.hash.split("/")[1]).id, id=keyOf(j);
   if(!id){toast(t("우측·좌측을 먼저 고르세요.")); app.querySelector(".sides").scrollIntoView({block:"center",behavior:"smooth"}); return}
@@ -1688,7 +1728,7 @@ app.onclick=e=>{const a=e.target.closest("[data-empty]");
   const day=dayOf(), k=n.dataset.key, v={...did(day,id)}, was=+v[k]||0; v[k]=Math.max(0,was+ +n.dataset.add);
   if(total(day,id)-was+v[k]>1440){toast(t("하루 24시간을 넘을 수 없습니다."));return} log={...log,[day]:{...log[day],[id]:v}}; let ok=true;
   try{localStorage.setItem("mins",JSON.stringify(log))}catch{ok=false} const gift=collect();
-  redraw(j); if(!gift)toast(ok&&total(day,id)>=R.하루목표분&&total(day,id)- +n.dataset.add<R.하루목표분?t("도전 성공! 도장과 포인트를 받았습니다"):ok?`${sideName(j)}${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id))}%`:t("기록하지 못했습니다"))}
+  redraw(j); if(!gift)toast(ok&&total(day,id)>=goalOf(id,day)&&total(day,id)- +n.dataset.add<goalOf(id,day)?t("도전 성공! 도장과 포인트를 받았습니다"):ok?`${sideName(j)}${t("오늘")} ${mins(total(day,id))} · ${pct(total(day,id),id,day)}%`:t("기록하지 못했습니다"))}
 };
 // 소리 크기는 .25 숫자로 조절합니다.
 // 누름 소리: 음 하나가 [높이, 길이(초), 크기, 시작(초)] 입니다. 더하는 분이 클수록 음이 많고 길어집니다. 전체 크기는 .14 입니다.
