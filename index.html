@@ -137,6 +137,7 @@ const 내용 = {
           설명:[["먼저 3~4개월 동안 스트레칭으로 어깨가 움직이는 범위를 많이 늘려 놓으세요. 그다음에 근력 운동을 시작해야 굳은 어깨가 잘 풀립니다.","First, spend 3–4 months stretching to greatly increase how far your shoulder moves. Start strengthening only after that, so the stiffness loosens well."]]},
         {id:"cshoulder-cuff", 태그:"회전근개", 이름:["회전근개 파열 (어깨 힘줄)","Rotator cuff tear (shoulder tendon)"], 소개:["힘줄이 찢어졌지만 수술하지 않은 분","If a tendon is torn but you have not had surgery."], 스트레칭때:["회전근개 파열","Rotator cuff tear"], 근력때:["무리하지 않는 만큼만","Only without strain"],
           설명:[["스트레칭을 해도 됩니다. 근력 운동도 무리하지 않는 선에서 해도 됩니다.","You may stretch. You may also do strengthening exercises, as long as you do not strain."],["어깨가 굳어 팔이 끝까지 움직이지 않으면 ‘오십견’을 보고 스트레칭부터 하세요.","If your shoulder is stiff and your arm does not move all the way, use “Frozen shoulder” and start with stretching."]]}],
+      단계때:{se3:["1단계가 쉬워지면","Once stage 1 is easy"], se4:["2단계가 쉬워지면","Once stage 2 is easy"]}, // 팔굽혀펴기는 쉬워지면 다음 단계로(원장님 기준)
       설명:[["붉은 표시가 아픈 어깨입니다.","The red mark shows the painful shoulder."]],
       스트레칭설명:[{대상:["스트레칭하는 방법","How to stretch"], 방법:[["약간 아픈 정도까지만 지그시 늘이고 10초 유지합니다.","Stretch gently, only until it hurts slightly, and hold for 10 seconds."]]}],
       "기본 운동":[], 스트레칭:["shoulder1","sb1","shoulder2","sb2","sb3","sb4","shoulder4","shoulder3","sh5","sh6","sc1","sc2","sc3","sc4","sc5","sd1","sd2","sd3"],
@@ -1422,7 +1423,7 @@ const R=c.재활기록, kinds=["기본 운동","스트레칭","근력·균형 �
 // 비수술 어깨: 그림 이름만 적힌 동작을 수술 후 어깨에서 가져와 `때`를 바꿔 끼운다
 for(const g of R.비수술.filter(x=>x.동작출처)){const from=joint(g.동작출처), all=kinds.flatMap(k=>from[k]);
  kinds.forEach((k,n)=>{g[k]=g[k].map(id=>{const x=all.find(m=>m.그림===id), only=id==="shoulder1"?["오십견"]:null; // 벽 타고 올리기는 오십견에만
-  return {...x, 때:g.나눔.filter(z=>!only||only.includes(z.태그)).map(z=>[...(n===2?z.근력때:z.스트레칭때),z.태그]), 방법:x.방법.filter(m=>!m[2])}})})}
+  return {...x, 때:g.나눔.filter(z=>!only||only.includes(z.태그)).map(z=>[...(n===2?z.근력때:z.스트레칭때),z.태그]).concat(g.단계때?.[id]?[g.단계때[id]]:[]), 방법:x.방법.filter(m=>!m[2])}})})}
 const see=(l,w)=>l.filter(x=>!x[2]||x[2]===w); // 태그가 있는 글은 그 수술 화면에만
 let log={}, side={}; // 분을 더하거나 뺄 때마다 바로 저장하므로 뒤로가기를 눌러도 취소되지 않습니다. 앱이 두 창에 열려 있어도 옛 기록이 새 기록을 덮지 않게, 고치기 전에 늘 다시 읽습니다.
 const load=()=>{for(const k of ["mins","side"])try{const v=JSON.parse(localStorage.getItem(k)); if(v&&typeof v==="object"&&!Array.isArray(v)){if(k==="mins")log=v;else side=v}}catch{}};
